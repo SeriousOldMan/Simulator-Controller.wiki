@@ -110,7 +110,7 @@ Similar to the *Hotkeys* property, this property returns the defined actions. Th
 
 ### Public Methods
 
-#### *__New(functionNumber :: Integer, configuration :: ConfigurationMap := false, #rest hotkeyActions)
+#### *__New(functionNumber :: Integer, configuration :: ConfigurationMap := false, #rest hotkeyActions)*
 Constructs a new controller function. If *configuration* is not supplied, the hotkeys and actions must be supplied as string arguments for all triggers in the order returned by the *Trigger[]* property. The class factory method *createControllerFunction* may be used to create an instance of a specific subclass.
 
 #### *fireAction(trigger)*
