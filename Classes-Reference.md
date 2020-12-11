@@ -197,21 +197,31 @@ Searches for a controller function with the given descriptor. Returns *false*, i
 Searches for a controller action for the given function / trigger combination. Only currently active actions, which are bound to a function by their mode or plugin, are considered. Returns *false*, if not found.
 
 #### *registerPlugin(plugin :: ControllerPlugin)*
+Registers the given plugin for the controller. If the plugin is active, the *activate* method will be invoked, thereby allowing the plugin to register some actions for controller functions.
 
 #### *registerMode(plugin :: ControllerPlugin, mode :: ControllerMode)*
+Registers the given mode of the given plugin for the controller.
 
 #### *isActive(modeOrPlugin :: TypeUnion(ControllerPlugin, ControllerMode))*
+Returns *true*, if the given plugin or mode is active. Plugins may be deactivated according to configuration information, whereas modes may be deactivated based on a dynamic test. For example, modes might only be active, if a simulator game is running.
 
 #### *runningSimulator()*
+Returns the name of the currently running simulation game or *false*, if no simulation is running, *false* is returned.
 
 #### *simulatorStartup(simulator :: String)*
+This method is called, when a simulation is starting up. The info is distributed to all registered plugins.
 
 #### *simulatorShutdown()*
+This method is called, when a simulation has terminated. The info is distributed to all registered plugins.
 
 #### *connectAction(function :: ControllerFunction, action :: ControllerAction)*
+Connects a given action unambiguously to the given function. All future activation of the function by the controller hardware will trigger the given action. Normally *connectAction* is called during activation (*) of plugins and modes.
 
 #### *disconnectAction(function :: ControllerFunction, action :: ControllerAction)*
+Disconnects the given action from to the given function. Normally *disconnectAction* is called during deactivation (*) of plugins and modes.
 
 #### *fireAction(function :: ControllerFunction, trigger :: String)*
+This is some sort of dispatcher method, since in the end, the fireAction (*) method of the corresponding action is called. This action is retrieved using [findAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#findactionfunction--simulatorcontrollerfunction-trigger--string).
 
 #### *setMode(newMode :: ControllerMode)*
+Switches the controller to a different mode. The currently active mode will receive a deactivation and the new mode will be activated, thereby connecting all its actions to the controller functions.
