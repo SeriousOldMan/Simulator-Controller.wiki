@@ -1,0 +1,1 @@
+Simulator Controller - 2020 by Oliver Juwig (TheBigO), Creative Commons - BY-NC-SA
