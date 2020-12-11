@@ -1,4 +1,4 @@
-## Installation Pathes [Constants.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Constants.ahk)
+## Installation Pathes ([Constants.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Constants.ahk))
 The following constants may be used to refer to all the relevant locations of the Simulator Controller distribution.
 
 #### *kHomeDirectory, kResourcesDirectory, kSourcesDirectory, kIncludesDirectory, kBinariesDirectory, kConfigDirectory, kLogsDirectory*
@@ -12,7 +12,7 @@ Paths for the most important configuration files used by Simulator Controller.
 
 ***
 
-## Global Configuration Map [Constants.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Constants.ahk)
+## Global Configuration Map ([Constants.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Constants.ahk))
 One global configuration map exists for simulator controller, which define the capabilities, the controller mapping and the configuration of all active plugins.
 
 #### *kSimulatorConfiguration*
@@ -20,14 +20,14 @@ The global configuration map. This map is read from *kSimulatorConfigurationFile
 
 ***
 
-## Log Levels [Constants.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Constants.ahk)
+## Log Levels ([Constants.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Constants.ahk))
 
 #### *kLogInfo, kLogWarn, kLogCritical, kLogOff*
 Define the various log levels used by the logging functions. See [Debugging and Logging](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference#debugging-and-logging-functionsahk) for more information.
 
 ***
 
-## Controller Function Types [Constants.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Constants.ahk)
+## Controller Function Types ([Constants.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Constants.ahk))
 Used to identify the different types of controller functions in a configuration map. See the subclasses of ControllerFunction (*) for reference.
 
 #### *k1WayToggleType, k2WayToggleType, kButtonType, kDialType, kCustomType*
@@ -35,7 +35,7 @@ All currently defined controller function types.
 
 ***
 
-## Miscellaneous Constants [Constants.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Constants.ahk)
+## Miscellaneous Constants ([Constants.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Constants.ahk))
 Additional constants used by Simulator Controller.
 
 #### *kUndefined*
