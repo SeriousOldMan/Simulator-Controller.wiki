@@ -177,6 +177,41 @@ Returns the single instance of *SimulatorController*.
 
 ### Public Methods
 
-#### *__New(simulatorConfiguration, controllerConfiguration)*
+#### *__New(simulatorConfiguration :: ConfigurationMap, controllerConfiguration :: ConfigurationMap)*
 Constructs a new *SimulatorController* instance. Both configuration parameters are required. The first expects the general simulator contfiguration map (see [kSimulatorConfiguration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#global-configuration-map-constantsahk) for reference), the second is the small configuration map maintained by the configuration tool (*) and stored in a configuration file referenced by [kControllerConfigurationFile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#ksimulatorconfigurationfile-kcontrollerconfigurationfile).
 Since *SimulatorController* is a singleton class, the single instance might be accessed after construction by referencing *SimulatorController.Instance*.
+
+#### [Factory Method] *createControllerFunction(descriptor :: String, configuration :: ConfigurationMap)*
+Returns an instance of SimulatorControllerFunction (*) according to the givven descriptor.
+
+#### *findPlugin(name :: String)*
+Searches for a plugin with the given name. Returns *false*, if not found.
+
+#### *findMode(name :: String)*
+Searches for a mode with the given name. Returns *false*, if not found.
+
+#### *findFunction(name :: String)*
+Searches for a controller function with the given descriptor. Returns *false*, if not found.
+
+#### *findAction(function :: SimulatorControllerFunction, trigger :: String)*
+Searches for a controller action for the given function / trigger combination. Only currently active actions, which are bound to a function by their mode or plugin, are considered. Returns *false*, if not found.
+
+#### *registerPlugin(plugin :: ControllerPlugin)*
+
+#### *registerMode(plugin :: ControllerPlugin, mode :: ControllerMode)*
+
+#### *isActive(modeOrPlugin :: TypeUnion(ControllerPlugin, ControllerMode))*
+
+#### *runningSimulator()*
+
+#### *simulatorStartup(simulator :: String)*
+
+#### *simulatorShutdown()*
+
+#### *connectAction(function :: ControllerFunction, action :: ControllerAction)*
+
+#### *disconnectAction(function :: ControllerFunction, action :: ControllerAction)*
+
+#### *fireAction(function :: ControllerFunction, trigger :: String)*
+
+#### *setMode(newMode :: ControllerMode)*
