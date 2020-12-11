@@ -131,6 +131,8 @@ Concrete implementation for single state switches, for example a momentary ignit
 
 ***
 
+## SimulatorController extends ConfigurationItem
+
 ## ButtonFunction extends [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference/_edit#abstract-controllerfunction-extends-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
 Concrete implementation for simple push buttons. The triggers returned by *Trigger[]* are ["Push"].
 
@@ -141,5 +143,31 @@ Concrete implementation for rotary dials. The triggers returned by *Trigger[]* a
 
 ***
 
-## CustomFunction extends [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference/_edit#abstract-controllerfunction-extends-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
-Special class for controller functions that might be externally triggered, for example by a voice command. In almost all cases, an instance of *CustomFunction* uses script functions as actions. See the list (*) of all available script entry points for reference. The triggers returned by *Trigger[]* are ["Call"].
+## [Singleton] SimulatorController extends [ConfigurationItem](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
+This class implements the core functionality of Simulator Controller. The single instance manages a set of plugins and the connection between hardware functions of a given controller or button box and the actions implemented by these plugins.
+
+### Public Properties
+
+#### *ControllerConfiguration[]*
+Returns the controller configuration map, not to be confused with the complete simulator configration map. This small configuration defines settings for controller notifications such as tray tips and buttonbox visuals and is maintained by the configuration tool (*).
+	
+#### *ButtonBox[]*
+Returns an instance of the singleton class ButtonBox (*). This instance must be created by a specialized plugin. See [this simple example](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Plugins/ButtonBox%20Plugin.ahk) for reference.
+	
+#### *Functions[]*
+Returns a list of all functions defined by all registered plugins.
+	
+#### *Plugins[]*
+Returns a list of all registered pluings. Some of these plugins might be inactive according to the configuration.
+	
+#### *Modes[]*
+A list of all modes defined by all plugins. Here also, not all modes might be active in a given situation.
+	
+#### *ActiveMode[]*
+The currently active mode. This mode defines the currently active layer of controller functions and actions on your hardware controller.
+	
+#### *ActiveSimulator[]*
+If a simulation game is currently running, the name of this application is returned by this property.
+	
+#### *LastEvent[]*
+This property returns an integer representing the time of the last hardware event as reported by the special AutoHotkey variable [A_TickCount](https://www.autohotkey.com/docs/Variables.htm#TickCount).
