@@ -13,7 +13,18 @@ The configuration map, this item belongs to, or *false*, if the item wasn't crea
 If the optional configuration map has been supplied, the method loadFromConfiguration will be invoked automatically.
 
 #### *loadFromConfiguration(configuration :: ConfigurationMap)*
-May be overriden by a subclass to read and initialize the item instance variables from the given configuration map.
+May be overriden by a subclass to read and initialize the item instance variables from the given configuration map. Implementations may generally look like this:
+
+	loadFromConfiguration(configuration) {
+		base.loadFromConfiguration(configuration)
+
+		for functionDescriptor, descriptorValues in getConfigurationSectionValues(configuration, "Controller Functions", Object()) {
+			functionDescriptor := ConfigurationItem.splitDescriptor(functionDescriptor)
+			
+			if ((functionDescriptor[1] == this.Type) && (functionDescriptor[2] == this.Number))
+				this.loadFromDescriptor(functionDescriptor[3], descriptorValues)
+		}
+	}
 
 #### *saveToConfiguration(configuration :: ConfigurationMap)*
 Typically invoked by the setup tool, this method needs to write the item state to the configuration map. Implementations may generally look like this:
@@ -209,16 +220,16 @@ Returns *true*, if the given plugin or mode is active. Plugins may be deactivate
 Returns the name of the currently running simulation game or *false*, if no simulation is running, *false* is returned.
 
 #### *simulatorStartup(simulator :: String)*
-This method is called, when a simulation is starting up. The info is distributed to all registered plugins.
+This method is called when a simulation is starting up. The info is distributed to all registered plugins.
 
 #### *simulatorShutdown()*
-This method is called, when a simulation has terminated. The info is distributed to all registered plugins.
+This method is called when a simulation has terminated. The info is distributed to all registered plugins.
 
 #### *connectAction(function :: ControllerFunction, action :: ControllerAction)*
-Connects a given action unambiguously to the given function. All future activation of the function by the controller hardware will trigger the given action. Normally *connectAction* is called during activation (*) of plugins and modes.
+Connects a given action unambiguously to the given function. All future activation of the function by the controller hardware will trigger the given action. Normally, *connectAction* is called during activation (*) of plugins and modes.
 
 #### *disconnectAction(function :: ControllerFunction, action :: ControllerAction)*
-Disconnects the given action from to the given function. Normally *disconnectAction* is called during deactivation (*) of plugins and modes.
+Disconnects the given action from the given function. Normally, *disconnectAction* is called during deactivation (*) of plugins and modes.
 
 #### *fireAction(function :: ControllerFunction, trigger :: String)*
 This is some sort of dispatcher method, since in the end, the fireAction (*) method of the corresponding action is called. This action is retrieved using [findAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#findactionfunction--simulatorcontrollerfunction-trigger--string).
