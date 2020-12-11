@@ -1,10 +1,22 @@
-### General
+## Introduction
 
-1. plugin einbinden
-2. was ist erlaubt / was nicht
+The architecture of Simulator Controller has been designed with extensibility in mind. Since every racing rig is different and there are so many different applications out there for sim racers, the core of Simulator Controller is build around a very flexible and generic concept. Plugins may be used to provide additional functionality ranging from simple code additions up to very complex, object-oriented extensions of the Simulator Controller itself.
+
+### Plugin Integration
+
+When the Simulator Controller starts up, it includes one single file in *Sources/Controller/Plugins* folder: [Plugins.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Plugins/Plugins.ahk). This file must be modified to include all the plugins needed for your specific configuration.
+
+A plugin must not follow a specific pattern, it simply loads and executes code in the AutoHotkey language, after the single [SimulatorController](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-simulatorcontroller-extends-configurationitem-simulator-controllerahk) has been created. *Real* plugins will extend the ControllerPlugin (*) class and will provide additional functionality for your controller box.
 
 
-### Simulator Controller
+### General Concepts
+
+The Simulator Controller framework has been build around the similar named Singleton Class [SimulatorController](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-simulatorcontroller-extends-configurationitem-simulator-controllerahk). This class implements the complete control flow between the hardware controller elements like buttons, dials and switches and the functionalities provided by a plugin. Since the number of hardware control elements is limited, functionalities may be grouped in so called modes, which may be activated or deactivated as a group. Each mode belongs to a given plugin and only on mode may be active at a given point in time. From the user point of view a mode defines a set of controls as a switchable layer for the hardware controller. In addition, plugins may bind functionality to controller functions independent of a specific mode. This functionality will be available all the time. An example will make it more clear: A toggle switch to enable or disable rig motion feedback might be always available, but detailed control over specific effect intensities might only be useful, while finetuning the feedback levels.
+
+Foo bar
+
+
+### Plugins and Modes
 
 
 ### Button Box
