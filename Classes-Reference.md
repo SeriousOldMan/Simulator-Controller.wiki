@@ -84,3 +84,62 @@ Returns *true*, if the application is currently running, potentially using the d
 Low level method to start Windows applications. See above functions for an explanation of all the parameters.
 
 ***
+
+## [Abstract] ControllerFunction extends [ConfigurationItem](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
+This abstract class defines the protocol for all functions available for a given controller hardware. A function, which might be buttons, dials and swwitches, defines actions, which react to triggers. To connect to the underlying hardware, a controller function defines several hotkeys (*) per trigger, which is used by AutoHotkey to detect that a button has been pressed, a dial rotated and so on. At this point, the actions that might be triggered can be simple function calls in the script language, but more versatile capabilites will be defined by the plugin (*) framework, where actions will be implemented by specialized classes.
+
+### Public Properties
+
+#### [Abstract] *Type[]*
+Returns the [type constant](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#controller-function-types-constantsahk) of the given function. This property must be implemented by a concrete subclass.
+	
+#### *Number[]*
+Returns the running number of the controller function. For example Button # 3...
+	
+#### *Descriptor[]*
+The resource descriptor of the given function. Typically looks like "Button.3" or "Dial.2".
+	
+#### [Abstract] *Trigger[]*
+Returns a list of all triggers available for this controller function. A button class might return ["Push"], beacause only this single functionality is provided, whereas a dial function might return ["Increase", "Decrease"].
+	
+#### *Hotkeys[trigger :: String := false, asText :: Boolean := false]*
+Returns all the hotkeys for all triggers handled by this controller function. Depending on the first argument, this might be a map for all triggers or the result for one specific trigger. The second argument determines, what is returned for a specific trigger, either directly or as part of the map. When *asText* is not supplied or false, a list of all hotkeys is returned. If supplied and *true*, one single string representation is returned, where all the hotkeys are delimited by " | ", for example "<^<!F1 | Joy2".
+
+#### *Actions[trigger :: String := false, asText :: Boolean := false]*
+Similar to the *Hotkeys* property, this property returns the defined actions. The textual representation of an action looks like a script fragment, like "startSimulator(Assetto Corsa Competizione)", whereas the non-text representation is a callable function object.
+
+### Public Methods
+
+#### *__New(functionNumber :: Integer, configuration :: ConfigurationMap := false, #rest hotkeyActions)
+Constructs a new controller function. If *configuration* is not supplied, the hotkeys and actions must be supplied as string arguments for all triggers in the order returned by the *Trigger[]* property. The class factory method *createControllerFunction* may be used to create an instance of a specific subclass.
+
+#### *fireAction(trigger)*
+Calls the action function defined for the given trigger, if any.
+
+#### [Class Factory Method] *createControllerFunction(descriptor :: String, configuration :: ConfigurationMap := false, onHotkeys :: String := false, onAction :: String := false, offHotkeys :: String := false, offAction :: String := false)*
+Creates an instance of a specific subclass of *ControllerFunction* according to the given descriptor. If *configuration* is *false*, the additional arguments may be used to initialize hotkeys and trigger in the order of the defined triggers returned by the property *Trigger[]*.
+
+***
+
+## 2WayToggleFunction extends [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference/_edit#abstract-controllerfunction-extends-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
+Concrete implementation for two state toggle switches, like On/Off switches. The triggers returned by *Trigger[]* are ["On", "Off"].
+
+***
+
+## 1WayToggleFunction extends [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference/_edit#abstract-controllerfunction-extends-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
+Concrete implementation for single state switches, for example a momentary ignition switch. The triggers returned by *Trigger[]* are ["On"].
+
+***
+
+## ButtonFunction extends [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference/_edit#abstract-controllerfunction-extends-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
+Concrete implementation for simple push buttons. The triggers returned by *Trigger[]* are ["Push"].
+
+***
+
+## DialFunction extends [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference/_edit#abstract-controllerfunction-extends-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
+Concrete implementation for rotary dials. The triggers returned by *Trigger[]* are ["Increase", "Decrease"] for the two different rotary directions.
+
+***
+
+## CustomFunction extends [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference/_edit#abstract-controllerfunction-extends-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
+Special class for controller functions that might be externally triggered, for example by a voice command. In almost all cases, an instance of *CustomFunction* uses script functions as actions. See the list (*) of all available script entry points for reference. The triggers returned by *Trigger[]* are ["Call"].
