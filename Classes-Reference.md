@@ -171,3 +171,12 @@ If a simulation game is currently running, the name of this application is retur
 	
 #### *LastEvent[]*
 This property returns an integer representing the time of the last hardware event as reported by the special AutoHotkey variable [A_TickCount](https://www.autohotkey.com/docs/Variables.htm#TickCount).
+
+#### [Class Property] *Instance[]*
+Returns the single instance of *SimulatorController*.
+
+### Public Methods
+
+#### *__New(simulatorConfiguration, controllerConfiguration)*
+Constructs a new *SimulatorController* instance. Both configuration parameters are required. The first expects the general simulator contfiguration map (see [kSimulatorConfiguration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#global-configuration-map-constantsahk) for reference), the second is the small configuration map maintained by the configuration tool (*) and stored in a configuration file referenced by [kControllerConfigurationFile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#ksimulatorconfigurationfile-kcontrollerconfigurationfile).
+Since *SimulatorController* is a singleton class, the single instance might be accessed after construction by referencing *SimulatorController.Instance*.
