@@ -42,7 +42,7 @@ Diasables all tray messages from now on. Every following call to *trayMessage* w
 Event messages may be used to communicate between different processes. In Simulator Controller, the startup application sends events to the controller applicatio to start all components used by the simulator, to play and stop a startup song and so on.
 
 #### *registerEventHandler(event :: String, handler :: Function Name)*
-Registers an event handler function for the given event type. An event handler is supplied the event and the transmitted message as arguments and typacilly looks like this:
+Registers an event handler function for the given event type. An event handler is supplied the event and the transmitted message as arguments and typically looks like this:
 
 	handleStartupEvents(event, data) {
 		if InStr(data, ":") {
