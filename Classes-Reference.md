@@ -40,6 +40,8 @@ Returns an array with all different parts of the supplied descriptor string.
 ## Application ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
 This configuration item represents an application on the current Windows installation.
 
+### Based upon [ConfigurationItem](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-configurationitem-classesahk)
+
 ### Public Properties
 
 #### *Application[]*
