@@ -29,15 +29,15 @@ Typically invoked by the setup tool, this method needs to write the item state t
 		}
 	}
 
-#### *[Class Method] descriptor(#rest values)*
+#### [Class Method] *descriptor(#rest values)*
 Returns a descriptor string to identify a configuration item in a configuration map. For example, calling *ConfigurationItem.descriptor("Button", 5)* yields "Button.5" as its result.
 
-#### *[Class Method] splitDescriptor(descriptor :: String)*
+#### [Class Method] *splitDescriptor(descriptor :: String)*
 Returns an array with all different parts of the supplied descriptor string.
 
 ***
 
-### Application ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
+## Application ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
 This configuration item represents an application on the current Windows installation.
 
 ### Public Properties
@@ -61,9 +61,26 @@ Returns the name of a script function to be invoked as a special startup method,
 Returns the name of a script function to be invoked as a special shutdown method, or false, if no special shutdown method is applicable. Ses the ACC Plugin mentioned above for an example as well.
 	
 #### *SpecialIsRunning[]*
-Returns the name of the special function used to test whether the application is running, or false, if no special method is applicable.
+Returns the name of the special script function used to test whether the application is running, or false, if no special method is applicable.
 	
 #### *CurrentPID[]*
 If the application is running and has been started by the *startup* method below, this property returns the Windows process id associated with the running process.
+
+### Public Methods
+
+#### *__New(application :: String, configuration :: ConfigurationMap := false, exePath :: String := "", workingDirectory :: String := "", windowTitle :: String := "", specialStartup :: String := "", specialShutdown :: String := "", specialIsRunning :: String := "")*
+Constructs a new configurable application item. If the configuration argument is not supplied or *false*, all properties may be set with corresponding arguments.
+
+#### *startup(special :: Boolean := true, wait :: Boolean := false, options :: String := "")*
+Starts the given application and returns the process id. If *special* is supplied and *false*, a potential special startup method will not be used. If *wait* is supplied and *true*, the call to *startup* will wait until the application terminates and the result code will be returned instead of the process id. *options* are passed to the underlying [*Run* or *RunWait*](https://www.autohotkey.com/docs/commands/Run.htm) command of AutoHotkey.
+
+#### *shutdown(special :: Boolean := true)*
+Stops the given application, potentially using a special method, if defined and not suppressed by supplying *special* as *false*.
+
+#### *isRunning(special :: Boolean := true)*
+Returns *true*, if the application is currently running, potentially using the defined special function.
+
+#### [Class Method] *run(application :: String, exePath :: String, workingDirectory :: String, options :: String := "", wait :: Boolean := false)*
+Low level method to start Windows applications. See above functions for an explanation of all the parameters.
 
 ***
