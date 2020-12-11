@@ -1,3 +1,8 @@
+## Configuration Classes
+
+The following classes are defined in the [Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk) script. They define objects, that can be loaded from or can be saved to a configuration file maintained by the setup tool (*). Many of these classes will be subclassed and extended with more functionality in other files of the Simulator Controller framework, especially in the script [Simulator Controller.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Simulator%20Controller.ahk).
+
+
 ## [Abstract] ConfigurationItem ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
 
 This is the base class for all objects, that can be stored to or retrieved from a configuration file. Generally, configurations are maintaned by the setup tool (*). During runtime, all configuration items are accessible through the global constant *kSimulatorConfiguration*.
@@ -153,6 +158,40 @@ Concrete implementation for simple push buttons. The triggers returned by *Trigg
 Concrete implementation for rotary dials. The triggers returned by *Trigger[]* are ["Increase", "Decrease"] for the two different rotary directions.
 
 ***
+
+## Plugin extends [ConfigurationItem](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
+A plugin is used by the Simulator Controller framework to integrate custome code and extensions. Plugins can be configured by the setup tool (*). Especially the more complex plugins may define a set of configuration parameters to define the function mapping, initial values for dynamic parameters, and so on. A special subclass named ControllerPlugin (*) exists, which provides additional functionality to interact with the single instance of SimulatorController (*), handle plugin modes and connect to controller functions. The base class *Plugin* only provides the functionality necessary for configuration handling.
+
+### Public Properties
+
+#### *Plugin[]*
+Returns the name of the plugin.
+
+#### *Active[]*
+Returns *true*, if the plugin is to be considered active according to the configuration.
+	
+#### *Simulators[]*
+Returns a list of names of simulation games, this plugin is aware of. In the default implementation, the modes of a given plugin will only be active, if one of these simulators are running. If the list is empty, the plugin and its modes are independently active.
+
+#### *Arguments[asText := false]*
+Returns a map of all arguments supplied to the plugin, or, if, *asText* has been supplied and is *true*, a string representation, which can be stored in the configuration map.
+
+### Public Methods
+
+#### *__New(plugin :: String, configuration :: ConfigurationMap := false, active :: Boolean := false, simulators :: String := "", arguments :: String := "")*
+Constructs a new plugin instance. If *configuration* has been supplied, the instance is initialized from the configuration. Otherwise the *simulators* may be a ","-delimited string of simulator names and arguments might supply all the plugin arguments also in their texutal representation, which follows the following format: "parameter1: value11, value12, value13; parameter2: value21, value22; ..."
+
+#### *hasArgument(parameter)*
+Returns *true*, if an argument with values has been supplied for the given parameter name.
+	
+#### *getArgumentValue(argument, default := false)*
+Returns the values for the given argument as string, or the supplied *default* value otherwise.
+	
+***
+
+## Controller Classes
+
+All the following classes are part of the Simulator Controller core framewor defined in the [Simulator Controller.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Simulator%20Controller.ahk) script. In many cases they are based upon one of the configuration classes above.
 
 ## [Singleton] SimulatorController extends [ConfigurationItem](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-configurationitem-classesahk) ([Simulator Controller.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Simulator%20Controller.ahk))
 This class implements the core functionality of Simulator Controller. The single instance manages a set of plugins and the connection between hardware functions of a given controller or button box and the actions implemented by these plugins.
