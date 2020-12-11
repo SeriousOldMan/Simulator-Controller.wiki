@@ -20,7 +20,7 @@ The global configuration map. This map is read from *kSimulatorConfigurationFile
 
 ***
 
-## Log Levels
+## Log Levels [Constants.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Constants.ahk)
 
 #### *kLogInfo, kLogWarn, kLogCritical, kLogOff*
 Define the various log levels used by the logging functions. See [Debugging and Logging](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference#debugging-and-logging-functionsahk) for more information.
