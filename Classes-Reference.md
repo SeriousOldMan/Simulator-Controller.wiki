@@ -5,7 +5,7 @@ The following classes are defined in the [Classes.ahk](https://github.com/Seriou
 
 ## [Abstract] ConfigurationItem ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
 
-This is the base class for all objects, that can be stored to or retrieved from a configuration file. Generally, configurations are maintaned by the setup tool (*). During runtime, all configuration items are accessible through the global constant *kSimulatorConfiguration*.
+ - This is the base class for all objects, that can be stored to or retrieved from a configuration file. Generally, configurations are maintaned by the setup tool (*). During runtime, all configuration items are accessible through the global constant *kSimulatorConfiguration*.
 
 ### Public Properties
 
