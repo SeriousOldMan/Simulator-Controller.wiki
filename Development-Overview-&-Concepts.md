@@ -30,13 +30,115 @@ Instances of [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Con
 Controller functions are identified by their descriptor, which consists of the [type name](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#controller-function-types-constantsahk) followed by a dot and a running number. For example, the third button on a hardware controller might have "Buttton.3" as its descriptor. All available functions must have been defined by the setup tool (*), before they can used. With the setup tool, you also define the Hotkeys (*), that will trigger the function from the hardware.
 To retrieve a function object in code, use the [findFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#findfunctionname--string) method of *SimulatorController*. As sais, functions may be [enabled](*) or [disabled](*) according to the current context, and associated label on the visual controller representation may be changed anytime using the [setText](*) method.
 
+Every function define one or more trigger (for example "On", "Off", "Push", "Increase") depending on the hardware controller element they represent. According to the trigger, the associated action might react differently. For example, for a 2-way toggle switch, "On" and "Off" will activate or deactivate some functionality of your rig or switch the running lights of your car on or off.
+
 Several subclasses of [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-controllerfunction-extends-configurationitem-classesahk) define specialized behaviour, for example [2WayToggleFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#2waytogglefunction-extends-controllerfunction-classesahk) can trigger to different action methods, since they have an On and an Off state. See the [class reference](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference) for details on all subclasses of [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-controllerfunction-extends-configurationitem-classesahk).
 
 Note: To make things more complicated, a seperate controller function inheritance tree exists for all functions handled by SimulatorController (*), since AutoHotkey does not support multiple inheritence. The complete protocol of *ControllerFunction* is implemented by these classes (*) as well and they use instances of the original classes by a delegation pattern. Since AutoHotey is a weakly typed prototype-based language, this fact is completely invisible to the programmer, but in the end good to know and to understand.
 
 ### Controller Actions
-ControllerAction (*) objects are very simple. They define a label, which might be displayed by the button box visual and the define the method fireAction (*) which will be triggered by the function. Although actions might be created and registered to their mode or plugin anytime, normally they are created by the mode or plugin during initialization, for example based on configuration data.
+Instances of ControllerAction (*) are very simple. They define a label, which might be displayed by the button box visual representation and they implement the fireAction (*) method, which will be triggered by the function. Although actions might be created and registered to their mode or plugin anytime, normally they are created during the initialization process, most of the time based on configuration data.
 
 ### Button Box
 
 ### Example
+
+The following example shows some of the concepts introduced above. The code shown here is the most part the ACC Plugin, which comes with the Simulator Controller distribution.
+
+Let's start with the plugin class definition:
+
+	class ACCPlugin extends ControllerPlugin {
+		iDriveMode := false
+		
+		Plugin[] {
+			Get {
+				return kACCPlugin
+			}
+		}
+
+		class DriveMode extends ControllerMode {
+			Mode[] {
+				Get {
+					return kDriveMode
+				}
+			}
+		}
+		
+		...
+		
+The *ACCPlugin* defines one mode class named *DriveMode*. To keep the global namespace as clean as possible, we use an innerclass defintion style. Second the action class, which handles the ingame chat messages, will be defined also as an inner subclass of *ControllerAction*:
+
+		...
+		
+		class ChatAction extends ControllerAction {
+			iMessage := ""
+			
+			Message[] {
+				Get {
+					return this.iMessage
+				}
+			}
+			
+			__New(function, label, message) {
+				this.iMessage := message
+				
+				base.__New(function, label)
+			}
+			
+			fireAction(function, trigger) {
+				message := this.Message
+				
+				Send {Enter}
+				Sleep 100
+				Send %message%
+				Sleep 100
+				Send {Enter}
+			}
+		}
+		
+		...
+
+As you can see, the only important part of the *ChatAction* class is the *fireAction* method, which sends the chat message to the chat list by emulating keyboard input. Now we come to the body of the *ACCPlugin* class, where everything is brought together:
+
+		...
+		
+		__New(controller, name, configuration := false) {
+			this.iDriveMode := new this.DriveMode(this)
+			
+			base.__New(controller, name, configuration)
+			
+			this.registerMode(this.iDriveMode)
+		}
+		
+		runningSimulator() {
+			return isACCRunning() ? "Assetto Corsa Competizione" : false
+		}
+		
+		simulatorStartup(simulator) {
+			base.simulatorStartup(simulator)
+			
+			if (inList(this.Simulators, simulator)) {
+				this.Controller.setMode(this.iDriveMode)
+			}
+		}
+		
+		loadFromConfiguration(configuration) {
+			base.loadFromConfiguration(configuration)
+			
+			for descriptor, message in getConfigurationSectionValues(configuration, "Chat Messages", Object()) {
+				function := this.Controller.findFunction(descriptor)
+				
+				if (function != false) {
+					message := string2Values("|", message)
+				
+					this.iDriveMode.registerAction(new this.ChatAction(function, message[1], message[2]))
+				}
+				else
+					logMessage(kLogWarn, "Controller function " . descriptor . " not found in plugin " . this.Plugin . " - please check the setup")
+			}
+		}
+	}
+	
+In the implementation of *loadFromConfiguration* all chat messages are retrieved from the configuration map, the corresponding controller functions are looked up and actions for each chat message are created and associated with these functions. The actions are registered for the "Drive" mode, thereby assuring, that chat messages will only be available when this mode is active.
+
+The *ACCPlugin* is aware of "Assetto Corsa Competizione", as you can see by the implementation of the *runningSimulator* method above. Since "Assetto Corsa Competizione" might also configured in the setup tool (*) as a required simulator for this plugin, the "Drive" mode will only be active, i.e. available, when Assetto Corsa Competizione is running. As a convinience function, the implmentation of the *simulatorStartup* method  will automatically switch to "Drive" mode, when ACC has been started, thereby making the chat messages buttons available on the hardware controller.
