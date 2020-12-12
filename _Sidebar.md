@@ -24,3 +24,4 @@ Devlopment Guide
       - [ControllerCustomFunction](hhttps://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllercustomfunction-extends-simulatorcontrollerfunction-simulator-controllerahk)
       - [ControllerPlugin]
       - [ControllerMode]
+      - [ControllerAction]
