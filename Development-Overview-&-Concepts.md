@@ -13,7 +13,7 @@ A plugin must not follow a specific pattern, it simply loads and executes code i
 
 The Simulator Controller framework has been build around the similar named Singleton Class [SimulatorController](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-simulatorcontroller-extends-configurationitem-simulator-controllerahk). This class implements the complete control flow between the hardware controller elements like buttons, dials and switches and the functionalities provided by a plugin. Since the number of hardware control elements is limited, functionalities may be grouped in so called modes, which may be activated or deactivated as a group. Each mode belongs to a given plugin and only on mode may be active at a given point in time. From the user point of view a mode defines a set of controls as a switchable layer for the hardware controller. In addition, plugins may bind functionality to controller functions independent of a specific mode. This functionality will be available all the time. An example will make it more clear: A toggle switch to enable or disable rig motion feedback might be always available, but detailed control over specific effect intensities might only be useful, while finetuning the feedback levels.
 
-![](./Docs/Images/Class%20Diagram%201.jpg)
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Class%20Diagram%201.JPG)
 
 
 ### Plugins and Modes
