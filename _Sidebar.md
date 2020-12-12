@@ -21,5 +21,6 @@ Devlopment Guide
       - [Controller1WayToggleFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controller1waytogglefunction-extends-simulatorcontrollerfunction-simulator-controllerahk)
       - [ControllerButtonFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllerbuttonfunction-extends-simulatorcontrollerfunction-simulator-controllerahk)
       - [ControllerDialFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllerdialfunction-extends-simulatorcontrollerfunction-simulator-controllerahk)
+      - [ControllerCustomFunction](hhttps://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllercustomfunction-extends-simulatorcontrollerfunction-simulator-controllerahk)
       - [ControllerPlugin]
       - [ControllerMode]
