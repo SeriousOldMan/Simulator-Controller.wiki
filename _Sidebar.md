@@ -12,7 +12,7 @@ Devlopment Guide
       - [1WayToggleFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#1waytogglefunction-extends-controllerfunction-classesahk)
       - [ButtonFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#buttonfunction-extends-controllerfunction-classesahk)
       - [DialFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#dialfunction-extends-controllerfunction-classesahk)
-      - [CustomFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#customfunction-extends-controllerfunction-classesahk]
+      - [CustomFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#customfunction-extends-controllerfunction-classesahk)
       - [Plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#plugin-extends-configurationitem-classesahk)
     - Controller Classes
       - [SimulatorController](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-simulatorcontroller-extends-configurationitem-simulator-controllerahk)
