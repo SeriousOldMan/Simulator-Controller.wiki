@@ -163,7 +163,7 @@ Concrete implementation for custom or external function. The triggers returned b
 ***
 
 ## Plugin extends [ConfigurationItem](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
-A plugin is used by the Simulator Controller framework to integrate custome code and extensions. Plugins can be configured by the setup tool (*). Especially the more complex plugins may define a set of configuration parameters to define the function mapping, initial values for dynamic parameters, and so on. A special subclass named ControllerPlugin (*) exists, which provides additional functionality to interact with the single instance of [SimulatorController](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-simulatorcontroller-extends-configurationitem-simulator-controllerahk), handle plugin modes and connect to controller functions. The base class *Plugin* only provides the functionality necessary for configuration handling.
+A plugin is used by the Simulator Controller framework to integrate custome code and extensions. Plugins can be configured by the setup tool (*). Especially the more complex plugins may define a set of configuration parameters to define the function mapping, initial values for dynamic parameters, and so on. A special subclass named [ControllerPlugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllerplugin-extends-plugin-simulator-controllerahk) exists, which provides additional functionality to interact with the single instance of [SimulatorController](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-simulatorcontroller-extends-configurationitem-simulator-controllerahk), handle plugin modes and connect to controller functions. The base class *Plugin* only provides the functionality necessary for configuration handling.
 
 ### Public Properties
 
@@ -273,13 +273,13 @@ This method is called when a simulation is starting up. The info is distributed 
 This method is called when a simulation has terminated. The info is distributed to all registered plugins.
 
 #### *connectAction(function :: ControllerFunction, action :: ControllerAction)*
-Connects a given action unambiguously to the given function. All future activation of the function by the controller hardware will trigger the given action. Normally, *connectAction* is called during activation (*) of plugins and modes.
+Connects a given action unambiguously to the given function. All future activation of the function by the controller hardware will trigger the given action. Normally, *connectAction* is called during [activation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#activate) of plugins and modes.
 
 #### *disconnectAction(function :: ControllerFunction, action :: ControllerAction)*
-Disconnects the given action from the given function. Normally, *disconnectAction* is called during deactivation (*) of plugins and modes.
+Disconnects the given action from the given function. Normally, *disconnectAction* is called during [deactivation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#deactivate) of plugins and modes.
 
 #### *fireAction(function :: ControllerFunction, trigger :: String)*
-This is some sort of dispatcher method, since in the end, the fireAction (*) method of the corresponding action is called. This action is retrieved using [getAction](*).
+This is some sort of dispatcher method, since in the end, the [fireAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-fireactionfunction--controllerfunction-trigger--string) method of the corresponding action is called. This action is retrieved using [getAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#getactionfunction--controllerfunction-trigger--string).
 
 #### *setMode(newMode :: ControllerMode)*
 Switches the controller to a different mode. The currently active mode will receive a deactivation and the new mode will be activated, thereby connecting all its actions to the correspondiing controller functions.
@@ -330,7 +330,7 @@ Disables the given trigger (for example "Push") for this controller function, wh
 If the controller has an associated visual representation of the hardware controller, label of the function might be changed with this method. The given color must be a defined HTML color descriptor.
 
 #### *connectAction(action :: ControllerAction)*
-Connects or binds the function to the given action. From now on, every trigger of the hardware controller will result in an activation of the [fireAction](*) method of the action, as long as the function is currently enabled for the trigger in question. Functions will be connected normally during the activation of plugins or modes.
+Connects or binds the function to the given action. From now on, every trigger of the hardware controller will result in an activation of the [fireAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-fireactionfunction--controllerfunction-trigger--string) method of the action, as long as the function is currently enabled for the trigger in question. Functions will be connected normally during the activation of plugins or modes.
 
 #### *disconnectAction(action :: ControllerAction)*
 Disconnects the function from the given action. Functions will be disconnected normally during the deactivation of plugins or modes.
@@ -363,7 +363,7 @@ Concrete implementation for custom or external function. The triggers returned b
 ***
 
 ## ControllerPlugin extends [Plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#plugin-extends-configurationitem-classesahk) ([Simulator Controller.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Simulator%20Controller.ahk))
-This is the main class, that must be implemented to extend the functionality of the simulator controller. Tha base class [Plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#plugin-extends-configurationitem-classesahk) provides all the configuration information, wherease *ControllerPlugin* defines the protocol to interact with the simulator controller and, most important, supplies modes (*) and actions (*).
+This is the main class, that must be implemented to extend the functionality of the simulator controller. Tha base class [Plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#plugin-extends-configurationitem-classesahk) provides all the configuration information, wherease *ControllerPlugin* defines the protocol to interact with the simulator controller and, most important, supplies [modes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllermode-simulator-controllerahk) and [actions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk).
 
 ### Public Properties
 
@@ -371,7 +371,7 @@ This is the main class, that must be implemented to extend the functionality of 
 Returns the controller, where this plugin has been registered.
 	
 #### *Modes[]*
-A list of all [modes](*) defined by this plugin.
+A list of all [modes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllermode-simulator-controllerahk) defined by this plugin.
 	
 #### *Actions[]*
 A list of all actions defined by this plugin.
@@ -392,8 +392,8 @@ Registers the given mode in the plugin.
 
 Note: Normally, this method is called by the constructor method of the mode. Therefore it is almost always unnecessary to call *registerMode* for the plugin directly. But, since all side effects of *registerMode* are idempotent, you can call it for your peace of mind as often as you like.
 
-#### *registerAction(action)*
-Registers the given action in the plugin. In deviation from all other *register...* methods, *registerAction* is not called automatically by the constructor of [ControllerAction](*), since actions might be defined for plugins or for modes.
+#### *registerAction(action :: ControllerAction)*
+Registers the given action in the plugin. In deviation from all other *register...* methods, *registerAction* is not called automatically by the constructor of [ControllerAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk), since actions might be defined for plugins or for modes.
 
 #### *isActive()*
 Returns *true*, if the plugin is considered active. The default implementation is based on the [Active](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#active) property of the base class and therefore adheres to the configuration.
@@ -435,10 +435,10 @@ A list of all actions defined by this mode.
 ### Public Methods
 	
 #### *__New(plugin :: ControllerPlugin)*
-Constructs a new mode. [registerMode](*) is called for the given plugin.
+Constructs a new mode. [registerMode](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#registermodemode--controllermode) is called for the given plugin.
 
 #### *registerAction(action :: ControllerAction)*
-Registers the given action for this mode. In deviation from some other *register...* methods, *registerAction* is not called automatically by the constructor of [ControllerAction](*), since actions might be defined for plugins or for modes.
+Registers the given action for this mode. In deviation from some other *register...* methods, *registerAction* is not called automatically by the constructor of [ControllerAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk), since actions might be defined for plugins or for modes.
 
 #### *findAction(label :: String)*
 Searches for an action with the given name defined by this mode. Returns *false*, if not found.
