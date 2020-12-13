@@ -247,8 +247,8 @@ Searches for a mode with the given name. Returns *false*, if not found.
 #### *findFunction(name :: String)*
 Searches for a controller function with the given descriptor. Returns *false*, if not found.
 
-#### *findAction(function :: ControllerFunction, trigger :: String)*
-Searches for a controller action for the given function / trigger combination. Only currently active actions, which are bound to a function by their mode or plugin, are considered. Returns *false*, if not found.
+#### *getAction(function :: ControllerFunction, trigger :: String)*
+Returns the controller action for the given function / trigger combination. Only currently active actions, which are bound to a function by their mode or plugin, are considered. Returns *false*, if there is no action currently connected to the function.
 
 #### *registerPlugin(plugin :: ControllerPlugin)*
 Registers the given plugin for the controller. If the plugin is active, the *activate* method will be invoked, thereby allowing the plugin to register some actions for controller functions.
@@ -279,7 +279,7 @@ Connects a given action unambiguously to the given function. All future activati
 Disconnects the given action from the given function. Normally, *disconnectAction* is called during deactivation (*) of plugins and modes.
 
 #### *fireAction(function :: ControllerFunction, trigger :: String)*
-This is some sort of dispatcher method, since in the end, the fireAction (*) method of the corresponding action is called. This action is retrieved using [findAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#findactionfunction--controllerfunction-trigger--string).
+This is some sort of dispatcher method, since in the end, the fireAction (*) method of the corresponding action is called. This action is retrieved using [getAction](*).
 
 #### *setMode(newMode :: ControllerMode)*
 Switches the controller to a different mode. The currently active mode will receive a deactivation and the new mode will be activated, thereby connecting all its actions to the correspondiing controller functions.
@@ -385,9 +385,9 @@ Constructs an instance of *ControllerPlugin*. All parameters are required.
 Searches for a mode defined by this plugin with the given name. Returns *false*, if not found.
 
 #### *findAction(label :: String)*
-Searches for an action defined by this plugin with the given name. Returns *false*, if not found.
+Searches for an action with the given name defined by this plugin. Returns *false*, if not found.
 
-#### *registerMode(mode)*
+#### *registerMode(mode :: ControllerMode)*
 Registers the given mode in the plugin.
 
 Note: Normally, this method is called by the constructor method of the mode. Therefore it is almost always unnecessary to call *registerMode* for the plugin directly. But, since all side effects of *registerMode* are idempotent, you can call it for your peace of mind as often as you like.
@@ -407,8 +407,71 @@ This method is called by the controller, when the plugin needs to be deactivated
 #### *runningSimulator()*
 Plugins, that have an understanding of simulator games and can detect their running state, may implement this method to return the name of a currently running simulation.
 
-#### *simulatorStartup(simulator)*
+#### *simulatorStartup(simulator :: String)*
 This is an event handler method called by the controller to notify the plugin, that a simulation just has been started. A plugin may, for example, switch to a specific mode, specialized for the given simulator.
 
 #### *simulatorShutdown()*
 This is an event handler method called by the controller to notify the plugin, that a simulation just has been stopped.
+
+***
+
+## ControllerMode ([Simulator Controller.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Simulator%20Controller.ahk))
+Controller modes represent a layer or group of functionality for the hardware controller. All the actions, that are part of this group, will be defined by the mode. Only one mode may be active for the controller in any given point in time.
+	
+### Public Properties
+
+#### [Abstract] *Mode[]*
+Returns the name of the mode, wich might by displayed in the visual representation of the hardware controller, for example a button box. This property must be implemented by all subclasses.
+	
+#### *Plugin[]*
+Returns the plugin, which has defined this mode.
+	
+#### *Controller[]*
+The controller, where the plugin of this mode has been registered.
+
+#### *Actions[]*
+A list of all actions defined by this mode.
+
+### Public Methods
+	
+#### *__New(plugin :: ControllerPlugin)*
+Constructs a new mode. [registerMode](*) is called for the given plugin.
+
+#### *registerAction(action :: ControllerAction)*
+Registers the given action for this mode. In deviation from some other *register...* methods, *registerAction* is not called automatically by the constructor of [ControllerAction](*), since actions might be defined for plugins or for modes.
+
+#### *findAction(label :: String)*
+Searches for an action with the given name defined by this mode. Returns *false*, if not found.
+
+#### *isActive()*
+Return *true*, if this mode is currently active, which means, that it can be an active mode for the controller. The default implementation will check, whether the mode is dependent on a specific running simulator and will act accordingly.
+
+#### *activate()*
+This method is called by the controller, when the mode will be activated. The default implementation connects all plugin actions to their respective functions.
+
+#### *deactivate()*
+This method is called by the controller, when the mode will be deactivated. The default implementation of *deactivate* disconnects all plugin actions from their respective functions.
+
+***
+
+## ControllerAction ([Simulator Controller.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Simulator%20Controller.ahk))
+This little class represents the actions, which can be connected to the hardware controller functions. An action simply consists of a label, which may be displayed on the visual representation of the controller hardware and the *fireAction* method, which implements the triggerable functionality.
+
+### Public Properties
+
+#### *Function[]*
+Returns the function, to which this action will be connected, when the correspoding plugin or mode is active.
+	
+#### *Controller[]*
+The controller, where the corresponding function has been registered.
+	
+#### *Label[]*
+Returns the label of this action.
+	
+### Public Methods
+
+#### *__New(function :: ControllerFunction, label :: String := "")*
+Constructs an instance of *ControllerAction*.
+
+#### [Abstract] *fireAction(function :: ControllerFunction, trigger :: String)*
+This method must be implemented by every subclass of *ControllerAction* and act according to the supplied trigger argument.
