@@ -258,7 +258,7 @@ Note: Normally, this method is called by the constructor of the plugin. Therefor
 #### *registerMode(plugin :: ControllerPlugin, mode :: ControllerMode)*
 Registers the given mode of the given plugin for the controller.
 
-Note: Normally, this method is called by the *registerMode* method of the plugin. Therefore it is almost always unnecessary to call *registerMode* for the controller directly. But, since all side effects of *registerMode* are idempotent, so you can call it for your peace of mind as often as you like.
+Note: Normally, this method is called by the *registerMode* method of the plugin. Therefore it is almost always unnecessary to call *registerMode* for the controller directly. But, since all side effects of *registerMode* are idempotent, you can call it for your peace of mind as often as you like.
 
 #### *isActive(modeOrPlugin :: TypeUnion(ControllerPlugin, ControllerMode))*
 Returns *true*, if the given plugin or mode is active. Plugins may be deactivated according to configuration information, whereas modes may be deactivated based on a dynamic test. For example, modes might only be active, if a simulator game is running.
@@ -361,3 +361,54 @@ Concrete implementation for rotary dials. The triggers returned by *Trigger[]* a
 Concrete implementation for custom or external function. The triggers returned by *Trigger[]* are ["Call"] for a generic activation of the function. Normally, custom functions are not bound to a hardware controller, but serve as an interface for other event sources, like a voice control software or a keyboard macro tool.
 
 ***
+
+## ControllerPlugin extends [Plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#plugin-extends-configurationitem-classesahk) ([Simulator Controller.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Simulator%20Controller.ahk))
+This is the main class, that must be implemented to extend the functionality of the simulator controller. Tha base class [Plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#plugin-extends-configurationitem-classesahk) provides all the configuration information, wherease *ControllerPlugin* defines the protocol to interact with the simulator controller and, most important, supplies modes (*) and actions (*).
+
+### Public Properties
+
+#### *Controller[]* {
+Returns the controller, where this plugin has been registered.
+	
+#### *Modes[]*
+A list of all [modes](*) defined by this plugin.
+	
+#### *Actions[]*
+A list of all actions defined by this plugin.
+
+### Public Methods
+
+#### *__New(controller :: SimulatorController, name :: String, configuration :: ConfigurationMap)*
+Constructs an instance of *ControllerPlugin*. All parameters are required.
+
+#### *findMode(name :: String)*
+Searches for a mode defined by this plugin with the given name. Returns *false*, if not found.
+
+#### *findAction(label :: String)*
+Searches for an action defined by this plugin with the given name. Returns *false*, if not found.
+
+#### *registerMode(mode)*
+Registers the given mode in the plugin.
+
+Note: Normally, this method is called by the constructor method of the mode. Therefore it is almost always unnecessary to call *registerMode* for the plugin directly. But, since all side effects of *registerMode* are idempotent, you can call it for your peace of mind as often as you like.
+
+#### *registerAction(action)*
+Registers the given action in the plugin. In deviation from all other *register...* methods, *registerAction* is not called automatically by the constructor of [ControllerAction](*), since actions might be defined for plugins or for modes.
+
+#### *isActive()*
+Returns *true*, if the plugin is considered active. The default implementation is based on the [Active](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#active) property of the base class and therefore adheres to the configuration.
+
+#### *activate()*
+This method is called by the controller, when the plugin needs to be activated. Normally, an active plugin gets activated in the moment, when it is registered in the controller. The default implementation connects all plugin actions to their respective functions.
+
+#### *deactivate()*
+This method is called by the controller, when the plugin needs to be deactivated. The default implemention of the controller never deactivates plugins, but a subclass may provide this functionality. The default implementation of *deactivate* disconnects all plugin actions from their respective functions.
+
+#### *runningSimulator()*
+Plugins, that have an understanding of simulator games and can detect their running state, may implement this method to return the name of a currently running simulation.
+
+#### *simulatorStartup(simulator)*
+This is an event handler method called by the controller to notify the plugin, that a simulation just has been started. A plugin may, for example, switch to a specific mode, specialized for the given simulator.
+
+#### *simulatorShutdown()*
+This is an event handler method called by the controller to notify the plugin, that a simulation just has been stopped.
