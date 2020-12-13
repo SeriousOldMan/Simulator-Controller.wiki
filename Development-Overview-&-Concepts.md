@@ -19,11 +19,17 @@ A specific hardware control element is represented in code by an instance of the
 
 ### Plugins
 
+Plugins group a set of extensions for the Simulator Controller. The main purpose of a plugin is to define some [actions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk), either directly or with the help of one or more [controller modes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllermode-simulator-controllerahk), which group a set of actions, which can be activated or deactivated together. Plugins may range from simple extensions like sending predefined messages to an ingame chat system (see the [example](*) below), or they may provide complete control over applications like SimHub or SimFeedback.
+
+To be as flexible as possible, plugins may be configured by the setup tool (*) and can define a set of [parameters](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#hasargumentparameter), which can be supplied with values in the configuration. See the documentatio for the included plugins, to get an understanding about plugin arguments.
+
+Plugins may be activated or deactivated in the configuration as well, which might be helpful in some situations. Beside that^, a plugin may be configured only to be active (concrete: the [modes] of the plugin) only, when a specific simulation game is currently running.
 
 ### Modes
 
+Each plugin may define one or more [modes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllermode-simulator-controllerahk), which group a set of functions and actions. Controller modes represent a layer or group of functionality for the hardware controller. All the actions, that are part of this group, will be connected to their corresponding functions, when their mode becomes the active one. Only one mode may be active for the controller in any given point in time.
 
-### Controller Functions
+### Functions
 
 Instances of [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-controllerfunction-simulator-controllerahk) represent the active elements of a hardware controller - buttons, dials, switches and so on. A function must be connected to an [action](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk) to be useful. This mapping is handled by [plugins](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllerplugin-extends-plugin-simulator-controllerahk) and [modes}(https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllermode-simulator-controllerahk), since both can take ownership of a function and define the corresponding Action. Whereas modes may connect a function to an action only as long they are the currently active mode of the simulator controller (https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-simulatorcontroller-extends-configurationitem-simulator-controllerahk) (i.e. the currently active layer of a button box), plugins can define actions and bind them to functions, so that they are available all the time. Functions might be enabled or disabled according to the current state of their mode or plugin and they can give visual feedback, if a visual button box representation has been defined. For example, if you increase the force feedback of your steering wheel with a dial knob, the current feedback strength might be dislayed below the dial. Normally this is handled by the action, when the [fireAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-fireactionfunction--controllerfunction-trigger--string) method is called.
 
@@ -34,7 +40,7 @@ Every function define one or more trigger (for example "On", "Off", "Push", "Inc
 
 Several subclasses of [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-controllerfunction-simulator-controllerahk) define specialized behaviour, for example [Controller2WayToggleFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controller2waytogglefunction-extends-simulatorcontrollerfunction-simulator-controllerahk) can trigger to different action methods, since they have an On and an Off state. See the [class reference](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference) for details on all subclasses of [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-controllerfunction-simulator-controllerahk).
 
-### Controller Actions
+### Actions
 Instances of [ControllerAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk) are very simple. They define a label, which might be displayed by the button box visual representation and they implement the [fireAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-fireactionfunction--controllerfunction-trigger--string) method, which will be triggered by the function. Although actions might be created and registered to their mode or plugin anytime, normally they are created during the initialization process, most of the time based on configuration data.
 
 ### Button Box
