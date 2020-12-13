@@ -13,3 +13,13 @@ As already mentioned in the [README](https://github.com/SeriousOldMan/Simulator-
 The startup process of Simulator Controller can entertain you with splash images and even play videos and emotional songs while starting all the components or your favorite simulation game (no worry, this can be completely switched off using the setup tool (*), if you prefer a more reduced kind of life style). The standard distribution comes with some default media from the GT3 world, but, since every racer or even pilot might have a different taste, you can install your own media files. You will find all the media files in the *Resources/Splash Media* folder, you can put any JPG GIF, WAV or MP3 file their, as long as pictures implement a strict 16:9 format. Last but not least, you can use the configuration tool to choose between picture carousel or GIF animation, whether to play on of the sound files during startup, and so on.
 
 ## Setup
+
+The different components of Simulator Controller can be customized to a large extent. Part of this customization is handled by the setup process, which typically you need to do only once, or maybe, when the configuration of your simulation rig might change in the future. This overall setup is handled by a specialized graphical tool, which will be described in the following chapter. Other customization, which address special aspects of the operation of the different applications of Simulator Controller, are handled by configuration dialogs, which will be described in the corresponding documentation chapter about these applications.
+
+### Running the setup tool
+
+The setup tool is located in the *Binaries* folder and is named *Simulator Setup.exe*. If you start this little tool, the following window will be opened.
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Documentation/Images/Setup%20Tool.JPG)
+
+Beside starting the setup application as usual, there are two hidden modifiers. First, if hold the control key down, while starting the setup tool, any currently available configuration file in the *Config* folder will be ignored and the setup will start with a fresh, completely empty configuration.
