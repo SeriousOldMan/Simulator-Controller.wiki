@@ -22,6 +22,6 @@ Devlopment Guide
       - [ControllerButtonFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllerbuttonfunction-extends-controllerfunction-simulator-controllerahk)
       - [ControllerDialFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllerdialfunction-extends-controllerfunction-simulator-controllerahk)
       - [ControllerCustomFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllercustomfunction-extends-controllerfunction-simulator-controllerahk)
-      - [ControllerPlugin]
+      - [ControllerPlugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllerplugin-extends-plugin-simulator-controllerahk)
       - [ControllerMode]
       - [ControllerAction]
