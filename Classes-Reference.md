@@ -209,7 +209,7 @@ This class property returns the single instance of *SimulatorController*.
 Returns the controller configuration map, not to be confused with the complete simulator configration map. This small configuration defines settings for controller notifications such as tray tips and buttonbox visuals and is maintained by the configuration tool (*).
 	
 #### *ButtonBox[]*
-Returns an instance of the singleton class ButtonBox (*). This instance must be created by a specialized plugin. See [this simple example](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Plugins/ButtonBox%20Plugin.ahk) for reference.
+Returns an instance of the singleton class [ButtonBox](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-singleton-buttonbox-extends-configurationitem-simulator-controllerahk). This instance must be created by a specialized plugin. See [this simple example](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Plugins/ButtonBox%20Plugin.ahk) for reference.
 	
 #### *Functions[]*
 Returns a list of all functions defined by all registered plugins.
@@ -254,7 +254,7 @@ Searches for a controller function with the given descriptor. Returns *false*, i
 Returns the controller action for the given function / trigger combination. Only currently active actions, which are bound to a function by their mode or plugin, are considered. Returns *false*, if there is no action currently connected to the function.
 
 #### *registerButtonBox(buttonBox :: ButtonBox)*
-Registers a visual representation for the hardware controller. This method is automatically call by the constructor of [ButtonBox](*).
+Registers a visual representation for the hardware controller. This method is automatically call by the constructor of [ButtonBox](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-singleton-buttonbox-extends-configurationitem-simulator-controllerahk).
 
 #### *registerPlugin(plugin :: ControllerPlugin)*
 Registers the given plugin for the controller. If the plugin is active, the *activate* method will be invoked, thereby allowing the plugin to register some actions for controller functions.
@@ -513,7 +513,7 @@ The time in milliseconds, the button box may be visible, after an action has bee
 ### Public Methods
 
 #### *__New(controller :: SimulatorController, configuration :: ConfigurationMap := false)*
-Constructs a button box. The single instance will be bound to the *Instance* property of teh *ButtonBox* class. The button box is automatically registered for the controller using [registerButtonBox](*).
+Constructs a button box. The single instance will be bound to the *Instance* property of teh *ButtonBox* class. The button box is automatically registered for the controller using [registerButtonBox](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#registerbuttonboxbuttonbox--buttonbox).
 	
 #### [Abstract] *createWindow(ByRef window :: String, ByRef windowWidth :: Integer, ByRef windowHeight :: Integer)*
 This method must be implemented by a subclass of *ButtonBox*. The window with its Gui controls for the visual representation of the button box must be created and the Gui prefix for this window (see the [AutoHotkey documentation](https://www.autohotkey.com/docs/commands/Gui.htm) for an explanation), and its width and height must be returned through the reference parameters of the method call.
