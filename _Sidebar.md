@@ -5,7 +5,7 @@
     - [Plugins](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-plugins)
     - [Applications](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-applications)
 
-Devlopment Guide
+[Devlopment Guide](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts)
   - [Overview & Concepts](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts)
     - [Overview](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts#overview)
     - [Code Example](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts#example)
