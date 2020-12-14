@@ -74,6 +74,10 @@ This tab represents the most important, the most versatile and also the most dif
 
 In the top section you define how many functional elements of each type are available on your hardware controller. Simulator Controller can handle as many 1-way and 2-way toggle switches, normal push buttons and 2-way rotary dials as you like. Beside that, a fith function type *Custom* is available to connect external trigger (for example macro tools for voice recognition) to the Simulator Controller.
 
+In the *Bindings* group, you define one or two hotkeys and corresponding actions, depending on whether you have defined a unary or binary function type. 2-way toggles and dials need two bindings for the "On" and "Off", respectivly the "Increase" and "Decrease" trigger, The binding of a function happens by defining [hotkeys](*), which might trigger the given function. You can define more than one hotkey descriptor, delimited by the vertical bar "|", for each trigger in the controller tab. This might be useful, if you have several sources, which can trigger a given function. For example you might have a function, which can be triggered by pushing a button on the controller, but also from the keyboard, which might be emulated by another tool, for example voice recognition.
+
+Beside the hotkey(s), a function may define an [action](*), which must be a function call in the scripting language. For all functions managed by plugins, you can leave the action field empty, since in the Simulator Controller framework, actions are represented by instances of [ControllerAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk).
+
 #### Hotkeys
 
 The central concept to connect to your hardware controller or to other external trigger is a *Hotkey*. A hotkey is a concept of the Windows operating system, whereby a combination of several keys on the keyboard, mouse or other controlling device might trigger a predefined action. The AutoHotkey language defines a special syntax to define hotkeys. You will find a comprehensive guide to this syntax and all available keys in the [documentation](https://www.autohotkey.com/docs/Hotkeys.htm) of AutoHotkey. For example the string <^<!F1 defines a hotkey for function key one (F1), which must be pressed together with the left (<) Control (^) and left (<) Alt (!) key to be triggered. Beside hotkeys for the keyboard or mouse events, AutoHotkey provide a definition for hotkeys for external controllers, called joysticks. For example, 2Joy7 defines the seventh button on the second controller connected to the PC.
@@ -93,6 +97,35 @@ Below you will find only a brief and incomplete overview over the possible hotke
 | LMouse, RMouse | The left and the right mouse button. |
 | {X}Joy{Y}| The y-th button on the x-th connected joystick or general hardware controller. Example: "2Joy7". You can use the [Key Detector Tool](*) to find out, which button codes your connected controller send. |
 
-#### Key Detector Tool
-
 #### Actions
+
+An action is simply a textual representation of a function call in the scripting language. It simply looks like this: "setMode(Pedal Vibration)", which means, that the "Pedal Vibration" mode should be selected as the active layer for your hardware controller. You can provide zero or more arguments to the function call. All arguments will be passed as strings to the function with the exception of *true* and *false*, which will be passed as literal values (1 and 0).
+
+You can use the following functions for your actions:
+
+| Function | Parameter(s) | Plugin | Description |
+| ------ | ------ | ------ | ------ |
+| setDebug | debug | Builtin | Enables or disables debugging. *debug* must be either *true* or *false*. |
+| setLogLevel | logLevel | Builtin | Set the log level. *logLevel* must be one of "Info", "Warn", "Critical", "Off", where "Info" is the most verbose one. |
+| increaseLogLevel | - | Builtin | Increases the log level, i.e. makes the log information more verbose. |
+| decreaseLogLevel | - | Builtin | Decreases the log level, i.e. makes the log information less verbose. |
+| pushButton | number | Builtin | Virtually pushes the button with the given number. |
+| rotateDial | number, direction | Builtin | Virtually rotates the rotary dial with the given number. *direction* must be one of "Increase" or "Decrease". |
+| switchToggle | type, number, state | Builtin | Virtually switches the toggle switch with the given number. *state* must be one of "On" or "Off" for 2-way toggle switches and "On" for 1-way toggle switches. The type of the toggle switch must be passed as *type*, one of "1WayToggle" and "2WayToggle". |
+| setMode | mode | Builtin | Switches the currently active mode for the hardware controller. See the plugin reference](*) for an in depth explanation of all available modes. |
+| startSimulation | [Optional] simulator | System Plugin | Starts a simulation game. If the simulator name is not provieded, the first one in the list of configured simulators on the *General* tab is used. |
+| stopSimulation | - | System Plugin | Stops the currently running simulation game. |
+| enablePedalVibration | - | Tactile Feedback | Enables the pedal vibration motors, that might be mounted to your pedals. Available depending on the concrete configuration. |
+| disablePedalVibration | - | Tactile Feedback | Disables the pedal vibration motors, that might be mounted to your pedals. Available depending on the concrete configuration. |
+| enableFrontChassisVibration | - | Tactile Feedback | Enables the chassis vibration bass shakers that might be mounted to the front of your simulation rig. Available depending on the concrete configuration. |
+| disableFrontChassisVibration | - | Tactile Feedback | Disables the chassis vibration bass shakers that might be mounted to the front of your simulation rig. Available depending on the concrete configuration. |
+| enableRearChassisVibration | - | Tactile Feedback | Enables the chassis vibration bass shakers that might be mounted to the rear of your simulation rig. Available depending on the concrete configuration. |
+| disableRearChassisVibration | - | Tactile Feedback | Disables the chassis vibration bass shakers that might be mounted to the rear of your simulation rig. Available depending on the concrete configuration. |
+| disableRearChassisVibration | - | Tactile Feedback | Disables the chassis vibration bass shakers that might be mounted to the rear of your simulation rig. Available depending on the concrete configuration. |
+| startMotion | - | Motion Feedback | Starts the motion feedback system of your simulation rig. Available depending on the concrete configuration. |
+| stopMotion | - | Motion Feedback | Stops the motion feedback system of your simulation rig and brings the rig back to its resting position. Available depending on the concrete configuration. |
+
+
+
+
+#### Key Detector Tool
