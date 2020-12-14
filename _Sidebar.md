@@ -1,32 +1,3 @@
-Skip to content
-Search or jump to…
-
-Pull requests
-Issues
-Marketplace
-Explore
- 
-@SeriousOldMan 
-SeriousOldMan
-/
-Simulator-Controller
-1
-00
-Code
-Issues
-1
-Pull requests
-Actions
-Projects
-Wiki
-Security
-Insights
-Settings
-Editing _Sidebar
-_Sidebar
-    
-Edit mode: 
-Markdown
 [Home](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Home)
 
 [Installation & Setup](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup)
