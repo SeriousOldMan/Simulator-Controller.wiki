@@ -10,7 +10,7 @@ As already mentioned in the [README](https://github.com/SeriousOldMan/Simulator-
 
 ## Using your own pictures, videos and sounds for all the splash screens
 
-The startup process of Simulator Controller can entertain you with splash images and even play videos and emotional songs while starting all the components or your favorite simulation game (no worry, this can be completely switched off using the setup tool (*), if you prefer a more reduced kind of life style). The standard distribution comes with some default media from the GT3 world, but, since every racer or even pilot might have a different taste, you can install your own media files. You will find all the media files in the *Resources\Splash Media* folder, you can put any JPG GIF, WAV or MP3 file their, as long as pictures implement a strict 16:9 format. Last but not least, you can use the configuration tool to choose between picture carousel or GIF animation, whether to play on of the sound files during startup, and so on.
+The startup process of Simulator Controller can entertain you with splash images and even play videos and emotional songs while starting all the components or your favorite simulation game (no worry, this can be completely switched off using the [setup tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#setup), if you prefer a more reduced kind of life style). The standard distribution comes with some default media from the GT3 world, but, since every racer or even pilot might have a different taste, you can install your own media files. You will find all the media files in the *Resources\Splash Media* folder, you can put any JPG GIF, WAV or MP3 file their, as long as pictures implement a strict 16:9 format. Last but not least, you can use the configuration tool to choose between picture carousel or GIF animation, whether to play on of the sound files during startup, and so on.
 
 # Setup
 
@@ -74,9 +74,9 @@ This tab represents the most important, the most versatile and also the most dif
 
 In the top section you define how many functional elements of each type are available on your hardware controller. Simulator Controller can handle as many 1-way and 2-way toggle switches, normal push buttons and 2-way rotary dials as you like. Beside that, a fith function type *Custom* is available to connect external trigger (for example macro tools for voice recognition) to the Simulator Controller.
 
-In the *Bindings* group, you define one or two hotkeys and corresponding actions, depending on whether you have defined a unary or binary function type. 2-way toggles and dials need two bindings for the "On" and "Off", respectivly the "Increase" and "Decrease" trigger, The binding of a function happens by defining [hotkeys](*), which might trigger the given function. You can define more than one hotkey descriptor, delimited by the vertical bar "|", for each trigger in the controller tab. This might be useful, if you have several sources, which can trigger a given function. For example you might have a function, which can be triggered by pushing a button on the controller, but also from the keyboard, which might be emulated by another tool, for example voice recognition.
+In the *Bindings* group, you define one or two hotkeys and corresponding actions, depending on whether you have defined a unary or binary function type. 2-way toggles and dials need two bindings for the "On" and "Off", respectivly the "Increase" and "Decrease" trigger, The binding of a function happens by defining [hotkeys](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#hotkeys), which might trigger the given function. You can define more than one hotkey descriptor, delimited by the vertical bar "|", for each trigger in the controller tab. This might be useful, if you have several sources, which can trigger a given function. For example you might have a function, which can be triggered by pushing a button on the controller, but also from the keyboard, which might be emulated by another tool, for example voice recognition.
 
-Beside the hotkey(s), a function may define an [action](*), which must be a function call in the scripting language. For all functions managed by plugins, you can leave the action field empty, since in the Simulator Controller framework, actions are represented by instances of [ControllerAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk).
+Beside the hotkey(s), a function may define an [action](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#actions), which must be a function call in the scripting language. For all functions managed by plugins, you can leave the action field empty, since in the Simulator Controller framework, actions are represented by instances of [ControllerAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk).
 
 #### Hotkeys
 
@@ -95,7 +95,7 @@ Below you will find only a brief and incomplete overview over the possible hotke
 | F1 - Fn | A function key on the keyboard, if avilable. |
 | Numpad0 - Numpad9 | A numpad key on the keyboard, if avilable. These will only be send, if NumLock is activated on the keyboard. |
 | LMouse, RMouse | The left and the right mouse button. |
-| {X}Joy{Y}| The y-th button on the x-th connected joystick or general hardware controller. Example: "2Joy7". You can use the [Key Detector Tool](*) to find out, which button codes your connected controller send. |
+| {X}Joy{Y}| The y-th button on the x-th connected joystick or general hardware controller. Example: "2Joy7". You can use the [Key Detector Tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#key-detector-tool) to find out, which button codes your connected controller send. |
 
 #### Actions
 
@@ -112,7 +112,7 @@ You can use the following functions for your actions:
 | pushButton | number | Builtin | Virtually pushes the button with the given number. |
 | rotateDial | number, direction | Builtin | Virtually rotates the rotary dial with the given number. *direction* must be one of "Increase" or "Decrease". |
 | switchToggle | type, number, state | Builtin | Virtually switches the toggle switch with the given number. *state* must be one of "On" or "Off" for 2-way toggle switches and "On" for 1-way toggle switches. The type of the toggle switch must be passed as *type*, one of "1WayToggle" and "2WayToggle". |
-| setMode | mode | Builtin | Switches the currently active mode for the hardware controller. See the plugin reference](*) for an in depth explanation of all available modes. |
+| setMode | mode | Builtin | Switches the currently active mode for the hardware controller. See the [plugin reference](*) for an in depth explanation of all available modes. |
 | startSimulation | [Optional] simulator | System Plugin | Starts a simulation game. If the simulator name is not provieded, the first one in the list of configured simulators on the *General* tab is used. |
 | stopSimulation | - | System Plugin | Stops the currently running simulation game. |
 | enablePedalVibration | - | Tactile Feedback | Enables the pedal vibration motors, that might be mounted to your pedals. Available depending on the concrete configuration. |
@@ -125,7 +125,22 @@ You can use the following functions for your actions:
 | startMotion | - | Motion Feedback | Starts the motion feedback system of your simulation rig. Available depending on the concrete configuration. |
 | stopMotion | - | Motion Feedback | Stops the motion feedback system of your simulation rig and brings the rig back to its resting position. Available depending on the concrete configuration. |
 
-
-
-
 #### Key Detector Tool
+
+This little tool will help you identifying the button numbers of your hardware controller. If you push the "Key Detector" button, a flying tool tip will apear next to your mouse cursor, which provide some information about your connected controller devices and the buttons or other triggers, that are currently beeing pushed there. To disable the tool tip, press the "Key Detector" button for a second time.
+
+### Tab *Launchpad*
+
+On the launchpad, you can define a list of applications, that can be launched by a push of a button on your controller. The "Launch" mode, which belongs to the "System" plugin, will use this list to occupy as many buttons on your controller, as has been defined on the *Controller* tab.
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Documentation/Images/Setup%20Tab%205.JPG)
+
+You need to specify a small label text to display on the visual representation of your controller and you need to choose the application, which will be launched, when the corresponding button is pressed. You can use the "Up" and "Down" buttons to specifiy the position of these applications on the launchpad.
+
+### Tab *Chat*
+
+Many simulation games provide an ingame multiplayer text based chat system. Since it is very difficult and also dangerous to a certain extent to type while driving or flying, you can configure predefined chat messages on this tab. These may be used by several plugins for specific simulators, to help you to send a kudos to your oppenents or even insult or offend them. Chat messages will typically used in a mode of a specific plugin for a simulation game. See the [ACCPlugin](*) for an example.
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Documentation/Images/Setup%20Tab%206.JPG)
+
+You need to specify a small label text to display on the visual representation of your controller and you specifiy the long chat message, which will be send to the ingame chat system. You can use the "Up" and "Down" buttons to specifiy the position of these chat messages on the controller hardware.
