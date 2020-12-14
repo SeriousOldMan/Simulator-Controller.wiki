@@ -1,3 +1,5 @@
+[Home](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Home)
+
 [Installation & Setup](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup)
   - [Installation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#installation)
   - [Setup](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#setup)
