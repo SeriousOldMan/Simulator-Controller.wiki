@@ -9,7 +9,7 @@ Welcome to the Simulator Controller documentation. Here you will find everything
   - [Using Simulator Controller](*)  
     General information how to start and use the Simulator Controller and how to use the available runtime options.	 
 	
-  - [Plugin & Modes](*)  
+  - [Plugin & Modes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes)  
     Reference information for all the builtin plugins and modes.  
 	
   - [Development Guide](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts)  
