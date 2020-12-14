@@ -13,7 +13,7 @@
   - [Constants Reference](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference)
   - [Functions Reference](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference)
   - [Classes Reference](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference)
-    - Configuration Classes
+    - [Configuration Classes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#configuration-classes)
       - [ConfigurationItem](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-configurationitem-classesahk)
       - [Application](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#application-extends-configurationitem-classesahk)
       - [Function](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-function-extends-configurationitem-classesahk)
@@ -23,7 +23,7 @@
       - [DialFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#dialfunction-extends-controllerfunction-classesahk)
       - [CustomFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#customfunction-extends-controllerfunction-classesahk)
       - [Plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#plugin-extends-configurationitem-classesahk)
-    - Controller Classes
+    - [Controller Classes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controller-classes)
       - [SimulatorController](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-simulatorcontroller-extends-configurationitem-simulator-controllerahk)
       - [ControllerFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-controllerfunction-simulator-controllerahk)
       - [Controller2WayToggleFunction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controller2waytogglefunction-extends-controllerfunction-simulator-controllerahk)
