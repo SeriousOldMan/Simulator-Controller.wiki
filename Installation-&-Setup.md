@@ -10,7 +10,7 @@ As already mentioned in the [README](https://github.com/SeriousOldMan/Simulator-
 
 ## Using your own pictures, videos and sounds for all the splash screens
 
-The startup process of Simulator Controller can entertain you with splash images and even play videos and emotional songs while starting all the components or your favorite simulation game (no worry, this can be completely switched off using the setup tool (*), if you prefer a more reduced kind of life style). The standard distribution comes with some default media from the GT3 world, but, since every racer or even pilot might have a different taste, you can install your own media files. You will find all the media files in the *Resources/Splash Media* folder, you can put any JPG GIF, WAV or MP3 file their, as long as pictures implement a strict 16:9 format. Last but not least, you can use the configuration tool to choose between picture carousel or GIF animation, whether to play on of the sound files during startup, and so on.
+The startup process of Simulator Controller can entertain you with splash images and even play videos and emotional songs while starting all the components or your favorite simulation game (no worry, this can be completely switched off using the setup tool (*), if you prefer a more reduced kind of life style). The standard distribution comes with some default media from the GT3 world, but, since every racer or even pilot might have a different taste, you can install your own media files. You will find all the media files in the *Resources\Splash Media* folder, you can put any JPG GIF, WAV or MP3 file their, as long as pictures implement a strict 16:9 format. Last but not least, you can use the configuration tool to choose between picture carousel or GIF animation, whether to play on of the sound files during startup, and so on.
 
 # Setup
 
@@ -22,13 +22,13 @@ The setup tool is located in the *Binaries* folder and is named *Simulator Setup
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Documentation/Images/Setup%20Tool.JPG)
 
-In the following chapter, you will find an explanation of each tab and its content. Before you start experimenting with the setup tool, be sure to make a backup copy of the current configuration file *Simulator Configuration.ini* in the *Config* folder.
+The tool is divided in tabs for each aspect of the setup process. You will find an explanation of each tab and its content below. Before you start experimenting with the setup tool, be sure to make a backup copy of the current configuration file *Simulator Configuration.ini* in the *Config* folder, just to be safe. But you will always find a fresh copy in the *Sources\Tools\Config Templates* folder for your peace of mind.
 
-Beside simply running the setup application by double clicking it, there are two hidden modifiers. First, if you hold the control key down while starting the setup tool, any currently available configuration file in the *Config* folder will be ignored and the setup will start with a fresh, completely empty configuration. And if you hold the shift key down, additional options for developer will be available. These will automatically be available, when an active AutoHotkey installation is detected (by checking if the folder C:\Program Files\AutoHotkey is available).
+Hint: Beside simply running the setup tool by double clicking it, there are two hidden modifiers. First, if you hold the control key down while starting the setup tool, any currently available configuration file in the *Config* folder will be ignored and the setup will start with a fresh, completely empty configuration. And if you hold the shift key down, additional options for developer will be available. These will automatically be available, when an active AutoHotkey installation is detected (by checking if the folder C:\Program Files\AutoHotkey is available).
 
 ## Using the setup tool
 
-The setup tool consists of several pages or tabs. Below you will find a description of each page. Beside the pages, there are the well known buttons "Ok", "Cancel" and "Apply". A fourth button named "Key Detector" will help you identifiying the key codes of your hardware controller, but this will be described in the chapter about the Controller tab.
+The setup tool consists of several pages or tabs. Below you will find a description of each page. Beside the pages, there are the well known buttons "Ok", "Cancel" and "Apply". A fourth button named "Key Detector" will help you identifiying the key codes of your hardware controller, but this will be described in the chapter about the *Controller* tab.
 
 ### Tab *General*
 
@@ -65,3 +65,34 @@ Note: To change the category of an application, you need to edit the *Simulator 
 An application must a have a unique name, you must supply the path to the executable file and sometimes also to a special working directory and you may supply a [window title pattern](https://www.autohotkey.com/docs/misc/WinTitle.htm) according to the AutoHotkey specification. This is used to detect, whether the application is running.
 
 For developers: Sometimes you want magic stuff to happen, when an application is started. For example, you may automatically swith to your favorite team channel when starting your voice chat software. This need some code support, which can be provided in a plugin. You *simply* define a function, which handles this special stuff and reference it here in the application configuration. See the plugins [Core Plugin](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Plugins/Core%20Plugin.ahk), [RST Plugin](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Plugins/RST%20Plugin.ahk) and [AC Plugin](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Plugins/AC%20Plugin.ahk) for some examples.
+
+### Tab *Controller*
+
+This tab represents the most important, the most versatile and also the most difficult to understand part of the setup process. On this page, you describe your hardware controller, for example a button box, and all the functionality available of this controller.
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Documentation/Images/Setup%20Tab%204.JPG)
+
+In the top section you define how many functional elements of each type are available on your hardware controller. Simulator Controller can handle as many 1-way and 2-way toggle switches, normal push buttons and 2-way rotary dials as you like. Beside that, a fith function type *Custom* is available to connect external trigger (for example macro tools for voice recognition) to the Simulator Controller.
+
+#### Hotkeys
+
+The central concept to connect to your hardware controller or to other external trigger is a *Hotkey*. A hotkey is a concept of the Windows operating system, whereby a combination of several keys on the keyboard, mouse or other controlling device might trigger a predefined action. The AutoHotkey language defines a special syntax to define hotkeys. You will find a comprehensive guide to this syntax and all available keys in the [documentation](https://www.autohotkey.com/docs/Hotkeys.htm) of AutoHotkey. For example the string <^<!F1 defines a hotkey for function key one (F1), which must be pressed together with the left (<) Control (^) and left (<) Alt (!) key to be triggered. Beside hotkeys for the keyboard or mouse events, AutoHotkey provide a definition for hotkeys for external controllers, called joysticks. For example, 2Joy7 defines the seventh button on the second controller connected to the PC.
+
+Below you will find only a brief and incomplete overview over the possible hotkeys, to help you to understand the hotkeys found in sample configuration file. Please take a look of the complete [documentation](https://www.autohotkey.com/docs/Hotkeys.htm) of AutoHotkey for further information.
+
+| Symbol | Description |
+| ------ | ------ |
+| ^ | Represents the CTRL key. |
+| ! | Represents the ALT key. |
+| + | Represents the SHIFT key. |
+| < | A modifier for all keys that restrict it to be on the left side of the keyboard. |
+| > | A modifier for all keys that restrict it to be on the right side of the keyboard. |
+| A - Z | A normal alphabetical key on the keyboard. |
+| F1 - Fn | A function key on the keyboard, if avilable. |
+| Numpad0 - Numpad9 | A numpad key on the keyboard, if avilable. These will only be send, if NumLock is activated on the keyboard. |
+| LMouse, RMouse | The left and the right mouse button. |
+| {X}Joy{Y}| The y-th button on the x-th connected joystick or general hardware controller. Example: "2Joy7". You can use the [Key Detector Tool](*) to find out, which button codes your connected controller send. |
+
+#### Key Detector Tool
+
+#### Actions
