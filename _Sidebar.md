@@ -1,3 +1,32 @@
+Skip to content
+Search or jump to…
+
+Pull requests
+Issues
+Marketplace
+Explore
+ 
+@SeriousOldMan 
+SeriousOldMan
+/
+Simulator-Controller
+1
+00
+Code
+Issues
+1
+Pull requests
+Actions
+Projects
+Wiki
+Security
+Insights
+Settings
+Editing _Sidebar
+_Sidebar
+    
+Edit mode: 
+Markdown
 [Home](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Home)
 
 [Installation & Setup](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup)
@@ -9,6 +38,8 @@
     - [Controller](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-controller)
     - [Launchpad](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-launchpad)
     - [Chat](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-chat)
+
+[Plugins & Modes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes)
 
 [Development Guide](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts)
   - [Overview & Concepts](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts)
