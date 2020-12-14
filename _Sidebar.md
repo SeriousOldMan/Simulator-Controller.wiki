@@ -4,6 +4,9 @@
     - [General](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-general)
     - [Plugins](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-plugins)
     - [Applications](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-applications)
+    - [Controller](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-controller)
+    - [Launchpad](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-launchpad)
+    - [Chat](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-chat)
 
 [Devlopment Guide](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts)
   - [Overview & Concepts](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts)
