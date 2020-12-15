@@ -20,7 +20,15 @@ The second group lets you decide whether to start the different feedback compone
 
 ### Customizing Controller Notifications
 
-### Have some fun...
+In the next group, you can decide, how Simulator Controller will notify you about state changes in your simulation rig or in the applications under control of Simulator Controller. Two types of notifications are supported, Tray Tips (small message windows popping up in lower right corner of your main screen) and the Button Box, the visual representation of your controller hardware. Depending on the situation you are in (in simulation game or not), you might want to use different notifications or no notifications at all. You can configure, how long in milliseconds the Tray Tip or the button box window will stay open. For the Button Box, a duration of 9999 ms will be interpreted as forever, which will keep the it open all the time. Also, you can decide where the Button Box will appear. Choose one of the corners of your main screen in the dropdown list below the notification duration input fields.
+
+### Other Settings
+
+In the lower part of the configuration dialog, you can choose the type fo splash screen media, which will be used for your entertainment during the startup process. Please see the [installation guide](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#using-your-own-pictures-videos-and-sounds-for-all-the-splash-screens) on how to install your own media files in the *Resources* folder. If you decide to play a song while starting your Simulator Controller applications and even your favorite simulation game, the song will keep playing until you press the left mouse button or the Escape key, even if *Simulator Startup* has exited already.
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Documentation/Images/Splash%20Screen.JPG)
+
+Last, but not least, you can choose a simulation game from your list of Simulators and start it automatically, after all other startup tasks have finished.
 
 ## Using Simulator Controller
 
