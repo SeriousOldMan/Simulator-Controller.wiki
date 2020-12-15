@@ -54,6 +54,8 @@ The second mode, which is quite similar to the mode "Pedaö Vibration" lets you 
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Documentation/Images/Button%20Box%204.JPG)
 
+You will achieve this controller setup with the following plugin arguments:
+
 	chassisEffects: RPMS Button.1 Button.5, GearShift Button.2 Button.6, WheelsLock Button.3 Button.7, WheelsSlip Button.4 Button.8;
 	frontChassisVibration: On 2WayToggle.4 Dial.1; rearChassisVibration: On 2WayToggle.5 Dial.2
 
