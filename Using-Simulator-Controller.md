@@ -1,0 +1,13 @@
+Using Simulator Controller is quite easy. The most difficult part will be the setup, but fortunately, this has to be done only once. Please see the extensive [Installation & Setup](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup) guide on more information about this task.
+
+Once you have setup and configured everything for your simulation rig, there are two applications, which you will use all the time. Both are located in the *Binaries* folder. Normally, you will run *Simlator Startup.exe* and therefore it might be a good idea to place a link to this application in your Start menu. Using the [setup tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#setup) you can also decide, whether this *Simulator Startup* will be run automatically whenever your PC is started. Depending on your concreate setup, *Simulator Startup* will then start all the component applications including *Simulator Controller.exe*, which then take over the essential part of Simulator Controller, the control of all your simulation applcations and simulator games using your hardware controller.
+
+## Startup Process & Configuration
+
+Before starting up, *Simulator Startup* checks the configuration information. If there is no valid configuration, the configuration and possibly also the setup tool will be launched automatically. You can trigger this for your convinience by holding down the Control key, when running *Simulator Startup*. The following configuration dialog will show up:
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Documentation/Images/Configuration%20Tool.JPG)
+
+With this configuration tool, which is also available as a separate application named *Simulator Configuration.exe*, you can change the runtime setiings for Simulator Controller. In contrast to the general setup, which configures all available components of your simulation rig setup (and to be changed only once in a while), here you decide which of them you want to use from now on and how they should behave.
+
+In the first group, you can decide which of the core appications configured in the [Applications tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-applications) of the setup tool should be started during the startup process. This might be handy, if in a given situation this application is not needed or even would make problems. For example, you want to deactivate a voice control software, if you want take part in an 24h race event and will have a voice chat with your team members.
