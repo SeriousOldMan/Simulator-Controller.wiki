@@ -10,17 +10,17 @@ The distribution of Simulator Controller includes a set of predefined plugins, w
 
 All plugins can be configured in the [Plugins tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-plugins) of the setup tool.
 
-### Plugin *System*
+## Plugin *System*
 
 The "System" plugin is a required part of the core Simulator Controller framework and therefore cannot be deactivated or deleted in the [setup tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#setup). This plugin handles all the applications during the startup process (*) and provides a controller action to switch between the different modes on your hardware controller.
 
-#### Mode *Launch*
+### Mode *Launch*
 
 The "System" plugin creates the controller mode "Launch", which serves as a launchpad for all your important applications, and sets this mode as the currently active mode, when the Simulator Controller starts up. All the applications available on this launchpad can be configured in the [Launchpad tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-launchpad) of the setup tool. If there are less applications configured for the launch pad than buttons are available on your controller hardware, the last button will be bound to a special action, which will let you shutdown your PC. Here is a picture of a button box with the "Launch" mode currently active:
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Documentation/Images/Button%20Box%201.JPG)
 
-#### Configuration
+### Configuration
 
 The "System" plugin accepts one configuration argument in the [Plugins tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-plugins) of the setup tool, which you almost always will provide:
 
@@ -28,7 +28,7 @@ The "System" plugin accepts one configuration argument in the [Plugins tab](http
 	
 The *modeSelector* parameter allows you to define a controller function to switch between modes. You can use binary functions, such as 2-way toggle switches or dials, for switching forward and backward, but a simple push button can also be used. Example: "modeSelector: 2WayToggle.1"
 
-### Plugin *Tactile Feedback*
+## Plugin *Tactile Feedback*
 
 This plugin integrates with [SimHub](https://www.simhubdash.com/) to give you excellent control over your vibration effects. It can handle pedal vibration effects as well as chassis vibration separated between the front and the rear part of your simulation rig.
 
@@ -38,7 +38,7 @@ The "Tactile Feedback" plugin will allow you to enable or disable pedal vibratio
 
 To get the most out of this plugin in the sample configuration presented below, you will need three 2-way toggle switches, two rotary dials and eight push buttons on your controller hardware, although the dials and push buttons may be shared with other modes. But, since all this is fully configurable, you can find a compromise, if your controller provides less control elements. To help you with the configuration of *SimHub*, two shaker profiles are provided in the *Profiles* folder in the Simulator Controller distribution. Please load these profiles, named "...CV..." for chassis vibration and "...PV..." for pedal vibration, and adopt them to the specific configuration of your simulation rig. Using the plugin parameters described below, you can then customize the "Tactile Feedback" plugin to support your concrete hardware setup as best as possible.
 
-#### Mode *Pedal Vibration*
+### Mode *Pedal Vibration*
 
 This mode, which is only available, when *SimHub* is runnning, will let control the pedal vibration effects. In the default configuration, engaged traction control will vibrate the accelerator pedal and the brake pedal will vibrate, when ABS kicks in. But this is completely controlled by the configuration and by the profiles you have set up in *SimHub*. This configuration may look like this:
 
@@ -48,7 +48,7 @@ You can increase or decrease the "TC" and "ABS" intensity using the buttons and 
 
 	pedalEffects: TC Button.1 Button.5, ABS Button.2 Button.6; pedalVibration: On 2WayToggle.3 Dial.1;
   
-#### Mode *Chassis Vibration*
+### Mode *Chassis Vibration*
 
 The second mode, which is quite similar to the mode "Pedaö Vibration" lets you control all the chassis vibration effects. Here are four effects part of the sample configuuration, "RPMS", "GearShift", "WheelsLock" and "WheelsSlip". All these effect may be distributed to the front and the rear with different intensities and effect causes (for example "WheelsSlip" can differntiate between over- and understeer slip amount) according to the profile used in *SimHub*.
 
@@ -59,7 +59,7 @@ You will achieve this controller setup with the following plugin arguments:
 	chassisEffects: RPMS Button.1 Button.5, GearShift Button.2 Button.6, WheelsLock Button.3 Button.7, WheelsSlip Button.4 Button.8;
 	frontChassisVibration: On 2WayToggle.4 Dial.1; rearChassisVibration: On 2WayToggle.5 Dial.2
 
-#### Configuration
+### Configuration
 
 "Tactile Feedback" is quite flexible and therefore provide many plugin parameters. All the arguments for these parameters must be supplied in the [Plugins tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-plugins) of the setup tool.
 
@@ -81,7 +81,7 @@ With this parameters, you define the effects that are part of the "Pedal Vibrati
 
 Note: To supply the labels, that will be displayed for all these effects and triggers on the visual representation of your controller hardware, use the *Labels Editor*, which is available at the [Plugins tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-plugins) of the setup tool.
 
-### Plugin *Motion Feedback*
+## Plugin *Motion Feedback*
 
 The "Motion Feedback" plugin is as flexible as the "Tactile Feedback" plugin. It uses [SimFeedback](https://www.opensfx.com/) to control the motion actuators of your simulation rig. *SimFeedback* which is the software part of a community project for building motion rigs, comes in two flavours, a free edition and a so called expert edition, that needs some sort of commercial license. Only the expert edition supports extensions, which allow you to connect to *SimFeedback* using APIs and control the state of all motion effects and intensities. For the free edition, the plugin "Motion Feedback" tries to control *SimFeedback" using mouse automation, a functionality provvided by AutoHotkey, but there are limitations. Therefore, I strongly recommend to invest in an expert license and install the [SFX-100-Streamdeck](https://github.com/ashupp/SFX-100-Streamdeck) extension and the corresponding console application used to connect to this API.
 
@@ -96,7 +96,7 @@ To globally start or stop the motion actuators of your rig, a plugin action must
 
 The details of this argument will be described below, but as you can see, the initial state for *Motion* is "Off" and this state is controlled by the 2-way toggle switch # 2.
 
-#### Mode *Motion*
+### Mode *Motion*
 
 The plugin defines a single mode to control all motion effects of your simulation rig. This mode is only available, when the motion actuators have been activated. You can enable or disable individual effects and control their intensities. Since there might be quite a lot of individual effects, many more than possibly available dial knobs on your controller this mode provides a selector, with which you can choose an effect to be controlled by the one and only dial.
 
@@ -110,7 +110,7 @@ Using the buttons, you can enable or disable the individual effects, but if you 
 
 As you can see, the effect selector is configured as they button # 8 and will use dial # 2 to control the selected effect.
 
-#### Configuration
+### Configuration
 
 All the arguments for the plugin parameters of the "Motion Feedback" plugin must be supplied in the [Plugins tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-plugins) of the setup tool. For the plugin itself the following arguments are relvant:
 
@@ -132,10 +132,10 @@ With this parameters, you define the effects that are part of the "Motion" mode.
 
 Important: Please be aware, that any spaces in effect names must be substituted with an underscore, since spaces are allowed in *SimFeedback* effect names, but not in the plugin arguments. The underscores will be replaced by spaces again, before beeing transmitted to *SimFeedback*.
 
-### Plugin *ACC*
+## Plugin *ACC*
 
 This plugin handles the *Assetto Corsa Competizione* simulation game. It defines the mode "Drive", which binds all the configured chat messages to buttons on your controller hardware. This plugin needs an application with the name "Assetto Corsa Competizione" to be configured in the [setup tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#setup). Please set "startACC", "stopACC" and "isACCRunning" as special function hooks in this configuration.
 
-### Plugin *AC*
+## Plugin *AC*
 
 This plugin handles the *Assetto Corsa* simulation game. An application with the name "Assetto Corsa" needs to be configured in the [setup tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#setup). Please set "startAC" as a special function hook in this configuration.
