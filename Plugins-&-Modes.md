@@ -59,6 +59,28 @@ You will achieve this controller setup with the following plugin arguments:
 	chassisEffects: RPMS Button.1 Button.5, GearShift Button.2 Button.6, WheelsLock Button.3 Button.7, WheelsSlip Button.4 Button.8;
 	frontChassisVibration: On 2WayToggle.4 Dial.1; rearChassisVibration: On 2WayToggle.5 Dial.2
 
+#### Configuration
+
+"Tactile Feedback" is quite flexible and therefore provide many plugin parameters. All the arguments for these parameters must be supplied in the [Plugins tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-plugins) of the setup tool.
+
+	pedalVibration: *initialState* *onOffFunction* *intensityFunction*;
+	frontChassisVibration: *initialState* *onOffFunction* *intensityFunction*;
+	rearChassisVibration: *initialState* *onOffFunction* *intensityFunction*;
+	
+These three parameters follow the same format and let you control the respective group of vibration effects.
+*initialState* must be either "On" or "Off". Unfortunately, there is no way to query *SimHub* to request the current state of a toggleable effect, so this can get out of sync, if you left it in the other state the last time you used your rig.
+*onOffFunction* will define a controller function to switch the respective vibration effect group on or off. Both, unary and binary functions are supported. This function is connected to the plugin itself and is therefore always available. For all this to function correctly, you must define a trigger in *SimHub* at the respective effect group, which must be named "toggle[*effect*]Vibration", where *effect* is either "Pedal", "FrontChassis" or "RearChassis".
+Last, *intensityFunction*, which is part of the respective mode, will let you control the overall intensity of the effect group. You may have to supply a descriptor for binary function here, unless you only want to increase the intensity all the time. Example: "pedalVibration: On 2WayToggle.3 Dial.1"
+
+In the next step, you need to describe all individual effects for your vibration settings:
+
+	pedalEffects: *effect1* *increaseFunction1* [*decreaseFunction1*], *effect2* *increaseFunction2* [*decreaseFunction3*], ...; 
+	chassisEffects: *effect1* *increaseFunction1* [*decreaseFunction1*], *effect2* *increaseFunction2* [*decreaseFunction3*], ...;
+	
+With this parameter, you define the effects, that are part of the "Pedal Vibration" or "Chassis Vibration" mode. *effectX* is the name of the effect, for example "TC". This name must be identical to that used, when defining the external trigger in *SimHub* according to the pattern "increase[*effect*]Vibration" or "decrease[*effect*]Vibration". For the function bindings, you can use one binary functions, i.e. a rotary dial, for a given effect, or two unary functions, like a push button. Also here, if you only supply one unary function, you may only increase the effect intensity. Example: "chassisEffects: RPMS Dial.2, GearShift Button.2 Button.6"
+
+Note: To supply the labels, that will be displayed for all these effects and triggers on the visual representation of your controller hardware, use the *Labels Editor*, which is available at the [Plugins tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-plugins) of the setup tool.
+
 ### Plugin *Motion Feedback*
 
 ### Plugin *ACC*
