@@ -46,7 +46,7 @@ This mode, which is only available, when *SimHub* is runnning, will let control 
 
 You can increase or decrease the "TC" and "ABS" intensity using the buttons and control the overall vibration intensity using the dial knob. But it may have been configured completely differently. This concrete configuration is the result of the following plugin arguments, which will be described later:
 
-  pedalEffects: TC Button.1 Button.5, ABS Button.2 Button.6; pedalVibration: On 2WayToggle.3 Dial.1;
+	pedalEffects: TC Button.1 Button.5, ABS Button.2 Button.6; pedalVibration: On 2WayToggle.3 Dial.1;
   
 #### Mode *Chassis Vibration
 
@@ -54,8 +54,8 @@ The second mode, which is quite similar to the mode "Pedaö Vibration" lets you 
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Documentation/Images/Button%20Box%204.JPG)
 
-  chassisEffects: RPMS Button.1 Button.5, GearShift Button.2 Button.6, WheelsLock Button.3 Button.7, WheelsSlip Button.4 Button.8;
-  frontChassisVibration: On 2WayToggle.4 Dial.1; rearChassisVibration: On 2WayToggle.5 Dial.2
+	chassisEffects: RPMS Button.1 Button.5, GearShift Button.2 Button.6, WheelsLock Button.3 Button.7, WheelsSlip Button.4 Button.8;
+	frontChassisVibration: On 2WayToggle.4 Dial.1; rearChassisVibration: On 2WayToggle.5 Dial.2
 
 ### Plugin *Motion Feedback*
 
