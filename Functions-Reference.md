@@ -131,6 +131,8 @@ Themes are a collection of pictures or a GIF animation possibly combined with a 
 #### *hideSplashTheme()*
 Closes the current theme based splash window.
 
+***
+
 ## Thread Protection ([Functions.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Functions.ahk))
 In AutoHotkey scripts, running threads may be interrupted by other events, such as keyboard events or timer functions. Using the functions below, it is possible to create protected sections of code, which may not be interrupted.
 
