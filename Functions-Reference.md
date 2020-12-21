@@ -7,11 +7,17 @@ Returns a new empty configuration map. The configuration map is not derived from
 #### *getConfigurationValue(configuration :: ConfigurationMap, section :: String, key :: String, default := false)
 Returns the value defined for the given key or the *default*, if no such key has been defined.
 
+#### *setConfigurationValue(configuration :: ConfigurationMap, section :: String, key :: String, value)*
+Stores the given value for the given key in the configuration map. The value must be convertible to a String representation.
+
 #### *getConfigurationSectionValues(configuration :: ConfigurationMap, section :: String, default := false)*
 Retrieves all key / value pairs for a given section as a map. Returns *default*, if the section does not exist.
 
-#### *setConfigurationValue(configuration :: ConfigurationMap, section :: String, key :: String, value)*
-Stores the given value for the given key in the configuration map. The value must be convertible to a String representation.
+#### *setConfigurationValues(configuration, otherConfiguration)*
+This function takes all key / value pairs from all sections in *otherConfiguration* and copies them to *configuration*.
+
+#### *setConfigurationSectionValues(configuration :: ConfigurationMap, section :: String, values :: Object)*
+Stores all the key / value pairs in the configuration map under the given section.
 
 #### *removeConfigurationValue(configuration :: ConfigurationMao, section :: String, key :: String)*
 Removes the given key and its value from the configuration map.
@@ -73,8 +79,11 @@ Returns a list of absolute paths for all files in the given directories satisfyi
 
 ***
 
-## Collection Helper Functions ([Functions.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Functions.ahk))
+## Collection & String Helper Functions ([Functions.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Functions.ahk))
 Often used collection functions, that are not part of the AutoHotkey language.
+
+#### *substituteVariables(string :: String)*
+Substitutes all variables enclosed by "%" with their values and returns the modified string.
 
 #### *string2Values(delimiter :: String, string :: String, count :: Integer := false)*
 Splits *string* apart using the supplied delimiter and returns the parts as an array. If *count* is supplied, only that much parts are splitted and all remaining ocurrencies of *delimiter* are ignored.
@@ -94,24 +103,30 @@ Sorts the given array in place, using *comparator* to define the order of the el
 ***
 
 ## Splash Screen Handling ([Functions.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Functions.ahk))
-Several applications of Simulator Controller uses a splash window to entertain the user while performing their operations. The splash screen shows different pictures or even an animation using a GIF. All required resources, that are part of the Simulator Controller distribution, are loacated in the *Resources/Splash Media* folder. An additional location for user supplied media exists in the *Simulator Controller\Splash Media* folder in the user *Documents* folder. The user can switch between rotating pictures or a GIF animation using the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-process--configuration).
+Several applications of Simulator Controller uses a splash window to entertain the user while performing their operations. The splash screen shows different pictures or even an animation using a GIF. All required resources, that are part of the Simulator Controller distribution, are normally loacated in the *Resources/Splash Media* folder. An additional location for user supplied media exists in the *Simulator Controller\Splash Media* folder in the user *Documents* folder. The user can define several themes with rotating pictures or a GIF animation with the help of the [themes editor](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#themes-editor).
 
 #### *showSplash(image :: String, alwaysOnTop :: Boolean := true)*
-*showSplash* opens the splash screen showing a picture. *image* must either be a partial path for a JPG or GIF file relative to [kSplashMediaDirectory](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#ksplashmediadirectory-kbuttonboximagesdirectory-kiconsdirectory), for example "Simulator Splash Images\ACC Splash.jpg", or a partial path relative to the *Simulator Controller\Splash Media* folder, which is located in the *Documents* folder of the current user, or an absolute path. 
+*showSplash* opens the splash screen showing a picture. *image* must either be a partial path for a JPG or GIF file relative to [kSplashMediaDirectory](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#ksplashmediadirectory-kbuttonboximagesdirectory-kiconsdirectory), for example "Simulator Splash Images\ACC Splash.jpg", or a partial path relative to the *Simulator Controller\Splash Media* folder, which is located in the *Documents* folder of the current user, or an absolute path.
 
 #### *rotateSplash(alwaysOnTop :: Boolean := true)*
-Uses all JPG files available in [kSplashMediaDirectory](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#ksplashmediadirectory-kbuttonboximagesdirectory-kiconsdirectory) or in the *Simulator Controller\Splash Media* folder, which is located in the *Documents* folder of the current user, as a kind of picture carousel. Every call to *rotateSplash* will show the next picture.
+Uses all JPG files available in [kSplashMediaDirectory](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#ksplashmediadirectory-kbuttonboximagesdirectory-kiconsdirectory) and in the *Simulator Controller\Splash Media* folder, which is located in the *Documents* folder of the current user, as a kind of picture carousel. Every call to *rotateSplash* will show the next picture.
 
 #### *hideSplash()*
-Closes the current splash window.
+Closes the current splash window. Note: If the splash window had been opened using *showSplashTheme*, use *hideSplashTheme* instead.
 
 #### *showSplashAnimation(gif :: String)*
 *gif* must be the name of a GIF file located in [kSplashMediaDirectory](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#ksplashmediadirectory-kbuttonboximagesdirectory-kiconsdirectory) or in the *Simulator Controller\Splash Media* folder, which is located in the *Documents* folder of the current user. *showSplashAnimation* will show this animated GIF in the currently open splash screen window.
+Note: This is a building block function for *showSplashTheme* and will normally not used on its own.
 
 #### *hideSplashAnimation()*
 Finishes the current animation, but the splash screen window stays open.
+Note: This is a building block function for *hideSplashTheme* and will normally not used on its own.
 
-***
+#### *showSplashTheme(theme :: String, songHandler :: TypeUnion(String, FuncObj) := false, alwaysOnTop :: Boolean := true)*
+Themes are a collection of pictures or a GIF animation possibly combined with a sound file. Themes are maintained by the [themes editor](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#themes-editor). *showSplashTheme* opens a splash window according to the themes definition. If *songHandler* is not provided, a default handler will be used, but the song will stop playing, if the current application exits.
+
+#### *hideSplashTheme()*
+Closes the current theme based splash window.
 
 ## Thread Protection ([Functions.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Functions.ahk))
 In AutoHotkey scripts, running threads may be interrupted by other events, such as keyboard events or timer functions. Using the functions below, it is possible to create protected sections of code, which may not be interrupted.
