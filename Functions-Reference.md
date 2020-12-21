@@ -78,7 +78,7 @@ If *fileName* contains an absolute path, itself will be returned. Otherwise, all
 Returns a list of absolute paths for all files in the given directories satisfying *filePattern*.
 
 #### *normalizeFilePath(filePath)*
-Removes all "\*directory*\.." occurrencies from *filePath* and returns this simplified file path.
+Removes all "\\*directory*\\.." occurrencies from *filePath* and returns this simplified file path.
 
 ***
 
