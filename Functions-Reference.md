@@ -114,6 +114,8 @@ Several applications of Simulator Controller uses a splash window to entertain t
 #### *rotateSplash(alwaysOnTop :: Boolean := true)*
 Uses all JPG files available in [kSplashMediaDirectory](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#ksplashmediadirectory-kbuttonboximagesdirectory-kiconsdirectory) and in the *Simulator Controller\Splash Media* folder, which is located in the *Documents* folder of the current user, as a kind of picture carousel. Every call to *rotateSplash* will show the next picture.
 
+Important: This function is deprecated and will be removed in a future version of Simulator Controller. Use *showPlashTheme* instead.
+
 #### *hideSplash()*
 Closes the current splash window. Note: If the splash window had been opened using *showSplashTheme*, use *hideSplashTheme* instead.
 
@@ -130,6 +132,8 @@ Themes are a collection of pictures or a GIF animation possibly combined with a 
 
 #### *hideSplashTheme()*
 Closes the current theme based splash window.
+
+***
 
 ## Thread Protection ([Functions.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Functions.ahk))
 In AutoHotkey scripts, running threads may be interrupted by other events, such as keyboard events or timer functions. Using the functions below, it is possible to create protected sections of code, which may not be interrupted.
@@ -158,7 +162,7 @@ Enables or disables debug mode.
 Return the current log level. May be one of: *kLogInfo*, *kLogWarn*, *kLogCritical* or *kLogOff*.
 
 #### *setLogLevel(logLevel :: OneOf(kLogInfo, kLogWarn, kLogCritical, kLogOff))*
-Sets the current log level. If *logLevel* is *kLogOff*, logging will normally fully supressed.
+Sets the current log level. If *logLevel* is *kLogOff*, logging will normally be fully supressed.
 
 #### *increaseLogLevel()*
 Increases the current log level.
