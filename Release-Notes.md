@@ -7,6 +7,9 @@
 
      Important: You either need to use the setup tool to configure your own splash themes or you need to copy the "[Splash Themes]" and "[Splash Window]" sections from 
 *Resources\Templates\Simulator Configuration.ini* to your local configuration file found in *Simulator Controller\Config* in your user *Documents* folder. Also, be sure to update the runtime configuration of *Simulator Startup.exe* and *Simulator Tools.exe* by holding the Control key down while starting these applications.
+  5. Added a special startup handler for Tactile Feedback (SimHub).
+  
+     Important: If you already defined your own configuration using the [setup tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#setup), please set "startSimHub" as the special startup handler for the "Tactile Feedback" application in the [Applications tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Setup#tab-applications) of the setup tool.
 
 ## 1.1.0-stable, 12/19/20
 
