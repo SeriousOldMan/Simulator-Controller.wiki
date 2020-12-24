@@ -1,5 +1,3 @@
-## Development Backlog
-
 #### Better Support for the Driver...
   1. [ACC Plugin] Hot switching between different sets of ABS and TC settings using voice commands
   2. [Heusinkveld Plugin (new)] Switching between pedal characteristic curves for Heusinkveld pedals while driving
