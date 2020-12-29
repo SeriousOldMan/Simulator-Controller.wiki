@@ -114,6 +114,9 @@ Returns a map, where the key defines the ISO language code and the value the lan
 #### *setLanguage(language :: String)*
 The ISO language code for the target language, for example "de" for German.
 
+#### *getLanguage()*
+Returns the language code for the active language.
+
 #### *translate(string :: String)*
 *string* is a text in English. *translate* reads the translations for the current target language and returns the translated text, or *string* itself, if no translation can be found.
 
