@@ -5,8 +5,8 @@
   3. Unicode based translation support. German translation will be available - other languages can be easily added
   4. Updated photorealistic elements for Button Box
   5. All dialogs may be moved around by clicking in the main title
-  6. For the Motion Feedback plugin all current effect intensity settings will be displayed alternately with effect name in Button Box visual representation
-     - Unfortunately, this is currently not possible for Tactile Feedbackm since SimHub does not provide an interface for querying the current effect settings
+  6. All current effect settings will be displayed alternately with effect name in Button Box visual representation
+     - Only available for the Motion Feedback plugin. Unfortunately, this is currently not possible for Tactile Feedback, since SimHub does not provide an interface for querying the current effect settings at this time
 
 ## 1.3.3-stable, 12/27/20
 
