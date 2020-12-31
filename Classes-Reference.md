@@ -1,10 +1,10 @@
 # Configuration Classes
 
-The following classes are defined in the [Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk) script. They define objects, that can be loaded from or can be saved to a configuration file maintained by the [configuration tool]https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration. Many of these classes will be subclassed and extended with more functionality in other files of the Simulator Controller framework, especially in the script [Simulator Controller.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Simulator%20Controller.ahk). These classes are described [further down below](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controller-classes).
+The following classes are defined in the [Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk) script. They define objects, that can be loaded from or can be saved to a configuration file maintained by the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration). Many of these classes will be subclassed and extended with more functionality in other files of the Simulator Controller framework, especially in the script [Simulator Controller.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Controller/Simulator%20Controller.ahk). These classes are described [further down below](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controller-classes).
 
 ## [Abstract] ConfigurationItem ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
 
-This is the base class for all objects, that can be stored to or retrieved from a configuration file. Generally, configurations are maintaned by the [configuration tool]https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration. During runtime, all configuration data is accessible through the global constant *kSimulatorConfiguration*.
+This is the base class for all objects, that can be stored to or retrieved from a configuration file. Generally, configurations are maintaned by the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration). During runtime, all configuration data is accessible through the global constant *kSimulatorConfiguration*.
 
 ### Public Properties
 
@@ -163,7 +163,7 @@ Concrete implementation for a custom or external function. The triggers returned
 ***
 
 ## Plugin extends [ConfigurationItem](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-configurationitem-classesahk) ([Classes.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Includes/Classes.ahk))
-A plugin is used by the Simulator Controller framework to integrate custom code and extensions. Plugins can be configured by the [configuration tool]https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration. Especially the more complex plugins may define a set of configuration parameters to define the function mapping, initial values for dynamic parameters, and so on. A special subclass named [ControllerPlugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllerplugin-extends-plugin-simulator-controllerahk) exists, which provides additional functionality to interact with the single instance of [SimulatorController](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-simulatorcontroller-extends-configurationitem-simulator-controllerahk), handle plugin modes and connect to controller functions. The base class *Plugin* only provides the functionality necessary for configuration reading and writing.
+A plugin is used by the Simulator Controller framework to integrate custom code and extensions. Plugins can be configured by the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration). Especially the more complex plugins may define a set of configuration parameters to define the function mapping, initial values for dynamic parameters, and so on. A special subclass named [ControllerPlugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllerplugin-extends-plugin-simulator-controllerahk) exists, which provides additional functionality to interact with the single instance of [SimulatorController](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-simulatorcontroller-extends-configurationitem-simulator-controllerahk), handle plugin modes and connect to controller functions. The base class *Plugin* only provides the functionality necessary for configuration reading and writing.
 
 ### Public Properties
 
@@ -422,7 +422,7 @@ This is an event handler method called by the controller to notify the plugin, t
 This is an event handler method called by the controller to notify the plugin, that a simulation just has been stopped.
 
 #### *getLabel(descriptor :: String, default :: String := false)*
-This method can be used to support localization or using different labels depending on the bound function in the visual representation of the controller hardware. The label texts are defined in a special configuration file named *Controller Plugin Labels.ini* located in the *Simulator Controller\Config* folder in the users *Documents* folder. The content of this file is accessible using the [configuration tool]https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration.
+This method can be used to support localization or using different labels depending on the bound function in the visual representation of the controller hardware. The label texts are defined in a special configuration file named *Controller Plugin Labels.ini* located in the *Simulator Controller\Config* folder in the users *Documents* folder. The content of this file is accessible using the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration).
 
 #### *logFunctionNotFound(functionDescriptor :: String)*
 Helper method to log the most common configuration error: A function descriptor is referenced for an action, which is unknown, i.e. is not provided by the current hardware controller.
@@ -503,19 +503,19 @@ This class property returns the single instance of *ButtonBox*.
 Returns the corresponding controller.
 	
 #### *Num1WayToggles[]*
-The number of 1-way toggle switches of the Button Box. This is maintained by the [configuration tool]https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration.
+The number of 1-way toggle switches of the Button Box. This is maintained by the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration).
 
 #### *Num2WayToggles[]*
-The number of 2-way toggle switches of the Button Box. This is maintained by the [configuration tool]https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration.
+The number of 2-way toggle switches of the Button Box. This is maintained by the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration).
 
 #### *NumButtons[]*
-The number of simple push buttons of the Button Box. This is maintained by the [configuration tool]https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration.
+The number of simple push buttons of the Button Box. This is maintained by the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration).
 
 #### *NumDials[]*
-The number of rotary dials of the Button Box. This is maintained by the [configuration tool]https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration.
+The number of rotary dials of the Button Box. This is maintained by the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration).
 
 #### *VisibleDuration[]*
-The time in milliseconds, the Button Box may be visible after an action has been triggered. You can specify two different durations with the [configuration tool]https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration, depending being in a running simulation or not.
+The time in milliseconds, the Button Box may be visible after an action has been triggered. You can specify two different durations with the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration), depending being in a running simulation or not.
 
 ### Public Methods
 
