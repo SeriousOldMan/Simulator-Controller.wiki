@@ -7,7 +7,7 @@
   1. [Tactile & Motion Feedback Plugin] Definition of feedback settings for different tracks and cars, selectable by the touch of a button
   
 #### Button Box Visual Feedback
-  1. Allow for more than one visual reppresentation of controller hardware, if more than one controller is connected to the PC.
+  1. Allow for more than one visual representation of controller hardware, if more than one controller is connected to the PC.
   
 #### General
   1. Plugin support for the configuration tool
