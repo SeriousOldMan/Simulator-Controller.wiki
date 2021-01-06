@@ -4,6 +4,9 @@
 [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes)
 ------
 
+[Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes)
+------
+
 [Installation & Configuration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration)
 ------
   - [Installation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#installation)
