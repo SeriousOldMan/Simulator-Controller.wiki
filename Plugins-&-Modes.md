@@ -159,8 +159,38 @@ Starting with Release 2.0, all pitstop settings of *Assetto Corsa Competizione* 
 Using the buttons and dials you may change the pitstop settings in the same way as using the keyboard. All this will be achieved using the following plugin argument:
 
 	closePitstopApp: {Insert}; openPitstopApp: P;
-	pitstopActions: Strategy Dial.1, Refuel Dial.2 5, TyreSet Button.1 Button.5, TyreCompound Button.2 Button.6,
+	pitstopSettings: Strategy Dial.1, Refuel Dial.2 5, TyreSet Button.1 Button.5, TyreCompound Button.2 Button.6,
 					TyreAllAround Button.3 Button.7, SuspensionRepair Button.4, BodyworkRepair Button.8
+
+### Configuration
+
+First, you need to define, how to open and close the pitstop settings app in *Assetto Corsa Competizione*. If the standard keyboard mapping is used, this will be the "P" and the "Insert" key on the keyboard.
+
+	closePitstopApp: *closeHotkey*; openPitstopApp: *openHotkey*;
+	
+With the plugin parameter *pitstopSettings:* you can supply a list of the settings, you want to tweak from your hardware controller. For most settings, you can supply either one binary or two unary controller function to control the setting, depending on the available buttons or dials. For all *stepped* settings (tyre pressure, fuel amount, and so on) you can supply an additional argument to define the number of increments you want change in one step.
+
+	pitstopSettings: *setting1* *settingFunction1* [*settingSteps1*],
+					 *setting2* *settingFunction2* [*settingSteps2*], ...;
+					 
+See the following table for all the supported settings.
+
+| Setting | Description |
+| ------ | ------ |
+| Strategy | Choose one of the predefined pitstop strategies. |
+| Refuel | Increment or decrement the refuel amount. Supports the additional increments argument. |
+| TyreChange | Enables or disables the tyre management. |
+| TyreCompound | Selects either the Wet or Dry tyre compound. |
+| TyreAllAround | Change the pressure for all tyres at once. Supports the additional increments argument. |
+| TyreFrontLeft | Change the pressure for the front left tyre. Supports the additional increments argument. |
+| TyreFrontRight | Change the pressure for the front right tyre. Supports the additional increments argument. |
+| TyreRearLeft | Change the pressure for the rear left tyre. Supports the additional increments argument. |
+| TyreRearRight | Change the pressure for the rear right tyre. Supports the additional increments argument. |
+| BrakeChange | Enables or disables the brake management. |
+| FrontBrake | Selects the compound for the front brake pads. |
+| RearBrake | Selects the compound for the rear brake pads. |
+| SuspensionRepair | Toggles the repair of the suspension components. |
+| BodyworkRepair | Toggles the repair of all the bodywork. |
 				   
 ## Plugin *AC*
 
