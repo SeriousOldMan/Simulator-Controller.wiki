@@ -196,9 +196,9 @@ Beside controlling the pitstop settings from the button box, all settings are al
 
 Important: To *understand* the pitstop app state of *Assetto Corsa Competizione*, Simulator Controller searches for small picture elements in the graphics of the game window. 
 
-![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Resources/Screen%20Images/ACC/Pit%20Strategy%201.JPG)  |   ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Resources/Screen%20Images/ACC/Compound%201.JPG)   |   ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Resources/Screen%20Images/ACC/Select%20Driver%202.jpg)
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Resources/Screen%20Images/ACC/Pit%20Strategy%201.JPG)     ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Resources/Screen%20Images/ACC/Compound%201.JPG)     ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Resources/Screen%20Images/ACC/Select%20Driver%202.jpg)
 
-The algorithm needs to lear the position of the pitstop app, otherwise it will search the whole screen every 10 seconds, while *Assetto Corsa Competizione* is running. Depending on your screen size and resolution this will consume quite some CPU cycles. Therefore I advice, to open the pitstop app once you are driving for at least 10 seconds. Simulator Controller will learn the position and will only search this screen area from now one and the CPU load will be 10 times less than before.
+The alghorithm needs to lear the position of the pitstop app, otherwise it will search the whole screen every 10 seconds, while *Assetto Corsa Competizione* is running. Depending on your screen size and resolution this will consume quite some CPU cycles. Therefore I advice, to open the pitstop app once you are driving for at least 10 seconds. Simulator Controller will learn the position and will only search this screen area from now one and the CPU load will be 10 times less than before.
 
 ## Plugin *AC*
 
