@@ -6,6 +6,9 @@
   4. A full automatic update system for all user configurations has been implemented. When a new distribution has been installed, the applications check, whether the user configurations needs to be adopted to the new version and perform the necessary changes as automatic, as possible. A full update information will acompany every release from now on in the documentation Wiki for all possible additional steps to be performed by the user.
   5. Much better user experience in all the list elements of the configuration editor. Single click selection is supported for every list and you can move around using the cursor keys. Alt-S as a shortcut to save the current edited element has also been implemented everywhere.
 
+
+  Important: Please follow the instructions in the [update notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes) carefully for this release, to be sure, that your configuration will integrate all the new features.
+
 ## 1.4.4-release, 01/01/21
 
   1. Bugfixes, as always
