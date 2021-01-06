@@ -8,7 +8,7 @@ All these constants define paths pointing to a specific folder in the Simulator 
 Paths for graphical and audio resources contained in the Simulator Controller distribution.
 
 #### *kUserHomeDirectory, kUserConfigDirectory, kUserSplashMediaDirectory, kUserScreenImagesDirectory, kUserPluginsDirectory, kLogsDirectory*
-A special folder *Simulator Controller* will be created in the user *Documents* folder. It will contain various subfolders for adding user-specific extensions (media, plugins, ...), and for storing configuration and log files.
+A special folder *Simulator Controller* will be created in the user *Documents* folder. It will contain various subfolders for adding user-specific extensions or substitutions (media, plugins, ...), and for storing configuration and log files.
 
 #### *kSimulatorConfigurationFile, kSimulatorSettingsFile*
 Paths for the most important configuration files used by Simulator Controller.
