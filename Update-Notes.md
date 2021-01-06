@@ -19,8 +19,14 @@ Let's start with some low level information, to give you an understanding, what 
 When the automated update procedure runs, there are some standard task, that are performed for each release and there are release specific tasks. You will will find the release specific information for each release below. Typical standard tasks might be:
 
   * Update of all translation files
-    If the release introduces new translations, the local translation files in the *Simulator Controller\Config* folder will be updated to include the new translatable items. It cannot give you a full tranlation, as long as the corresponding language is not part of the standard distribution, but you will be able to edit these items using the [translation tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#translations-editor).
+    
+	If the release introduces new translations, the local translation files in the *Simulator Controller\Config* folder will be updated to include the new translatable items. It cannot give you a full tranlation, as long as the corresponding language is not part of the standard distribution, but you will be able to edit these items using the [translation tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#translations-editor).
   * Update of *Controller Plugin Labels.ini*
-    New labels for the controller hardware, which has been introduced by plugin extension in the current release, will be automatically copied to your local file.
+    
+	New labels for the controller hardware, which has been introduced by plugin extension in the current release, will be automatically copied to your local file.
+	
+  * New elements in *Simulator Configuration.ini*
+  
+    This some sort of corner case. If a new configuration item has been introduced, it can be copied to your local configuration, but if this will make sense in combination with all your own configuration items depends on the functionality behind it. For example, enabling a wind motor fan in the configuration will not be very uselful, if your own rig does not have a wind motor at all. But, since in most cases, it is of interest to at least see the new functionality in the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration), all new configuration items will be copied to your local configuration file, as long as no conflict, for example duplicate controller functions, exists. Please consult the documentation on each release below to get an overview of all the new configuration items.
 
 Note: Some of you might want to have more control. No problem. All the files in the *Simulator Controller\Config* folder are humand readable and using a text editor and some *Diff* tool, you can do everything the automated procedure does, on your own. But be sure to make a backup copy of all the files, just for peace of mind.
