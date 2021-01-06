@@ -1,4 +1,4 @@
-Before we start, a note to *Beginners*. If you install Simulator Controller for the first time, you can skip the information below for the moment. This is only important for users, that already configured theier local installation and will want to keep this configuration information, but also want to integrate all the new features as well.
+Before we start, a hint for *Beginners*: If you install Simulator Controller for the first time, you can skip the information below for the moment. This is only important for users, that already configured theier local installation and will want to keep this configuration information, but also want to integrate all the new features as well.
 
 ***
 
