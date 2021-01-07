@@ -158,7 +158,7 @@ Starting with Release 2.0, all pitstop settings of *Assetto Corsa Competizione* 
 
 Using the buttons and dials you may change the pitstop settings in the same way as using the keyboard. All this will be achieved using the following plugin argument:
 
-	closePitstopApp: {Insert}; openPitstopApp: P;
+	closePitstopMFD: {Insert}; openPitstopMFD: P;
 	pitstopSettings: Strategy Dial.1, Refuel Dial.2 5, TyreSet Button.1 Button.5, TyreCompound Button.2 Button.6,
 					TyreAllAround Button.3 Button.7, SuspensionRepair Button.4, BodyworkRepair Button.8
 
@@ -166,9 +166,9 @@ Using the buttons and dials you may change the pitstop settings in the same way 
 
 First, you need to define, how to open and close the Pitstop MFD in *Assetto Corsa Competizione*. If the standard keyboard mapping is used, this will be the "P" and the "Insert" keys on the keyboard.
 
-	closePitstopApp: *closeHotkey*; openPitstopApp: *openHotkey*;
+	closePitstopMFD: *closeHotkey*; openPitstopMFD: *openHotkey*;
 	
-With the plugin parameter *pitstopSettings:* you can supply a list of the settings, you want to tweak from your hardware controller. For most settings, you can supply either one binary or two unary controller function to control the setting, depending on the available buttons or dials. For all *stepped* settings (tyre pressure, fuel amount, and so on) you can supply an additional argument to define the number of increments you want change in one step.
+With the plugin parameter *pitstopSettings:* you can supply a list of the settings, you want to tweak from your hardware controller. For most settings, you can supply either one binary or two unary controller function to control the setting, depending on the available buttons or dials. For *stepped* settings (for example tyre pressure and fuel amount) you can supply an additional argument to define the number of increments you want change in one step.
 
 	pitstopSettings: *setting1* *settingFunction1* [*settingSteps1*],
 					 *setting2* *settingFunction2* [*settingSteps2*], ...;
