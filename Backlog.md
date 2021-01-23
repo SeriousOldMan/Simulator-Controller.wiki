@@ -1,13 +1,13 @@
 #### Better Support for the Driver...
   1. [Target: V2.1][Heusinkveld Plugin (new)] Switching between pedal characteristic curves for Heusinkveld pedals while driving
-  2. [Target: V2.2][ACC Plugin] Hot switching between different sets of ABS and TC settings using voice commands
-  3. [Target: V2.5][ACC Plugin] Basic AI based race engineer
+  3. [Target: V2.2][ACC Plugin] Basic AI based race engineer
      - Fuel calculator
      - Automated tyre pressure adjustments between stints depending on previous on-track pressures
 	 - Automated tyre pressure changes for falling or rising temperatures during long race events
      - Configurable evaluation, whether a repair of suspension and/or bodywork damages will be performed
 	 - Automated setup of Pitstop MFD settings
 	 - Interactive dialog between driver and virtual race engineer using voice synthesis and recognition
+  2. [Target: V2.5][ACC Plugin] Hot switching between different sets of ABS and TC settings using voice commands
   4. [Target: V3.0][ACC Plugin] Further enhancements AI based race engineer
      - Automated tyre pressure adjustments between sessions depending on temprature changes and upcoming weather conditions
 	 - Automated tyre compound recommendation based on upcoming weather conditions
