@@ -34,7 +34,19 @@ When the automated update procedure runs, there are some standard task, that are
 The update procedure itself is handled by the application *Simulator Tools*. It is autmatically started and the other application, which detected the need for the update will wait, until the update finished successfully. You might want to start *Simulator Tools* manually, but in this case, it will also try to perform other maintenance tasks as well, which might result in warning messages, if your distribution is not configured for development. But you can safely ignore those warnings about missing compiler and so on, nothing harmful will happen.
 Although the code, that handles all the update tasks, is integrated into *Simulator Tools*, the activation and, much more important, the dependencies are defined in the *Simulator Tools.targets* file. I do not recommend to change the contents of this file, but it might be helpful to take a look into the update rules, to get a better understanding of the things behind the curtain.
 
-Note: Some of you might want to have more control. No problem. All the files in the *Simulator Controller\Config* folder are humand readable and using a text editor and some *Diff* tool, you can do everything the automated procedure does, on your own. But be sure to make a backup copy of all the files, just for peace of mind.
+Note: Some of you might want to have more control. No problem. All the files in the *Simulator Controller\Config* folder are human readable and using a text editor and some *Diff* tool, you can do everything the automated procedure does, on your own. But be sure to make a backup copy of all the files, just for peace of mind.
+
+***
+
+## Release 2.1
+
+Although only a small step in the minor version number, Release 2.1 is by far the biggest release since the initial launch. It introduces the *Virtual Race Engineer*, an Artificial Intelligence, which supports you during a race. The Virtual Race Engineer, which I will name Jona from now on, uses the telemtrie data supplied by a simulation game as a knowledge base for a hybrid rule engine. The rule engine can calculate the settings for the next pitstop, can recomend necessary tyre changes because of changing weather conditions, and it will take an eye on your lap times after you collected some damage. You can interact with Jona by natural voice, but the most import actions, like "Plan the next pitstop", can also be triggered by your controller hardware. For now, Jona is integrated with the ACC plugin for *Assetto Corsa Competizione*, but adopting it to a different simulation game is an easy task for an experienced developer.
+
+Using the handling of the Pitstop MFD introduced with Release 2.0 (see below), the setup of a pitstop in *Assetto Corsa Competizione* was never as easy as now. Just say: "Can you prepare the pitstop?" and Jona will take care of everything.
+
+The installation and configuration of Jona is described in its [own chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer). The most important part of the initial setup of Jona is to add the [necessary speech recognition libraries](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#installation-of-speech-recognition-libraries) from Microsoft to your Windows installation. After that, you might want to take a look on the new [plugin arguments](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-acc) of the ACC Plugin, which must be provided to start Jona during a race.
+
+Beside that, all other changes for Release 2.1, for example for the translation files, should be handled by the automated update procedure as described above. As always, it might be a good idea to make a backup copy of your local files, just to be on the safe side.
 
 ***
 
@@ -53,5 +65,7 @@ All these pictures are located in the *Resources\Screen Images\ACC* folder in th
 Hint: The "Select Driver" option might only be available in special multiuser server setups, whereas the "Strategy" option is available in every *Race* situation.
 
 Last but not least, you need to configure *VoiceMacro*, if you want to use voice control to manage the pitstop settings in *Assetto Corsa Competizione*. This little donationware tool is not part of the Simulator Controller distribution, but it is a part of the [third party application](https://github.com/SeriousOldMan/Simulator-Controller#third-party-applications), which are tightely integrated into Simulator Controller. Even the first release already had voice control support, for example to start or stop a simulation game or fire up your motion feedback system, if there is one. Now, with the introduction of the pitstop management system, voice control might become an integral part of your ingame experience. You will find a *VoiceMarco* profile to start with in the *Profiles* folder of the Simulator Controller installation folder. Beside loading this profile, it is very important to tweak the voice recognition settings up to perfection to have the best possible experience while hunting for the lap of the gods. This might be easy, if you use a headset, but if you have a setup similar to mine (Open Webcam micro and 5.1 surround system), you will have a hard time to suppress false positives in voice recognition. I finally found a setting, which I can share here:
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Voice%20Macro%20Settings.JPG)ystem), you will have a hard time to suppress false positives in voice recognition. I finally found a setting, which I can share here:
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Voice%20Macro%20Settings.JPG)
