@@ -206,8 +206,8 @@ Note: The picture search will initially take some time, but the algorithm will l
 The ACC plugin can automatically start Jona, the [Virtual Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer) to support you during an *Assetto Corsa Competizione* race event. The following configuration parameters allow you to customize Jona to your preferences:
 
 	raceEngineerName: *name*;
-	raceEngineerSpeaker: *false*, *true* or *Microsoft Speech Generation Language*;
-	raceEngineerListener: *false*, *true* or *Microsoft Speech Recognition Language*;
+	raceEngineerSpeaker: false, true or *Microsoft Speech Generation Language*;
+	raceEngineerListener: false, true or *Microsoft Speech Recognition Language*;
 	
 Jona will be activated, when you supply an argument for the *raceEngineerName* parameter. With *raceEngineerSpeaker* and *raceEngineerListener* you can customize the natural language interface (or the personality) of Jona. If you simply supply *true* as arguments, a voice and the corresponding recognition engine will be choosen based on the currently configured language. If you prefer a spefic voice and / or a specific language, you can supply the name for this voice and language instead (Example: "Microsoft David Desktop" is a male US-English voice and "Microsoft Server Speech Recognition - TELE (de-DE)" provide german spoken language recognition. The phrase grammars of Jona can be localized for any language, with English and German already supplied by the standard distribution of Simulator Controller, but you will also need the corresponding Windows libraries for TTS (text-to-speech) and STT (speech-to-text). For more information about Jona, see the corresponding [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer).
 
