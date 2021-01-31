@@ -8,54 +8,89 @@ As said, Jona is a voice chat bot and therefore you can control Jona completely 
 
 ### A typical dialog
 
-Jona: "Hi, here is Jona, your race engineer today. You can call me anytime if you have questions. Good luck."
+**Jona: "Hi, here is Jona, your race engineer today. You can call me anytime if you have questions. Good luck."**
 
 (You hear this or a similar phrase, whenever Jona is ready to interact with you. Typically this is at the beginning of the second lap in a race. From now on Jona might call you, when important information are available, or you can call her/him anytime using one of the key phrases - see the section about [phrase grammars](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#phrase-grammars) on that.)
 
-Driver: "Tell me the tyre temperatures."
+**Driver: "Tell me the tyre temperatures."**
 
-Jona: "We have a blue screen here. Windows XP is crap. Give me a minute."
+**Jona: "We have a blue screen here. Windows XP is crap. Give me a minute."**
 
 (This answer, or a similar one, means, that Jona does not have enough data at the moment to answer your question. Typically, Jona needs to laps at the beginning of the race or after a pitstop, to be completely up and running)
 
 (A lap later...)
 
-Driver: "Tell me the tyre temperatures."
+**Driver: "Tell me the tyre temperatures."**
 
-Jona: "We have the following temperatures: Front left 87. 85 Degrees in the front right tyre. Rear left 93. 91 rear right."
+**Jona: "We have the following temperatures: Front left 87. 85 Degrees in the front right tyre. Rear left 93. 91 rear right."**
 
 (You can ask for other information as well. See the section about [phrase grammars](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#phrase-grammars) for more information.)
 
 (A few laps later...)
 
-Jona: "Warning. Only 3 laps before you will run out of fuel. Should I update the pitstop strategy now?"
+**Jona: "Warning. Only 3 laps before you will run out of fuel. Should I update the pitstop strategy now?"**
 
 (With this question, Jona asks, if you want to start the preparation process for the upcoming pitstop.)
 
-Driver: "No thank you."
+**Driver: "No thank you."**
 
 (We are brave and will take another lap.)
 
-Jona: "Okay. Call me when you are ready."
+**Jona: "Okay. Call me when you are ready."**
 
 (As you can see, Jona always acjknowledges what you said. This helps you to check, whether Jona did understood you correctly.)
 
 (A lap later...)
 
-Jona: "What are you doing? You are running out of fuel. We should prepare for a pitstop, Okay?"
+**Jona: "What are you doing? You are running out of fuel. We should prepare for a pitstop, Okay?"**
 
-Driver: "Yes go on."
+**Driver: "Yes go on."**
 
-Jona: "Okay, give me a second."
+**Jona: "Okay, give me a second."**
 
 (A few moments later...)
 
-Jona: "Jona here. I recommend this for pitstop number one: ..."
+**Jona: "Jona here. I recommend this for pitstop number one: ..."**
 
 (Jona gives you a complete overview over all the settings, that were derived for the upcoming pitstop, refueling, tyre compound, pressures, repairs, and so on.)
 
 (Maybe you have some corrections...)
 
+**Driver: "Can we decrease front right by zero point two?"**
+
+**Jona: "The pressure of the front right tyre shall be decreased by 0.2 PSI, is that correct?"**
+
+**Driver: "Yes please"**
+
+(A moment later...)
+
+**Jona: "I updated the pitstop plan like you said. Anything else?"**
+
+**Driver: "No thank you"**
+
+**Jona: "Understood. I am here."**
+
+(The pitstop is now planned, but still not locked in. We are brave and stay out for the last lap...)
+
+**Jona: "Warning. You will run out of fuel in one lap. You should come in immediately. Shall I instruct the pit crew?"
+
+(With the last question, Jona aks, whether the pitstop plan shall be locked in.)
+
+**Driver: "Ok, let's go on."
+
+**Jona: "Okay, I will let the crew prepare everything immediately."**
+
+(A few moments later...)
+
+**Jona: "We are ready for the pitstop. You can come in."
+
+(The Pitstop MFD window of *Assetto Corsa Competizione* comes to life and all the data is input automatically. See the section about the [pitstop handling](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#the-pitstop) for more information.)
+
+(You enter the pit and bring the car to a stop.)
+
+**Jona: "Okay, let the crew do their job. Check ignition, relax and prepare for engine restart."**
+
+(And now you are ready for your next stint...)
 
 ## Installation
 
