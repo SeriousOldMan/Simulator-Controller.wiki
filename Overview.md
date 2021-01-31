@@ -4,7 +4,11 @@ Welcome to the Simulator Controller documentation. Here you will find everything
     Useful information about Simulator Controller project and its functions & features. 
 
   - [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes)  
-    Here you will find information about the current or previous releases. Even infos for the next upcoming stable release are included.
+    Here you will find information about the current or previous releases. Even infos for the next upcoming stable release are included. 
+    Useful information about Simulator Controller project and its functions & features. 
+
+  - [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes)  
+    Beginning with Version 2.0 Simulator Controller supports an update mechanism for your local configurations, which is mostly automated. Please read the information on this page carefully, if you update an already configured installation to a newer version, to be sure, that all the new features will be available in your configuration as well.
 	
   - [Installation & Configuration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration)   
     Maybe the most important part of the documentation, this part decribes how to install and configure Simulator Controller. Especially the second part gives you complete information how to configure all parts to be a perfect fit to your simulation equipment.  
@@ -14,6 +18,9 @@ Welcome to the Simulator Controller documentation. Here you will find everything
 	
   - [Plugin & Modes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes)  
     Reference information for all the builtin plugins and modes.  
+	
+  - [Virtual Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer)  
+    You don't want to miss out Jona, the world first full voice dialog capable virtual race engineer based on artificial intelligence algorithms.
 	
   - [Development Guide](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts)  
     Complete set of information for developers, who want to create their own plugins or even contribute to the further development of Simulator Controller.
