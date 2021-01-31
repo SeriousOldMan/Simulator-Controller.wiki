@@ -2,6 +2,8 @@ Before we start, an important information for *First Time Users*: If you install
 
 Regarding special steps, that might be necessary for using voice control for the *Assetto Corsa Competizione* Pitstop MFD, please read the update information for [Release 2.0](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-20) carefully.
 
+If you want to integrate Jona, the Virtual Race Engineer,  you should read the informmation about [Release 2.1](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-21) and, much more important, the [documentation on Jona](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer) itself, before heading on to the track.
+
 ***
 
 Beginning with Version 2.0 an automatic update procedure is available to bring a local configuaration database up to the new specs. After you installed the new realse package, the system will check, whether an update to the configuration database is necessary for this release (and possibly for releases, you left out) and will greet you with the following dialog:
