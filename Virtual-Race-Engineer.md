@@ -161,6 +161,10 @@ As you can see here, each phrase provides different alternative sentences. Varia
 
 ## Racing with Jona
 
+Racing with Jona is easy, just begin your race and wait until Jona will contact you. To achieve this, the ACC plugin will start *Race Engineer.exe*, which is located in the *Binaries* folder, as a subprocess, as long as you are on track. (Note for developers: The communication between those two processes uses named pipes. See the [technical information](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#technical-information) for more information on that).
+
+But Jona needs a little help from your side to understand the given race situation and the corresponding data.
+
 ### Race Settings
 
 Now we come to a dirty part of the game, at least for the moment. As you already might suspect, Jona needs some knowledge, which is not necessarily provided by the telemetry data of the simulation game. For this a settings file exist in the *Simulator Controller\Config* folder in your user documents folder, which you have to edit for each race. The next version of Simulator Controller will provide a graphical user interface for this task at least and I am still looking to gather parts of this information from the simulation game itself.
@@ -196,9 +200,12 @@ Now we come to a dirty part of the game, at least for the moment. As you already
 	Tyre.Pressure.RL=26.1
 	Tyre.Pressure.RR=26.1
 
-The most important things you need to adjust for a given race event, are marked in bold above. These are the first fresh tyre set (*Tyre.Set.Fresh*), which can be used for a pitstop and the tyres and pressures (*Tyre.Pressure.XX*) dialed in for the frist stint. Jona needs this information to calculate the target pressures for the first pitstop. The *Lap.AvgTime* and *Fuel.AvgConsumption* are more informational, but might lead to more accurate estimations for the fuel calulations in the first few laps, where you typically have much slower lap times. The other options are general settings which will be applicable to any race event.
+Most options above define general settings which will be applicable to any race event. But some options need to be adjusted for a given race event.
 
-As said, for now, you must use a text editor to edit the contents for each individual race. A future version will provide a graphical user interface for this and a big data collection of all past races is on the wish list in the backlog as well.
+  - The first fresh tyre set (*Tyre.Set.Fresh*), which can be used for a pitstop and the tyres and pressures (*Tyre.Pressure.XX*) dialed in for the frist stint. Jona needs this information to calculate the target pressures for the first pitstop.
+  - The *Lap.AvgTime* and *Fuel.AvgConsumption* are more informational, but might lead to more accurate estimations for the fuel calulations in the first few laps, where you typically have much slower lap times.
+
+As said, you must use a text editor to edit the contents for each individual race for now. A future version will provide a graphical user interface for this and a big data collection of all past races is on the wish list in the backlog as well.
 
 ### The pitstop
 
@@ -211,6 +218,8 @@ Setting up the pitstop strategy.
 ### Interaction States
 
 ### Jonas Memory
+
+### Interprocess Communication
 
 ### Telemetry Integration
 
