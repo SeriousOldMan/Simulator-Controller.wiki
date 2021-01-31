@@ -96,23 +96,82 @@ To have a perfect session like this one, you must have a perfect setup for voice
 
 ## Installation
 
+Not much to do here, since Jona is a fully integrated component of the Simulator Controller package. You might want to have a look on the ACC [plugin arguments](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-acc), since this plugin controls Jona during your *Assetto Corsa Competizione* sessions. And you might have to install (additional) voice support in your Windows operating system depending on the Windows isntallation you have.
+
 ### Installation of additional Voices
 
 Almost every Windows installation already has builtin support for voice generation (called TTS, aka text-to-speech). If you want to install different libraries (and Jona will use all of them according to the configured language), you might want to install some additional packages. Depending on your Windows license you can do this on the windows settings dialog as described in the [Microsoft documentation](https://support.microsoft.com/en-us/office/how-to-download-text-to-speech-languages-for-windows-10-d5a6b612-b3ae-423f-afa5-4f6caf1ec5d3) ([German version](https://support.microsoft.com/de-de/office/herunterladen-von-text-zu-sprache-sprachen-f%C3%BCr-windows-10-d5a6b612-b3ae-423f-afa5-4f6caf1ec5d3)). The current version of Jona comes with translations for English and German, as these are the languages supported by Simulator Controller out of the box. Therefore I recommend to install voices for these languages at least.
 
 ### Installation of Speech Recognition Libraries
 
+The installation of the voice recognition engine sometimes needs a little bit more effort. Jona relies on the speech recognition runtime from Microsoft, which is not necessarily part of a Windows standard distribution. You can check this in your Settings dialog as well. If you do not have any voice recognition capabilities available, you can use the installer provided for your convinience in the *Utilities\3rd party* folder, as long you have a 64-bit Windows installation. Please install the runtime first and the two provided language packs for English and German afterwards.
+
+After installing the language packs, it might be necessary to unblock the recognizer DLLs of Jona, which are provided in the Binaries folder. Windows might block these DLLs for security reasons, because you downloaded it from a non-trusted location. You will find a little Powershell script in the *Utilities* folder, which you can copy to the *Binaries* folder and execute it there with Administrator privileges.
+
+Note: Since the time for offline voice recognition is almost over, a future version of Jona will use Google, Amazon or Azure services for voice recognition. But this might be a pay per use kind of service.
+
 ## Interacting with Jona
+
+Although it is possible, to [use Jona without voice interaction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#vitual-race-engineer-integration), it is not much fun. But to have fun with Jona, you must understand, how the interaction is structured, since in the end, Jona is stupid as bread and only reacts to strong standard patterns. For each language you want to use to interact with Jona, a so called grammar file must exist. As said, support for English and German is already there. The grammar files are named "Race Engineer.grammars.XX", where XX is the two letter ISO language code. These files reside in the *Config* directory, either in the installation folder of Simulator Controller or in the *Simulator Controller\Config* folder in your user documents folder. The later means, that you are able to provide your own grammar files or *overwrite* the existing ones. But be careful with overwriting, since this will introduce apain in the a..., when updating to upcoming versions.
+
+Tha grammar files define the input patterns which Jona uses to understand you and also all reactions of Jona as predefined phrases. For each reaction, an unlimited number of phrases may exist (typically 2-4 different ones in the predefined grammar files) to provide for an entertaining variety of answers.
 
 ### Phrase grammars
 
-### Interaction states
+Here is a small excerpt from the input setion of the English grammar file:
 
-### Jonas Memory
+	[Choices]
+	TellMe=Tell me, Give me, What are
+	CanWe=Can you, Can we, Please
+	[Listener Grammars]
+	// Conversation //
+	Call={Hi, Hey} %name%
+	Harsh={%name% do you hear me, %name% I need you, Hey %name% where are you}
+	Yes={Yes please, Yes go on, Perfect go on, Go on please, Head on please, Okay let's go on}
+	No=No {thank you, not now, I will call you later}
+	// Information //
+	TyrePressures=[(TellMe) {the tyre pressures, the current tyre pressures, the pressures in the tyres}, What are the current pressures]
+
+As you can see, a typical recognition phrase looks like this:
+
+	[(TellMe) {the tyre pressures, the current tyre pressures, the pressures in the tyres}, (TellMe) the current pressures]
+	
+(TellMe) is a variable for a set of predfined optional fill phrases (in the example above TellMe stands for "Tell me, Give me, What are"). The input phrase above consists of three different independent phrases, which lead to the same reaction of Jona. This is denoted by the "[..., ...]" parenthesis construct. For the first phrase the "{..., ..., ...}" defines inner alternatives for this phrase. By using "[" and "{" constructs, you can create a variety of pattern alternatives. But in the end, Jona reacts only to the core words of a phrase, for example "the current pressures" in the above example.
+
+Some phrases (input and output) may have additional variables enclosed in "%", as in *%name%* above. These variables are provided by the runtime to customize the questions and answers.
+
+For the reactions of Jona, the format is much more simple. It looks like this:
+
+	[Speaker Phrases]
+	// Conversation //
+	Greeting.1=Hi, I am %name%, your race engineer today. You can call me anytime if you have questions. Good luck.
+	Greeting.2=Here is %name%. I am your race engineer for this race. Call me anytime.
+	Greeting.3=Here is %name%, your race engineer. Have a great race.
+	IHearYou.1=I am here. What can I do for you?
+	IHearYou.2=Yeah? Have you called me?
+	IHearYou.3=I hear you. Go on.
+	IHearYou.4=Yes, I hear you. What do you need?
+	Confirm.1=Roger, I come back to you as soon as possible.
+	Confirm.2=Okay, give me a second.
+	Comfirm.3=Wait a minute.
+	Okay.1=Okay. Call me when you are ready.
+	Okay.2=Understood. I am here.
+
+As you can see here, each phrase provides different alternative sentences. Variables may be used here as well.
+
+## Racing with Jona
 
 ### Race Settings
 
 ### The pitstop
+
+## Technical information
+
+### The Rule Engine
+
+### Interaction states
+
+### Jonas Memory
 
 ## Telemetry Integration
 
