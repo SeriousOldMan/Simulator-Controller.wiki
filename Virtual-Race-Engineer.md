@@ -245,7 +245,7 @@ This rule for example, is triggered, when a new pitstop plan had been requested 
 A backword chaining rule is typically used to calculate and looks like this:
 
 	updateRemainingLaps(?lap) <=
-		remainingStintLaps(?lap, ?stintLaps), remainingRaceLaps(?lap, ?raceLaps),											\
+		remainingStintLaps(?lap, ?stintLaps), remainingRaceLaps(?lap, ?raceLaps),
 		?stintLaps < ?raceLaps, Set(Lap.Remaining, ?stintLaps)
 
 	lowFuelWarning(?lap, ?remainingLaps) <= pitstopLap(?lap), !, fail
