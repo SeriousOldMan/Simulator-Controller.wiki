@@ -244,13 +244,26 @@ This rule for example, is triggered, when a new pitstop plan had been requested 
 
 A backword chaining rule is typically used to calculate and looks like this:
 
-	updateRemainingLaps(?lap) <= remainingStintLaps(?lap, ?stintLaps), remainingRaceLaps(?lap, ?raceLaps),											\
-								 ?stintLaps < ?raceLaps, Set(Lap.Remaining, ?stintLaps)
+	updateRemainingLaps(?lap) <=
+		remainingStintLaps(?lap, ?stintLaps), remainingRaceLaps(?lap, ?raceLaps),											\
+		?stintLaps < ?raceLaps, Set(Lap.Remaining, ?stintLaps)
 
 	lowFuelWarning(?lap, ?remainingLaps) <= pitstopLap(?lap), !, fail
 	lowFuelWarning(?lap, ?remainingLaps) <= Call(lowFuelWarning, ?remainingLaps)
+	
+In this example, the rule *updateRemainingLaps* calculates the number of laps, which remains with the current amount of fuel. The result is updated in the memory as the *Lap.Remaining* fact, which might trigger other rules. One of these rules might then call *lowFuelWarning*, the second part of the example above. This rule calls the external function *lowFuelWarning*, which in the end might trigger Jona to call you and tell you, that you are running out of fuel. But this call is only issued, when the current lap (*?lap*) is not a lap, where a pitstop has been performed.
+
+You can find the rules of Jona in the file *Race Engineer.rules* which resides in the *Config* folder in the installation folder of Simulator Controller. As always, you are able to overwrite this file by placing a (modified) copy in the *Simulator Controller\Config* folder in your user documents folder. This might be or might not be a good idead depending on your programming skills in logical languages.
 
 ### Interaction States
+
+At this time, Jona can handle three import states in its knowledge base.
+
+  - A pitstop has been planned
+  - A pitstop has been prepared, which means that all the settings had been setup in the Pitstop MFD of *Assetto Corsa Competizione*
+  - The car is in the pit and a pitstop takes place
+  
+You can trigger the first two states, as long as logical for the given situation, by setting the facts *Pitstop.Plan* or *Pitstop.Prepare* to *true* in the knowledge base. The rule network will do th rest. An undertaken pitstop must be triggered by setting *Pitstop.Lap* to the lap number, where the driver pitted. All this is handled by the *RaceEngineer* class already, so there is no need to do this at the knowledgebase level, but it is important to understand, that these states exist to undertstand Jonas reactions to your requests. For example, Jona first wants to plan a pitstop before you enter the pit, which is quite logical, right?
 
 ### Jonas Memory
 
