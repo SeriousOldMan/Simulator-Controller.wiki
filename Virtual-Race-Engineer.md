@@ -171,7 +171,7 @@ Now we come to a dirty part of the game, at least for the moment. As you already
 	Fuel.AvgConsumption=2.7
 	Fuel.SafetyMargin=3
 	Fuel.Warning=3
-	**Lap.AvgTime=106**
+	Lap.AvgTime=106
 	Lap.History.Considered=5
 	Lap.History.Damping=0.2
 	Lap.PitstopWarning=3
@@ -187,16 +187,18 @@ Now we come to a dirty part of the game, at least for the moment. As you already
 	Tyre.Wet.Pressure.Target.RL=30.0
 	Tyre.Wet.Pressure.Target.RR=30.0
 	Tyre.Pressure.Deviation=0.2
-	**Tyre.Set.Fresh=8**
+	Tyre.Set.Fresh=8
 	[Race Setup]
-	**Tyre.Compound=Dry**
+	Tyre.Compound=Dry
 	Tyre.Set=7
-	**Tyre.Pressure.FL=26.1**
-	**Tyre.Pressure.FR=26.1**
-	**Tyre.Pressure.RL=26.1**
-	**Tyre.Pressure.RR=26.1**
+	Tyre.Pressure.FL=26.1
+	Tyre.Pressure.FR=26.1
+	Tyre.Pressure.RL=26.1
+	Tyre.Pressure.RR=26.1
 
-The most important things you need to adjust for a given race event, are marked in bold above. These are the first fresh tyre set, which can be used for a pitstop and the tyres and pressures dialed in for the frist stint. Jona needs this information to calculate the target pressures for the first pitstop. The *Lap.AvgTime* is more informational, but will help to provide more accurate estimations for the fuel calulations in the first few laps, where you typically have much slower lap times.
+The most important things you need to adjust for a given race event, are marked in bold above. These are the first fresh tyre set (*Tyre.Set.Fresh*), which can be used for a pitstop and the tyres and pressures (*Tyre.Pressure.XX*) dialed in for the frist stint. Jona needs this information to calculate the target pressures for the first pitstop. The *Lap.AvgTime* and *Fuel.AvgConsumption* are more informational, but might lead to more accurate estimations for the fuel calulations in the first few laps, where you typically have much slower lap times. The other options are general settings which will be applicable to any race event.
+
+As said, for now, you must use a text editor to edit the contents for each individual race. A future version will provide a graphical user interface for this and a big data collection of all past races is on the wish list in the backlog as well.
 
 ### The pitstop
 
