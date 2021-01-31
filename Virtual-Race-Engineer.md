@@ -17,6 +17,7 @@ Driver: "Tell me the tyre temperatures."
 Jona: "We have a blue screen here. Windows XP is crap. Give me a minute."
 
 (This answer, or a similar one, means, that Jona does not have enough data at the moment to answer your question. Typically, Jona needs to laps at the beginning of the race or after a pitstop, to be completely up and running)
+
 (A lap later...)
 
 Driver: "Tell me the tyre temperatures."
@@ -24,11 +25,12 @@ Driver: "Tell me the tyre temperatures."
 Jona: "We have the following temperatures: Front left 87. 85 Degrees in the front right tyre. Rear left 93. 91 rear right."
 
 (You can ask for other information as well. See the section about [phrase grammars](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#phrase-grammars) for more information.)
+
 (A few laps later...)
 
 Jona: "Warning. Only 3 laps before you will run out of fuel. Should I update the pitstop strategy now?"
 
-(With this question, Jona asks, if you want to start the preparation process for the upcoming pitstop.
+(With this question, Jona asks, if you want to start the preparation process for the upcoming pitstop.)
 
 Driver: "No thank you."
 
@@ -37,6 +39,7 @@ Driver: "No thank you."
 Jona: "Okay. Call me when you are ready."
 
 (As you can see, Jona always acjknowledges what you said. This helps you to check, whether Jona did understood you correctly.)
+
 (A lap later...)
 
 Jona: "What are you doing? You are running out of fuel. We should prepare for a pitstop, Okay?"
@@ -50,6 +53,7 @@ Jona: "Okay, give me a second."
 Jona: "Jona here. I recommend this for pitstop number one: ..."
 
 (Jona gives you a complete overview over all the settings, that were derived for the upcoming pitstop, refueling, tyre compound, pressures, repairs, and so on.)
+
 (Maybe you have some corrections...)
 
 
