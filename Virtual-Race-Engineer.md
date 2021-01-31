@@ -167,7 +167,7 @@ But Jona needs a little help from your side to understand the given race situati
 
 ### Race Settings
 
-Now we come to a dirty part of the game, at least for the moment. As you already might suspect, Jona needs some knowledge, which is not necessarily provided by the telemetry data of the simulation game. For this a settings file exist in the *Simulator Controller\Config* folder in your user documents folder, which you have to edit for each race. The next version of Simulator Controller will provide a graphical user interface for this task at least and I am still looking to gather parts of this information from the simulation game itself.
+Now we come to a dirty part of the game, at least for the moment. As you already might suspect, Jona needs some knowledge, which is not necessarily provided by the telemetry data of the simulation game. For this a *Race Engineer.settings* file exist in the *Simulator Controller\Config* folder in your user documents folder, which you have to edit for each race. The next version of Simulator Controller will provide a graphical user interface for this task at least and I am still looking to gather parts of this information from the simulation game itself.
 
 	[Race Settings]
 	OutLap=true
@@ -191,29 +191,64 @@ Now we come to a dirty part of the game, at least for the moment. As you already
 	Tyre.Wet.Pressure.Target.RL=30.0
 	Tyre.Wet.Pressure.Target.RR=30.0
 	Tyre.Pressure.Deviation=0.2
-	Tyre.Set.Fresh=8
 	[Race Setup]
 	Tyre.Compound=Dry
 	Tyre.Set=7
-	Tyre.Pressure.FL=26.1
-	Tyre.Pressure.FR=26.1
-	Tyre.Pressure.RL=26.1
-	Tyre.Pressure.RR=26.1
+	Tyre.Set.Fresh=8
+	Tyre.Dry.Pressure.FL=26.1
+	Tyre.Dry.Pressure.FR=26.1
+	Tyre.Dry.Pressure.RL=26.1
+	Tyre.Dry.Pressure.RR=26.1
+	Tyre.Wet.Pressure.FL=28.2
+	Tyre.Wet.Pressure.FR=28.2
+	Tyre.Wet.Pressure.RL=28.2
+	Tyre.Wet.Pressure.RR=28.2
 
-Most options above define general settings which will be applicable to any race event. But some options need to be adjusted for a given race event.
+Most options above define general settings which will be applicable to any race event. But the options from the *[Race Setup]* section need to be adjusted for a given race event.
 
-  - The first fresh tyre set (*Tyre.Set.Fresh*), which can be used for a pitstop and the tyres and pressures (*Tyre.Pressure.XX*) dialed in for the frist stint. Jona needs this information to calculate the target pressures for the first pitstop.
+  - The first fresh tyre set (*Tyre.Set.Fresh*), which can be used for a pitstop and the tyres and pressures (*Tyre.XXX.Pressure.YY*) dialed in for the frist stint. Jona needs this information to calculate the target pressures for the first pitstop.
   - The *Lap.AvgTime* and *Fuel.AvgConsumption* are more informational, but might lead to more accurate estimations for the fuel calulations in the first few laps, where you typically have much slower lap times.
 
-As said, you must use a text editor to edit the contents for each individual race for now. A future version will provide a graphical user interface for this and a big data collection of all past races is on the wish list in the backlog as well.
+As said, you must use a text editor to edit the contents for each individual race for the moment. A future non-alpha version will provide a graphical user interface for this and a big data collection of all past races is on the wish list in the backlog as well.
 
 ### The pitstop
 
-Setting up the pitstop strategy.
+To enable Jona to handle the pitstop settings in *Assetto Corsa Competizione* fully automatically, you need to do two things. First you have to follow the instructions in the [update information for Release 2.0](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-20), so that the ACC plugin is able to control the Pitstop MFD of *Assetto Corsa Competizione*. Second, you need to setup your ACC pitstop strategy in a special way for as many pitstops you expect in the given race (plus some more for a safety margin):
+
+  - Refueling must be set to zero litres for each strategy
+  - Each strategy has to use the Dry tyre compound
+  - Each strategy has to use the next fresh tyre set after the previous strategy
+  - For each strategy, the tyre pressures must be those as used for the first stint and documented in the *Race Engineer.settings* file as described above
+
+Beside that, the check boxes for repair of Suspension and Bodywork must be both selected by the start of the race in the Pitstop MFD. After you have done all that, you can let Jona handle the pitstop setttings. Only be sure to not interfere with the artificial click and keyboard events, while Jona is managing the pitstop settings.
 
 ## Technical information
 
+This section will give you some background information about the inner workings of Jona. The most of it need some background knowledge about programming, so, if you never have coded just a tiny bit, you can safely skip this section.
+
+The most important part of Jona, Beside the natural language interface, which has been described above, is the rule engine and the knowledgebase, the rules work with. Part of the knowledgebase is a history of past events, which is used by the rules to give Jona a memory and allows the bot to interact in a context-sensitive manner. The history is also used by the rules to infere future trends, for example, a projection of target tyre pressures for long stints in an evening session, when the track temperatures are falling. Past and future weather trend information (when available) can alos be integrated as well. Jona is able to recommend, whether a repair of a damage be worth of for the next pitstop, by calculating the historic impact of the damage on your lap time, and so on. Not all of this has been implemented already in the alpha version of Jona, but the genetics are already there.
+
+Bewlor you will find some information, although not a complete documentation about all this.
+
 ### The Rule Engine
+
+The rule engine used for Jona is a so called hybrid rule engine, which means, that rules can derive new knowledge from given knowledge, called forward chaining, or rules can be used to prove a hypothesis by reducing it to more and more simple questions until all those question has been answered or no more possibilities are available, which means, that the prove fails. This is called backward chaining and the most prominent representative of this kind is the logical language Prolog.
+
+Forward chaining rules in Jona look like this:
+
+	{All: [?Pitstop.Plan], [?Tyre.Pressure.Target.FL]} =>
+		(Set: Pitstop.Planned.Tyre.Pressure.FL, ?Tyre.Pressure.Target.FL),
+		(Set: Pitstop.Planned.Tyre.Pressure.FL.Increment, !Tyre.Pressure.Target.FL.Increment)
+
+This rule for example, is triggered, when a new pitstop plan had been requested (*[?Pitstop.Plan]*) and when at the same time a target pressure for the front left tyre had been derived (by another rule). The rule the *fires* and thereby copies this information to the pitstop plan.
+
+A backword chaining rule is typically used to calculate and looks like this:
+
+	updateRemainingLaps(?lap) <= remainingStintLaps(?lap, ?stintLaps), remainingRaceLaps(?lap, ?raceLaps),											\
+								 ?stintLaps < ?raceLaps, Set(Lap.Remaining, ?stintLaps)
+
+	lowFuelWarning(?lap, ?remainingLaps) <= pitstopLap(?lap), !, fail
+	lowFuelWarning(?lap, ?remainingLaps) <= Call(lowFuelWarning, ?remainingLaps)
 
 ### Interaction States
 
