@@ -72,17 +72,17 @@ As said, Jona is a voice chat bot and therefore you can control Jona completely 
 
 (The pitstop is now planned, but still not locked in. We are brave and stay out for the last lap...)
 
-**Jona: "Warning. You will run out of fuel in one lap. You should come in immediately. Shall I instruct the pit crew?"
+**Jona: "Warning. You will run out of fuel in one lap. You should come in immediately. Shall I instruct the pit crew?"**
 
 (With the last question, Jona aks, whether the pitstop plan shall be locked in.)
 
-**Driver: "Ok, let's go on."
+**Driver: "Ok, let's go on."**
 
 **Jona: "Okay, I will let the crew prepare everything immediately."**
 
 (A few moments later...)
 
-**Jona: "We are ready for the pitstop. You can come in."
+**Jona: "We are ready for the pitstop. You can come in."**
 
 (The Pitstop MFD window of *Assetto Corsa Competizione* comes to life and all the data is input automatically. See the section about the [pitstop handling](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#the-pitstop) for more information.)
 
@@ -92,9 +92,13 @@ As said, Jona is a voice chat bot and therefore you can control Jona completely 
 
 (And now you are ready for your next stint...)
 
+To have a perfect session like this one, you must have a perfect setup for voice recognition. I strngly recommend using a headset, since alien noises might lead to false positives in Jonas voice recognition. Please see the section on [troubleshooting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#troubleshooting), if you need some tips.
+
 ## Installation
 
 ### Installation of additional Voices
+
+Almost every Windows installation already has builtin support for voice generation (called TTS, aka text-to-speech). If you want to install different libraries (and Jona will use all of them according to the configured language), you might want to install some additional packages. Depending on your Windows license you can do this on the windows settings dialog as described in the [Microsoft documentation](https://support.microsoft.com/en-us/office/how-to-download-text-to-speech-languages-for-windows-10-d5a6b612-b3ae-423f-afa5-4f6caf1ec5d3) ([German version](https://support.microsoft.com/de-de/office/herunterladen-von-text-zu-sprache-sprachen-f%C3%BCr-windows-10-d5a6b612-b3ae-423f-afa5-4f6caf1ec5d3)). The current version of Jona comes with translations for English and German, as these are the languages supported by Simulator Controller out of the box. Therefore I recommend to install voices for these languages at least.
 
 ### Installation of Speech Recognition Libraries
 
