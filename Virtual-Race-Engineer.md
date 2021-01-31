@@ -163,17 +163,54 @@ As you can see here, each phrase provides different alternative sentences. Varia
 
 ### Race Settings
 
+Now we come to a dirty part of the game, at least for the moment. As you already might suspect, Jona needs some knowledge, which is not necessarily provided by the telemetry data of the simulation game. For this a settings file exist in the *Simulator Controller\Config* folder in your user documents folder, which you have to edit for each race. The next version of Simulator Controller will provide a graphical user interface for this task at least and I am still looking to gather parts of this information from the simulation game itself.
+
+	[Race Settings]
+	OutLap=true
+	InLap=true
+	Fuel.AvgConsumption=2.7
+	Fuel.SafetyMargin=3
+	Fuel.Warning=3
+	**Lap.AvgTime=106**
+	Lap.History.Considered=5
+	Lap.History.Damping=0.2
+	Lap.PitstopWarning=3
+	Damage.Suspension.Repair=Always
+	Damage.Bodywork.Repair=Threshold
+	Damage.Bodywork.Repair.Threshold=20
+	Tyre.Dry.Pressure.Target.FL=27.7
+	Tyre.Dry.Pressure.Target.FR=27.7
+	Tyre.Dry.Pressure.Target.RL=27.7
+	Tyre.Dry.Pressure.Target.RR=27.7
+	Tyre.Wet.Pressure.Target.FL=30.0
+	Tyre.Wet.Pressure.Target.FR=30.0
+	Tyre.Wet.Pressure.Target.RL=30.0
+	Tyre.Wet.Pressure.Target.RR=30.0
+	Tyre.Pressure.Deviation=0.2
+	**Tyre.Set.Fresh=8**
+	[Race Setup]
+	**Tyre.Compound=Dry**
+	Tyre.Set=7
+	**Tyre.Pressure.FL=26.1**
+	**Tyre.Pressure.FR=26.1**
+	**Tyre.Pressure.RL=26.1**
+	**Tyre.Pressure.RR=26.1**
+
+The most important things you need to adjust for a given race event, are marked in bold above. These are the first fresh tyre set, which can be used for a pitstop and the tyres and pressures dialed in for the frist stint. Jona needs this information to calculate the target pressures for the first pitstop. The *Lap.AvgTime* is more informational, but will help to provide more accurate estimations for the fuel calulations in the first few laps, where you typically have much slower lap times.
+
 ### The pitstop
+
+Setting up the pitstop strategy.
 
 ## Technical information
 
 ### The Rule Engine
 
-### Interaction states
+### Interaction States
 
 ### Jonas Memory
 
-## Telemetry Integration
+### Telemetry Integration
 
 The most important part of the knowledge of Jona comes from the telemtry information of the simulation game. As said, a data provider for *Assetto Corsa Competizione* exists and is used by the ACC plugin to load the data and hand it over to Jona. A small spplication "ACC SHM Reader.exe", which is located in the *Binaries* folder, is used to acquire the data. This reader ist run periodically and outputs the following data:
 
