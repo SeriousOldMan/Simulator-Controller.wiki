@@ -48,6 +48,8 @@ Using the handling of the Pitstop MFD introduced with Release 2.0 (see below), t
 
 The installation and configuration of Jona is described in its [own chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer). The most important part of the initial setup of Jona is to add the [necessary speech recognition libraries](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#installation-of-speech-recognition-libraries) from Microsoft to your Windows installation. After that, you might want to take a look on the new [plugin arguments](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-acc) of the ACC Plugin, which must be provided to start Jona during a race.
 
+Important: Jona will handle the ACC Pitstop MFD by using the functionality introduced in Release 2.0. You should read the information below about the necessary steps you need to take, to get the image recognition up and running, which is used to understand and control the Pitstop MFD of ACC.
+
 Beside that, all other changes for Release 2.1, for example for the translation files, should be handled by the automated update procedure as described above. As always, it might be a good idea to make a backup copy of your local files, just to be on the safe side.
 
 ***
