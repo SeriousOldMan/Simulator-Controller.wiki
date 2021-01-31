@@ -74,7 +74,7 @@ As said, Jona is a voice chat bot and therefore you can control Jona completely 
 
 **Jona: "Warning. You will run out of fuel in one lap. You should come in immediately. Shall I instruct the pit crew?"**
 
-(With the last question, Jona aks, whether the pitstop plan shall be locked in.)
+(With the last question, Jona asks, whether the pitstop plan shall be locked in.)
 
 **Driver: "Ok, let's go on."**
 
