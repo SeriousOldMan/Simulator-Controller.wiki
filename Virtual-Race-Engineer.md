@@ -271,10 +271,13 @@ You can trigger the first two states, as long as logical for the given situation
 The content of the knowledgbase of Jona or the facts, as these are called in the world of rule engines, can be divided into three categories:
 
   - Historical information
+  
 	Here, all recent laps and pitstops are memorized to build a base of historic data for trend anlysis.
   - Derived future information
+	
 	In this category fall the state information described above, for example the projected settings for the next pitstop.
   - Real working memory
+	
 	Jona constantly calculates future trends and events, like low fuel in a few laps. These projected values are stored in the memory as well.
   
 For historic information, the format is quite simple. All facts for a past lap start with *Lap.X* where X is the lap number. The same is true for pitstops, *Pitstop.X*, where X is the pitstop number here. Normally you will have many more laps than pitstops, except you are me in a reverse grid league race, hey?
