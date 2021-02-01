@@ -270,24 +270,18 @@ You can trigger the first two states, as long as logical for the given situation
 
 The content of the knowledgbase of Jona or the facts, as these are called in the world of rule engines, can be divided into three categories:
 
-  - Historical information
+  - *Historical information:* Here, all recent laps and pitstops are memorized to build a base of historic data for trend anlysis.
+  - *Derived future information:* In this category fall the state information described above, for example the projected settings for the next pitstop.
+  - *Real working memory:* Jona constantly calculates future trends and events, like low fuel in a few laps. These projected values are stored in the memory as well.
   
-	Here, all recent laps and pitstops are memorized to build a base of historic data for trend anlysis.
-  - Derived future information
-	
-	In this category fall the state information described above, for example the projected settings for the next pitstop.
-  - Real working memory
-	
-	Jona constantly calculates future trends and events, like low fuel in a few laps. These projected values are stored in the memory as well.
-  
-For historic information, the format is quite simple. All facts for a past lap start with *Lap.X* where X is the lap number. The same is true for pitstops, *Pitstop.X*, where X is the pitstop number here. Normally you will have many more laps than pitstops, except you are me in a reverse grid league race, hey?
-The derived future information is typically categorized by the first part of the fact name, for example *Tyre* for all knowledge about the current tyre state.
+For historical information, the format is quite simple. All facts for a past lap start with *Lap.X* where X is the lap number. A similar format is used for pitstops, *Pitstop.X*, where X is the pitstop number here. Normally you will have more laps than pitstops in the memory, except you are me in a reverse grid league race, hey?
+The derived future information is typically categorized by the first part of the fact name, for example *Tyre* for all knowledge about the current and projected tyre state.
 
 You can take a look at the knowledge base by enabling "Debug" mode in the configuration, as described in the [Troubleshooting}(https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#troubleshooting) section. By doing this, you will pay a performance penalty, which might or might not be noticeable depending on your hardware.
 
 ### Telemetry Integration
 
-The most important part of the knowledge of Jona comes from the telemetry information of the simulation game. As said, a data provider for *Assetto Corsa Competizione* exists and is used by the ACC plugin to load the data and hand it over to Jona. A small spplication "ACC SHM Reader.exe", which is located in the *Binaries* folder, is used to acquire the data. This reader ist run periodically and outputs the following data:
+A considerable part of the knowledge of Jona comes from the telemetry information of the simulation game. As said, a data provider for *Assetto Corsa Competizione* is already builtin and is used by the ACC plugin to load the data and hand it over to Jona. A small spplication "ACC SHM Reader.exe", which is located in the *Binaries* folder, is used to acquire the data. This reader ist run periodically and outputs the following data:
 
 	[Car Data]
 	AirTemperature=24.9965
@@ -312,22 +306,22 @@ The most important part of the knowledge of Jona comes from the telemetry inform
 	Laps=2
 	TimeRemaining=2.47009e+06
 		
-The shared memory of *Assetto Corsa Competizione* provides a lot more information, but this is all that is needed for Jona at the momemnt. Future versions of Jona will incorporate more data, as Jona gets smarter. Unfortunately, the shared memory interface of *Assetto Corsa Competizione* does not provide any weather information, car setup information at the moment, but time will tell.
+The shared memory of *Assetto Corsa Competizione* provides a lot more information, but this is all that is needed for Jona at the momemnt. Future versions of Jona will incorporate more data, as Jona gets smarter. Unfortunately, the shared memory interface of *Assetto Corsa Competizione* does not provide any weather or car setup information at the moment, but time will tell.
 
-The ACC plugin writes this information to a temporary file and hands it over to Jona for each new lap. A special case is the flag *InPit*. If this is found to be *true*, the driver is currently in the pit. In this case, the ACC plugin informs Jona, that a pitstop is currently been undertaken, by raising the corresponding event. Another special case is the flag *Active* which is used to detect, whether you are in a simulation (race, training, whatever) right now.
+The ACC plugin writes this information to a temporary file and hands it over to Jona for each new lap. A special case is the flag *InPit*. If this is found to be *true*, the driver is currently in the pit. In this case, the ACC plugin informs Jona about this by raising the corresponding event. Another special case is the flag *Active* which is used to detect, whether you are in a simulation (race, training, whatever) right now.
 
 Note: If you are a developer and want to take the challenge to adopt Jona to a different simulation game, you are welcome. You can use the ACC plugin code and the above file format as a blueprint. Please feel free to contact me, if you have questions. I would be happy to integrate plugins for other simulation games into Simulator Controller in the future.
 
 ## Troubleshooting
 
-The biggest hurdle to overcome, when using Jona, is to find a satisfying setting for voice recognition. Here are some tipps:
+The biggest hurdle to overcome when using Jona, is to find a satisfying setting for voice recognition. Here are some hints:
 
-  - I strongly recommend to use a head set. Although it is possible, and I have tested it myself, to talk to Jona using a desktop or webcam microfone, while the V12 sound from the Aston Martin is hammering from the speakers, you will get a couple of false positives in this scenario. You have been warned...
-  - Even when using headset, you might get false positives. The reason for that typically is a too sensitive microphone level. Reduce the input level of the microphone as low as possible in the Windows audio devices settings.
+  - I strongly recommend to use a head set. Although it is possible, and I have tested it myself, to talk to Jona using a desktop or webcam microphone, it is hard to find a satisfying setup. Typically, you will get a couple of false positives in this scenario, while the V12 sound from the Aston Martin is hammering from the speakers. You have been warned...
+  - Even when using headset, you might get false positives. The reason for that, normally is a too sensitive microphone level. Reduce the input level of the microphone as low as possible in the Windows audio devices settings, so that Jona still recognizes your spoken words, but does not interpret your sighs and breath noises as valid input.
   - If voice recognition is not working at all, you might need to unblock the DLLs. Follow the instructions in the [installation section](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#installation-of-speech-recognition-libraries) above.
-  - Most import: Learn the phrases, which are defined as input for Jona. Sometimes, only a somewhat different pronounciation is needed and everything is fine. As a last line of defence, define your own input grammar as described above in the section about [phrase grammars](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#phrase-grammars). But doing this makes your upgrade path for future versions much more complicated. 
+  - Most import: Learn the phrases, which are defined as input for Jona. Sometimes, only a somewhat different pronounciation is needed, and everything is fine. As a last line of defence, define your own input grammar as described above in the section about [phrase grammars](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#phrase-grammars). But doing this will make your upgrade path for future versions much more complicated. 
 
-Beside that, when you encounter false recommendations from Jona, you might take a look into the brain of Jona, to see, why Jona arrived at those conclusions. You can do this by enabling "Debug" mode in the configuration. When you are then usign Jona again, it will periodically dump its knowledge to the file "Race Engineer.knowledge" in the folder *Simulator Controller\Temp* that resides in your user documents folder.
+Beside that, when you encounter false recommendations from Jona, you might take a look into the brain of Jona to see, why Jona arrived at those conclusions. You can do this by enabling "Debug" mode in the configuration. In the next run, Jona will periodically dump its knowledge to the file "Race Engineer.knowledge" in the folder *Simulator Controller\Temp* that resides in your user documents folder. If you think, that you found a bug, it  would be very helpful for me, when you attach this file to any reported issue.
 
-And last, but not least, you might have a problem with the Shared Memory Reader for *Assetto Corsa Competizione*. Please check, if a file "SHM.data" exists in the *Simulator Controller\Temp\ACC Data* folder, which is located in your user documents folder. If this file does not exist, you might try a complete reinstall.
+And, last but not least, you might have a problem with the Shared Memory Reader for *Assetto Corsa Competizione*. Please check, if a file "SHM.data" exists in the *Simulator Controller\Temp\ACC Data* folder, which is located in your user documents folder. If this file does not exist, you might try a complete reinstall.
   
