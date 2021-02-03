@@ -1,110 +1,336 @@
-## 2.1-upcoming...
+## Introduction
 
-  1. Bugfixes, as always
-  2. Documentation updates, as always
-  3. Introduction of the **alpha** version of Jona, the AI based virtual race engineer. See the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer) for a comprehensive overview of Jona.
-  4. A new plugin "Pedal Calibration" allows you to dial in different calibration curves for your high end pedals (Heusinkveld) directly from the Button Box. An adoption to a different pedal vendor is without much effort possible.
-  5. A lot of new stuff for developers:
-     - A hybrid rule engine, which supports production rules like OPS5 and reduction rules like in Prolog. The rules are fully integrated with the AutoHotkey scripting language, thereby creating a rich, hybrid programming environment
-	 - A unit testing framework
-	 - A speech generator class library
-	 - A speech recognition class library
-	 
-  As with all releases since Release 2.0, automated update procedures take care of your local configuration database. But there might be additional installation steps or preparations required, which are described in the documentation about the [Release 2.1 update requirements](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-21).
+Welcome to Jona, the world first fully interactive virtual race engineer for race car simulations.
 
-## 2.0.4-release 01/18/21
+Ok, enough marketing bullshit. Jona is a chat bot with a special knowledge about racing. It uses the telemetry data provided by a simulation game and a large domain specific rule set to derive its knowledge from there. Using this knowledge, Jona can give you information about the current state of your car (temperatures, pressures, remaining laps, upcoming pitstops, and so on), and can recommend settings for the next pitstop. Using the Pitstop MFD handling for *Assetto Corsa Competizione* introduced with Release 2.0, Jona is capable to setup a pitstop without user interaction completely on its own.
 
-  1. Bugfixes, as always
-  2. Documentation updates, as always
-  3. Additional voice support for select driver in pitstop settings
-  4. First version of the hybrid rule engine, which will be used to implement the AI based race engineer
+***
 
-## 2.0.2-release 01/10/21
+Before we head on, an important note: The first version of Jona as part of Release 2.1 is still quite restricted. Please consider this version more as an alpha version or a technology showcase. Over the course of the next releases, Jona will get smarter and smarter, as the AI kernel grows and I have found ways to incorporate further data, like weather information into the knowledge base. Also, there will be the option to use a cloud based voice recognition integration insteaad of the Windows local offline speech recognition runtime, which is not state of the art anymore. Although a cloud based solution might impose a pay wall depending on your usage, this will be quite negliable. And, last but not least, I have concepts for a server based solution in the drawer, which will allow Jona to act as a race engineer for a complete team multiplayer endurance race. But this will be quite a huge undertaking and will take a while, depending on my available time to invest in this project.
 
-  1. Bugfixes, as always
-  2. Documentation updates, as always
-  3. Support for select driver in pitstop settings
+***
 
-## 2.0.1-release 01/09/21
+As said above, Jona is a voice chat bot and therefore you can control Jona completely by voice. If you don't want to use voice control, there are other possibilities as well. More on that later in this documentation.
 
-  1. Bugfixes, as always
-  2. Documentation updates, as always
-  3. You can enable an auto save mode in the configuration tool for changed list elements
+Before we dig deeper into the inner workings, here is a typical dialog based interaction, to give you an understanding of the current capabilities of Jona.
 
-## 2.0.0-release 01/07/21
+### A typical dialog
 
-  1. Bugfixes, as always
-  2. Documentation updates, as always
-  3. The ACC Plugin has been greatly extended to support complete hands-free control over all the pitstop settings. New controller actions can be connected to an external event source like VoiceMarco to control the pitstop settings by voice. What the driving instructor always said - keep your hands on the steering wheel. But for the Button Box lovers, a new plugin mode "Pitstop" supplies control of all pitstop settings from the hardware controller as well. Please be sure, to read the updated documentation on the [ACC Plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-acc) to get an understanding of all the new features.
-  4. A mostly [automatic update procedure](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#automated-update-procedure) for all user configurations has been implemented. When a new release package has been installed, the applications check, whether the user configurations needs to be adopted to the new version and perform the necessary changes as automatic as possible. A full [update information](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes) will acompany every release from now on for all possible additional steps to be performed by the user.
-  5. Much better user experience in all list elements of the configuration editor. Single click selection is supported in every list and you can move around using the cursor keys. *Alt-S* as a shortcut to save the current edited element has also been implemented everywhere.
+**Jona: "Hi, here is Jona, your race engineer today. You can call me anytime if you have questions. Good luck."**
 
+(You hear this or a similar phrase, whenever Jona is ready to interact with you. Typically this is at the beginning of the second lap in a race. From now on Jona might call you, when important information is available, or you can call her/him anytime using one of the key phrases - see the section about [phrase grammars](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#phrase-grammars) on that.)
 
-  **IMPORTANT**: Please follow the release specific instructions in the [update notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-20) carefully for this release, to be sure, that your configuration will integrate all the new features.
+**Driver: "Tell me the tyre temperatures."**
 
-## 1.4.4-release, 01/01/21
+**Jona: "We have a blue screen here. Windows XP is crap. Give me a minute."**
 
-  1. Bugfixes, as always
-  2. Documentation updates, as always
-  3. Unicode based translation support. German translation will be bundled - other languages can be easily added
-     - including a graphical tool for translation editing
-  4. Updated photorealistic elements for Button Box
-  5. All settings dialogs may be moved around by clicking in the main title
-  6. All current effect settings will be displayed alternating with the corresponding effect name in the Button Box visual representation
-     - Only available for the Motion Feedback plugin. Unfortunately, this is currently not possible for Tactile Feedback, since SimHub does not provide an interface for querying the current effect settings at this time
-  7. A new option is available in the configuration dialog, which allows the Button Box window to be centered on a secondary screen. Helpful, when opening the visual representation on a small display located next to the Button Box
-  8. Several Refactorings and Renames
-     - Renamed "Simulator Configuration" => "Simulator Settings"
-     - Renamed "Simulator Setup" => "Simulator Configuration"
-	 - Several name changes in the source code to adopt to this new name scheme (Configuration => Settings, Setup => Configuration)
+(This answer, or a similar one, means, that Jona does not have enough data at the moment to answer your question. Typically, Jona needs two laps at the beginning of the race or after a pitstop, to be completely up and running)
 
-## 1.3.3-stable, 12/27/20
+(A lap later...)
 
-  1. Bugfixes, as always
-  2. Documentation updates, as always
-     - including a new Wiki page with the hottest backlog features
-  3. New photorealistic Button Box Visuals - you will love it
-  4. You can now interact with the visual representation of the Button Box using the mouse and everything is functional, even if you don't have a hardware controller. So you can put your old Button Boxes on eBay - not.
-  5. Button Box will be moveable by the mouse and the position might be saved according to configuration.
-  6. Better window handling of SimFeedback. The main window will stay closed whenever possible.
-  7. Introduced *shutdownSystem* controller action.
-  8. Debug mode now defaults to *true* in non compiled scripts.
+**Driver: "Tell me the tyre temperatures."**
 
-## 1.2.4-stable, 12/23/20
+**Jona: "We have the following temperatures: Front left 87. 85 Degrees in the front right tyre. Rear left 93. 91 rear right."**
 
-  1. Bugfixes, as always
-  2. Documentation updates, as always
-  3. Complete rewrite of sound volume handling (should resolve issue #1)
-  4. Themes Editor: A collection of media files (pictures, animation, sounds) can be grouped together using the themes editor, a part of the setup tool. In the startup configuration, you can enable this group for splash screen and startup animation as a whole. With this functionality, you can have a GT3 look and feel, a Rallye look and feel, an F1 look and feel, and so on. For an introduction to themes, please take a look at the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#themes-editor).
+(You can ask for other information as well. See the section about [phrase grammars](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#phrase-grammars) for more information.)
 
-     Important: You either need to use the themes editor of the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration) to configure your own splash themes or you need to copy the "[Splash Themes]" and "[Splash Window]" sections from 
-*Resources\Templates\Simulator Configuration.ini* to your local configuration file found in *Simulator Controller\Config* in your user *Documents* folder. Also, be sure to update the runtime configuration of *Simulator Startup.exe* and *Simulator Tools.exe* by holding the Control key down while starting these applications.
-  5. Added a special startup handler for Tactile Feedback (SimHub).
+(A few laps later...)
+
+**Jona: "Warning. Only 3 laps before you will run out of fuel. Should I update the pitstop strategy now?"**
+
+(With this question Jona asks, if you want to start the preparation process for the upcoming pitstop.)
+
+**Driver: "No thank you."**
+
+(We are brave and go on to another lap.)
+
+**Jona: "Okay. Call me when you are ready."**
+
+(As you can see, Jona always acknowledges what you have said. This helps you to check, whether Jona understood you correctly.)
+
+(A lap later...)
+
+**Jona: "What are you doing? You are running out of fuel. We should prepare for a pitstop, Okay?"**
+
+**Driver: "Yes go on."**
+
+**Jona: "Okay, give me a second."**
+
+(A few moments later...)
+
+**Jona: "Jona here. I recommend this for pitstop number one: ..."**
+
+(Jona gives you a complete overview of all the settings, that were derived for the upcoming pitstop (refueling, tyre compound, pressures, repairs, and so on.)
+
+(Maybe you have some corrections...)
+
+**Driver: "Can we decrease front right by zero point two?"**
+
+**Jona: "The pressure of the front right tyre shall be decreased by 0.2 PSI, is that correct?"**
+
+**Driver: "Yes please"**
+
+(A moment later...)
+
+**Jona: "I updated the pitstop plan like you said. Anything else?"**
+
+**Driver: "No thank you"**
+
+**Jona: "Understood. I am here."**
+
+(The pitstop is now planned, but still not locked in. We are very brave and stay out for the last lap...)
+
+**Jona: "Warning. You will run out of fuel in one lap. You should come in immediately. Shall I instruct the pit crew?"**
+
+(With the last question, Jona asks, whether the pitstop plan shall be locked in.)
+
+**Driver: "Ok, let's go on."**
+
+**Jona: "Okay, I will let the crew prepare everything immediately."**
+
+(A few moments later...)
+
+**Jona: "We are ready for the pitstop. You can come in."**
+
+(The Pitstop MFD window of *Assetto Corsa Competizione* comes to life and all the data is input automatically. See the section about the [pitstop handling](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#the-pitstop) for more information.)
+
+(You enter the pit and bring the car to a stop.)
+
+**Jona: "Okay, let the crew do their job. Check ignition, relax and prepare for engine restart."**
+
+(And now you are ready for your next stint...)
+
+To have an error free session like this one, you must have a perfect setup for voice recognition. I strngly recommend using a headset, since alien noises might lead to false positives in Jonas voice recognition. Please see the section on [troubleshooting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#troubleshooting), if you need some hints.
+
+## Installation
+
+Not much to do here, since Jona is a fully integrated component of the Simulator Controller package. You might want to have a look on the ACC [plugin arguments](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-acc), since this plugin controls Jona during your *Assetto Corsa Competizione* sessions. And you might have to install (additional) voice support in your Windows operating system depending on the Windows isntallation you have.
+
+### Installation of additional Voices
+
+Almost every Windows installation already has builtin support for voice generation (called TTS, aka text-to-speech). If you want to install more voices (and Jona will use all of them according to the configured language), you might want to install some additional packages. Depending on your Windows license you can do this on the windows settings dialog as described in the [Microsoft documentation](https://support.microsoft.com/en-us/office/how-to-download-text-to-speech-languages-for-windows-10-d5a6b612-b3ae-423f-afa5-4f6caf1ec5d3) ([German version](https://support.microsoft.com/de-de/office/herunterladen-von-text-zu-sprache-sprachen-f%C3%BCr-windows-10-d5a6b612-b3ae-423f-afa5-4f6caf1ec5d3)). The current version of Jona comes with translations for English and German, as these are the languages supported by Simulator Controller out of the box. Therefore I recommend to install voices for these languages at least.
+
+### Installation of Speech Recognition Libraries
+
+The installation of the voice recognition engine sometimes needs a little bit more effort. Jona relies on the speech recognition runtime from Microsoft, which is not necessarily part of a Windows standard distribution. You can check this in your Settings dialog as well. If you do not have any voice recognition capabilities available, you can use the installer provided for your convinience in the *Utilities\3rd party* folder, as long you have a 64-bit Windows installation. Please install the runtime first and the two provided language packs for English and German afterwards. Otherwise search the web for "Windows Speech Recognition Runtime".
+
+After installing the language packs, it might be necessary to unblock the recognizer DLLs of Jona, which are provided in the Binaries folder. Windows might have blocked these DLLs for security reasons, because you downloaded it from a non-trusted location. You will find a little Powershell script in the *Utilities* folder, which you can copy to the *Binaries* folder and execute it there with Administrator privileges.
+
+Note: Since the time for offline voice recognition is almost over, a future version of Jona will use Google, Amazon or Azure services for voice recognition. But this might be a pay per use kind of service.
+
+## Interacting with Jona
+
+Although it is possible, to [use Jona without voice interaction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#vitual-race-engineer-integration), it is not much fun. But to have fun with Jona, you must understand, how the interaction is structured, since in the end, Jona is stupid as bread and only reacts to strong standard patterns. For each language you want to use to interact with Jona, a so called grammar file must exist. As said, grammars for English and German are already there. The grammar files are named "Race Engineer.grammars.XX", where XX is the two letter ISO language code. These files reside in the *Config* directory, either in the installation folder of Simulator Controller or in the *Simulator Controller\Config* folder in your user *Documents* folder. The later means, that you are able to provide your own grammar files or *overwrite* the existing ones. But be careful with overwriting, since this will introduce a pain in the a..., when updating to new versions.
+
+Tha grammar files define the input patterns which Jona uses to understand you and also all reactions of Jona as predefined phrases. For each reaction, an unlimited number of phrases may exist (typically 2-4 different ones in the predefined grammar files) to provide for an entertaining variety of answers.
+
+### Phrase grammars
+
+Here is a small excerpt from the input setion of the English grammar file:
+
+	[Choices]
+	TellMe=Tell me, Give me, What are
+	CanWe=Can you, Can we, Please
+	[Listener Grammars]
+	// Conversation //
+	Call={Hi, Hey} %name%
+	Harsh={%name% do you hear me, %name% I need you, Hey %name% where are you}
+	Yes={Yes please, Yes go on, Perfect go on, Go on please, Head on please, Okay let's go on}
+	No=No {thank you, not now, I will call you later}
+	// Information //
+	TyrePressures=[(TellMe) {the tyre pressures, the current tyre pressures, the pressures in the tyres}, What are the current pressures]
+
+As you can see, a typical recognition phrase looks like this:
+
+	[(TellMe) {the tyre pressures, the current tyre pressures, the pressures in the tyres}, (TellMe) the current pressures]
+	
+(TellMe) is a variable for a set of predfined optional filler phrases (in the example above TellMe stands for "Tell me, Give me, What are"). The definition above consists of two different independent phrases, which lead to the same reaction of Jona. This is denoted by the "[..., ...]" bracket construct. For the first phrase the "{..., ..., ...}" defines inner alternatives for this phrase. By using "[" and "{" constructs, you can create a variety of pattern alternatives. But in the end, Jona reacts only to the core words of a phrase, for example "the current pressures" in the above example.
+
+Important: The words of the recognized phrase are reported to the Jona control program and may be analyzed there for further processing. For example, when asking for tyre pressures or temperaturs, the words "front", "left", ... are very important. Therefore be careful, if you change some of the predefined phrases.
+
+Some phrases (input and output) may have additional variables enclosed in "%", as in *%name%* above. These variables are provided by the runtime to customize the questions and answers.
+
+For the reactions of Jona, the format is much more simple. It looks like this:
+
+	[Speaker Phrases]
+	// Conversation //
+	Greeting.1=Hi, I am %name%, your race engineer today. You can call me anytime if you have questions. Good luck.
+	Greeting.2=Here is %name%. I am your race engineer for this race. Call me anytime.
+	Greeting.3=Here is %name%, your race engineer. Have a great race.
+	IHearYou.1=I am here. What can I do for you?
+	IHearYou.2=Yeah? Have you called me?
+	IHearYou.3=I hear you. Go on.
+	IHearYou.4=Yes, I hear you. What do you need?
+	Confirm.1=Roger, I come back to you as soon as possible.
+	Confirm.2=Okay, give me a second.
+	Comfirm.3=Wait a minute.
+	Okay.1=Okay. Call me when you are ready.
+	Okay.2=Understood. I am here.
+
+As you can see here, each phrase provides different alternative sentences. Variables may be used here as well.
+
+## Racing with Jona
+
+Racing with Jona is easy, just begin your race and wait until Jona will contact you. To achieve this, the ACC plugin will start *Race Engineer.exe*, which is located in the *Binaries* folder, as a subprocess, for the time when you are on track. (Note for developers: The communication between those two processes uses named pipes. For more technical information, see the [technical information](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#technical-information) section below).
+
+But Jona needs a little help from your side to understand the given race situation and the corresponding data.
+
+### Race Settings
+
+Now we come to a dirty part of the game, at least for the moment. As you already might suspect, Jona needs some knowledge, which is not necessarily provided by the telemetry data of the simulation game. For this a *Race Engineer.settings* file exist in the *Simulator Controller\Config* folder in your user *Documents* folder, which you have to edit for each race. The next version of Simulator Controller will provide a graphical user interface for this task at least and I am still looking to gather at least the setup part of this information from the simulation game itself.
+
+	[Race Settings]
+	OutLap=true
+	InLap=true
+	Fuel.AvgConsumption=2.7
+	Fuel.SafetyMargin=3
+	Lap.AvgTime=106
+	Lap.History.Considered=5
+	Lap.History.Damping=0.2
+	Lap.PitstopWarning=3
+	Damage.Suspension.Repair=Always
+	Damage.Bodywork.Repair=Threshold
+	Damage.Bodywork.Repair.Threshold=20
+	Tyre.Dry.Pressure.Target.FL=27.7
+	Tyre.Dry.Pressure.Target.FR=27.7
+	Tyre.Dry.Pressure.Target.RL=27.7
+	Tyre.Dry.Pressure.Target.RR=27.7
+	Tyre.Wet.Pressure.Target.FL=30.0
+	Tyre.Wet.Pressure.Target.FR=30.0
+	Tyre.Wet.Pressure.Target.RL=30.0
+	Tyre.Wet.Pressure.Target.RR=30.0
+	Tyre.Pressure.Deviation=0.2
+	[Race Setup]
+	Tyre.Compound=Dry
+	Tyre.Set=7
+	Tyre.Set.Fresh=8
+	Tyre.Dry.Pressure.FL=26.1
+	Tyre.Dry.Pressure.FR=26.1
+	Tyre.Dry.Pressure.RL=26.1
+	Tyre.Dry.Pressure.RR=26.1
+	Tyre.Wet.Pressure.FL=28.2
+	Tyre.Wet.Pressure.FR=28.2
+	Tyre.Wet.Pressure.RL=28.2
+	Tyre.Wet.Pressure.RR=28.2
+
+Most options above define general settings which will be applicable to any race event. But the options from the *[Race Setup]* section need to be adjusted for each individual race event, as long, as you want Jona to come to correct recommendations.
+
+  - The first fresh tyre set (*Tyre.Set.Fresh*), which is available for a pitstop and the tyres and pressures (*Tyre.XXX.Pressure.YY*) used in for the first stint. Jona needs this information to calculate the target pressures for the first pitstop.
+  - The *Lap.AvgTime* and *Fuel.AvgConsumption* are more informational, but might lead to more accurate estimations for the fuel calulations in the first few laps, where you typically have much slower lap times.
+
+As said, you must use a text editor to edit the contents for each individual race for the moment. A future non-alpha version will provide a graphical user interface for this and a big data collection of all past races is on the wish list in the backlog as well.
+
+### The pitstop
+
+To enable Jona to handle the pitstop settings in *Assetto Corsa Competizione* fully on izs own, you need to prepare two things beforehand. First you have to follow the instructions in the [update information for Release 2.0](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-20), so that the ACC plugin is able to control the Pitstop MFD of *Assetto Corsa Competizione*. Second, you need to setup your ACC pitstop strategy in a special way for as many pitstops you expect in the given race (plus some more for a safety margin):
+
+  - Refueling must be set to zero litres for each strategy
+  - Each strategy has to use the Dry tyre compound
+  - Each strategy has to use the next fresh tyre set after the previous strategy
+  - For each strategy, the tyre pressures must be those as used for the first stint and documented in the *Race Engineer.settings* file as described above
+
+Beside that, the check boxes for repair of Suspension and Bodywork must be both selected by the start of the race in the Pitstop MFD. After you have done all that, you can let Jona handle the pitstop setttings. Only be sure to not interfere with the artificial click and keyboard events, while Jona is managing the pitstop settings.
+
+## Technical information
+
+This section will give you some background information about the inner workings of Jona. To understand the most of it, you need some background knowledge about programming. Therefore, if you never have coded just a tiny bit, you can safely skip this section.
+
+The most important part of Jona, beside the natural language interface, which has been described above, is the rule engine and the knowledgebase, the rules work with. The major part of the knowledgebase consists of a history of past events, which is used by the rules to give Jona a kind of memory and allows the bot to interact in a context-sensitive manner. The history is also used by the rules to infere future trends, for example, a projection of target tyre pressures for long stints in an evening session, when the air and track temperatures are falling. Past and future weather trend information will be integrated as well, when they are available. Jona is able to recommend whether a repair of a damage be worth of for the next pitstop by calculating the historic impact of the damage on your lap time, and so on. Not all of this has been implemented completely in the alpha version of Jona, but the genetics are all there.
+
+Below you will find some information about the rule engine and the knowledge base, although this is not a complete documentation at all for the moment.
+
+### The Rule Engine
+
+The rule engine used for Jona is a so called hybrid rule engine, which means, that rules can derive new knowledge from given knowledge, called forward chaining, or rules can be used to prove a hypothesis by reducing it to more and more simple questions until all those question has been answered or no more possibilities are available, which means, that the hypothesis is considered to be false. This is called backward chaining and the most prominent representative for this kind of logical computation is the programming language Prolog.
+
+Jonas forward chaining rules look like this:
+
+	{All: [?Pitstop.Plan], [?Tyre.Pressure.Target.FL]} =>
+		(Set: Pitstop.Planned.Tyre.Pressure.FL, ?Tyre.Pressure.Target.FL),
+		(Set: Pitstop.Planned.Tyre.Pressure.FL.Increment, !Tyre.Pressure.Target.FL.Increment)
+
+This rule, for example, is triggered, when a new pitstop plan had been requested (*[?Pitstop.Plan]*) and when at the same time a target pressure for the front left tyre had been derived (typically by another rule). The rule above then *fires* and thereby copies this information to the pitstop plan.
+
+A backword chaining rule is typically used for calculations and looks like this:
+
+	updateRemainingLaps(?lap) <=
+		remainingStintLaps(?lap, ?stintLaps), remainingRaceLaps(?lap, ?raceLaps),
+		?stintLaps < ?raceLaps, Set(Lap.Remaining, ?stintLaps)
+
+	lowFuelWarning(?lap, ?remainingLaps) <= pitstopLap(?lap), !, fail
+	lowFuelWarning(?lap, ?remainingLaps) <= Call(lowFuelWarning, ?remainingLaps)
+	
+In this example, the rule *updateRemainingLaps* calculates the number of laps, which remains with the current amount of fuel. Or, as an alternative route, it might consider the remaining stint time of the current driver. The result is then updated in the memory as the *Lap.Remaining* fact, which might trigger other rules. One of these rules might then call *lowFuelWarning*, the second part of the example above. This rule calls the external function *lowFuelWarning*, which in the end let Jona call you and tell you, that you are running out of fuel. As you can see by the first instance of the rule *lowFuelWarning*, this call is only issued, when the current lap (*?lap*) is not a lap, where the driver has pitted.
+
+You can find the rules of Jona in the file *Race Engineer.rules* which resides in the *Config* folder in the installation folder of Simulator Controller. As always, you are able to overwrite this file by placing a (modified) copy in the *Simulator Controller\Config* folder in your user *Documents* folder. This might be or might not be a good idea, depending on your programming skills in logical languages.
+
+### Interaction States
+
+At this time, Jona can handle three important states in its knowledge base.
+
+  - A pitstop has been planned
+  - A pitstop has been prepared, which means that all the settings had been transferred to the Pitstop MFD of *Assetto Corsa Competizione*
+  - The car is in the pit and the crew is working on the car
   
-     Important: If you already defined your own configuration using the setup tool, please set "startSimHub" as the special startup handler for the "Tactile Feedback" application in the [Applications tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-applications) of the setup tool.
+You can trigger the first two states, as long as logical for the given situation, by setting the facts *Pitstop.Plan* or *Pitstop.Prepare* to *true* in the knowledge base. The rule network will do the rest. An undertaken pitstop must be triggered by setting *Pitstop.Lap* to the lap number, where the driver pitted. All this is handled by the *RaceEngineer* class already, so there is no need to do this at the knowledge base level. But it is important to know, that these states exist, in order to undertstand Jonas reactions to your requests. For example, Jona first wants to plan a pitstop before you enter the pit, which is quite logical, right?
 
-## 1.1.0-stable, 12/19/20
+### Jonas Memory
 
-  1. Documentation updates
-  2. Several bugfixes
-  3. Renamed *Documentation* folder to *Docs* folder.
-  4. Introduction of the *Simulator Controller* folder located in the *Documents* folder of the current user. This folder might contain local media files und plugin extensions, as well as log files and configuration files. See the [Installation & Setup](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#using-your-own-pictures-videos-and-sounds-for-all-the-splash-screens) guide for more information.
-  6. Created a *Templates* folder in the *Resources* folder for all the files, that will populate the *Simulator Controller* folder in the users *Documentation* folder.
-  7. Several refactorings to support the new customization features.
+The content of the knowledgbase of Jona or the facts, as these are called in the world of rule engines, can be divided into three categories:
 
-## 1.0.8-beta, 12/18/20
+  - *Historical information:* Here, all recent laps and pitstops are memorized to build a base of historic data for trend anlysis.
+  - *Derived future information:* In this category fall the state information described above, for example the projected settings for the next pitstop.
+  - *Real working memory:* Jona constantly calculates future trends and events, like low fuel in a few laps. These projected values are stored in the memory as well.
+  
+For historical information, the format is quite simple. All facts for a past lap start with *Lap.X* where X is the lap number. A similar format is used for pitstops, *Pitstop.X*, where X is the pitstop number here. Normally you will have more laps than pitstops in the memory, except you are me in a reverse grid league race, hey?
+The derived future information is typically categorized by the first part of the fact name, for example *Tyre* for all knowledge about the current and projected tyre state.
 
-  1. Second preview and possibly release candidate for the upcoming feature release 1.1.0...
+You can take a look at the knowledge base by enabling "Debug" mode in the configuration, as described in the [Troubleshooting}(https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#troubleshooting) section. By doing this, you will pay a performance penalty, which might or might not be noticeable depending on your hardware.
 
-## 1.0.5-beta, 12/17/20
+### Telemetry Integration
 
-  1. First preview and test release for the upcoming feature release 1.1.0...
+A considerable part of the knowledge of Jona comes from the telemetry information of the simulation game. As said, a data provider for *Assetto Corsa Competizione* is already builtin and is used by the ACC plugin to load the data and hand it over to Jona. A small spplication "ACC SHM Reader.exe", which is located in the *Binaries* folder, is used to acquire the data. This reader ist run periodically and outputs the following data:
 
-## 1.0.2-fix, 12/17/20
+	[Car Data]
+	AirTemperature=24.9965
+	BodyworkDamage=0, 0, 0, 0, 0
+	FuelRemaining=9.39671
+	RoadTemperature=31.8178
+	SuspensionDamage=0, 0, 0, 0
+	TyreCompound=Wet
+	TyrePressure=27.1306, 27.3363, 27.166, 27.5029
+	TyreTemperature=82.8184, 71.4197, 86.3127, 77.3212
+	[Race Data]
+	Car=mclaren_720s_gt3
+	FuelAmount=125
+	Track=Barcelona
+	[Stint Data]
+	DriverForname=The
+	DriverSurname=BigO
+	DriverNickname=TBO
+	Active=true
+	InPit=false
+	LapBestTime=110091
+	LapLastTime=110091
+	Laps=2
+	TimeRemaining=2.47009e+06
+		
+The shared memory of *Assetto Corsa Competizione* provides a lot more information, but this is all that is needed for Jona at the momemnt. Future versions of Jona will incorporate more data, as Jona gets smarter. Unfortunately, the shared memory interface of *Assetto Corsa Competizione* does not provide any weather or car setup information at the moment, but time will tell.
 
-  1. Critical bugfix for Motion Feedback Plugin
-  2. Small fixes for performance issues
+The ACC plugin writes this information to a temporary file and hands it over to Jona for each new lap. A special case is the flag *InPit*. If this is found to be *true*, the driver is currently in the pit. In this case, the ACC plugin informs Jona about this by raising the corresponding event. Another special case is the flag *Active* which is used to detect, whether you are in a simulation (race, training, whatever) right now.
 
-## 1.0.0-stable, 12/15/20
+Note: If you are a developer and want to take the challenge to adopt Jona to a different simulation game, you are welcome. You can use the ACC plugin code and the above file format as a blueprint. Please feel free to contact me, if you have questions. I would be happy to integrate plugins for other simulation games into Simulator Controller in the future.
 
-Initial release
+## Troubleshooting
+
+The biggest hurdle to overcome when using Jona, is to find a satisfying setting for voice recognition. Here are some hints:
+
+  - I strongly recommend to use a head set. Although it is possible, and I have tested it myself, to talk to Jona using a desktop or webcam microphone, it is hard to find a satisfying setup. Typically, you will get a couple of false positives in this scenario, while the V12 sound from the Aston Martin is hammering from the speakers. You have been warned...
+  - Even when using headset, you might get false positives. The reason for that, normally is a too sensitive microphone level. Reduce the input level of the microphone as low as possible in the Windows audio devices settings, so that Jona still recognizes your spoken words, but does not interpret your sighs and breath noises as valid input.
+  - If voice recognition is not working at all, you might need to unblock the DLLs. Follow the instructions in the [installation section](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#installation-of-speech-recognition-libraries) above.
+  - Most import: Learn the phrases, which are defined as input for Jona. Sometimes, only a somewhat different pronounciation is needed, and everything is fine. As a last line of defence, define your own input grammar as described above in the section about [phrase grammars](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#phrase-grammars). But doing this will make your upgrade path for future versions much more complicated. 
+
+Beside that, when you encounter false recommendations from Jona, you might take a look into the brain of Jona to see, why Jona arrived at those conclusions. You can do this by enabling "Debug" mode in the configuration. In the next run, Jona will periodically dump its knowledge to the file "Race Engineer.knowledge" in the folder *Simulator Controller\Temp* that resides in your user *Documents* folder. If you think, that you found a bug, it  would be very helpful for me, when you attach this file to any reported issue.
+
+And, last but not least, you might have a problem with the Shared Memory Reader for *Assetto Corsa Competizione*. Please check, if a file "SHM.data" exists in the *Simulator Controller\Temp\ACC Data* folder, which is located in your user *Documents* folder. If this file does not exist, you might try a complete reinstall.
+  
