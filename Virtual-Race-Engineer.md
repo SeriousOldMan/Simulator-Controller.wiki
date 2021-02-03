@@ -94,6 +94,10 @@ As said, Jona is a voice chat bot and therefore you can control Jona completely 
 
 To have an error free session like this one, you must have a perfect setup for voice recognition. I strngly recommend using a headset, since alien noises might lead to false positives in Jonas voice recognition. Please see the section on [troubleshooting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#troubleshooting), if you need some hints.
 
+---
+Important: With Release 2.1 the functionality of Jona is still quite restricted. Please consider this version more as an alpha version or a technology showcase. Over the course of the next releases, Jona will get smarter and smarter, as the AI kernel grows and I have found ways to incorporate further data, like weather information into the knowledge base. Also, there will be the option to use a cloud based voice recognition integration insteaad of the Windows local offline speech recognition, which is not state of the art anymore. Although a cloud based solution might impose a pay wall depending on your usage, this will be quite negliable. And, last but not least, I have concepts for a server based solution in the drawer, which will allow Jona to act as a race engineer for a complete team multiplayer endurance race. But this will be quite a huge undertaking and will take a while, depending on my available time to invest in this project.
+---
+
 ## Installation
 
 Not much to do here, since Jona is a fully integrated component of the Simulator Controller package. You might want to have a look on the ACC [plugin arguments](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-acc), since this plugin controls Jona during your *Assetto Corsa Competizione* sessions. And you might have to install (additional) voice support in your Windows operating system depending on the Windows isntallation you have.
