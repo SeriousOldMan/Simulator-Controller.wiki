@@ -10,7 +10,9 @@ Before we head on, an important note: The first version of Jona as part of Relea
 
 ***
 
-As said, Jona is a voice chat bot and therefore you can control Jona completely by voice. Before we dig deeper into the inner workings of Jona, we will start with a typical dialog with Jona to give you an understanding of the capabilities.
+As said above, Jona is a voice chat bot and therefore you can control Jona completely by voice. If you don't want to use voice control, there are other possibilities as well. More on that later in this documentation.
+
+Before we dig deeper into the inner workings, here is a typical dialog based interaction, to give you an understanding of the current capabilities of Jona.
 
 ### A typical dialog
 
