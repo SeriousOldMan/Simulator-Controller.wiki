@@ -15,6 +15,7 @@
   
 #### Button Box Visual Feedback
   1. [Target: V2.5]Allow for more than one visual representation of controller hardware, if more than one controller is connected to the PC
+  2. Graphical editor for controller layouts
   
 #### General
   1. [Target: V2.2]Using speech recognition grammars directly as hotkeys for controller functions, thereby eliminating the need for VoiceMacro
