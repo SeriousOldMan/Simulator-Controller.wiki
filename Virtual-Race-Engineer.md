@@ -232,6 +232,10 @@ The second section of the settings tool contains information about the actual ra
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Race%20Engineer%20Settings%202.JPG)
 
+You must supply the tyre selection and pressure setup that is used at the beginning of the race in the lower area of the *Race* section. The static information for the given track and race must be supplied in the upper area. Worth mentioning is the field *Pitstop Duration*, with which you supply the difference time needed for a normal pitstop (time for pit in and pit out plus the time needed for a tyre change). This information is used by Jona to decide, whether an early pitstop for a tyre change or damage repair might be worthwhile.
+
+If you open the settings tool, it will load the *Race Engineer.settings* file located in the *Simulator Controller\Config* folder in your user *Documents* folder. If you close the tool with the *Ok* button, this file will be modified. Beside that, you can load a settings file from a different location with the *Load...* button and you can save the current settings with the *Save...* button. This may be used to create a settings database for all your cars and tracks and various environmental conditions. By the way, a future version of Simulator Controller will create this database automatically.
+
 ### The pitstop
 
 To enable Jona to handle the pitstop settings in *Assetto Corsa Competizione* fully on izs own, you need to prepare two things beforehand. First you have to follow the instructions in the [update information for Release 2.0](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-20), so that the ACC plugin is able to control the Pitstop MFD of *Assetto Corsa Competizione*. Second, you need to setup your ACC pitstop strategy in a special way for as many pitstops you expect in the given race (plus some more for a safety margin):
