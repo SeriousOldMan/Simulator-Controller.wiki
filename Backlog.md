@@ -4,7 +4,7 @@
 	 - Automated tyre compound recommendation based on upcoming weather conditions
      - Automated evaluation, whether a repair of suspension and/or bodywork damages will have a positive overall impact on the race result depending on an evalution of recent lap times
   2. [Target: V2.5][ACC Plugin] Hot switching between different sets of ABS and TC settings using voice commands
-  3. [Target: V3.0][ACC Plugin & Race Engineer] Big Data Collection based on race engineer data for alle tracks, cars and conditions
+  3. [Target: V3.0][ACC Plugin & Race Engineer] Big Data Collection based on race engineer data for all tracks, cars and conditions
 	 - This data collection will be used to propose a setup for the current session
   4. [Race Engineer] Cloud-based client server setup for endurance & team races
   
