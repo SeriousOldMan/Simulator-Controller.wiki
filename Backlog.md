@@ -19,4 +19,4 @@
   1. [Target: V2.5]Plugin support for the configuration tool
   2. Choosing a specific theme depending on the selected simulation game
   3. Again, better UI flow in the configuration tool and larger window size
-  4. Automated check for newer version on GitHub
+  4. [Target: V2.3]Automated check for newer version on GitHub
