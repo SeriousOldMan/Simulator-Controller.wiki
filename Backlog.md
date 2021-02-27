@@ -11,10 +11,10 @@
   
 #### Button Box Visualization
   1. [Target: V2.7] Allow for more than one active plugin mode, if more than one controller is connected to the PC
-  2. Graphical editor for controller layouts
+  2. [Target: V2.7] Graphical editor for controller layouts
   
 #### General
-  1. Choosing a specific theme depending on the selected simulation game
-  2. Again, better UI flow in the configuration tool and larger window size
-  3. [Target: V2.5] Push to talk for all voice recognition stuff
-  4. [Target: V2.7] Plugin support for the configuration tool
+  1. [Target: V2.5] Push to talk for all voice recognition stuff
+  2. [Target: V2.7] Again, better UI flow in the configuration tool and larger window size
+  3. [Target: V2.7] Plugin support for the configuration tool
+  4. Choosing a specific theme depending on the selected simulation game
