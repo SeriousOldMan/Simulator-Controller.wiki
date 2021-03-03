@@ -112,7 +112,7 @@ Almost every Windows installation already has builtin support for voice generati
 
 ### Installation of Speech Recognition Libraries
 
-The installation of the voice recognition engine sometimes needs a little bit more effort. Jona relies on the speech recognition runtime from Microsoft, which is not necessarily part of a Windows standard distribution. You can check this in your Settings dialog as well. If you do not have any voice recognition capabilities available, you can use the installer provided for your convinience in the *Utilities\3rd party* folder, as long you have a 64-bit Windows installation. Please install the runtime first and the two provided language packs for English and German afterwards. Otherwise search the web for "Windows Speech Recognition Runtime".
+The installation of the voice recognition engine sometimes needs a little bit more effort. Jona relies on the speech recognition runtime from Microsoft, which is not necessarily part of a Windows standard distribution. You can check this in your Settings dialog as well. If you do not have any voice recognition capabilities available, you can use the installer provided for your convinience in the *Utilities\3rd party* folder, as long you have a 64-bit Windows installation. Please install the runtime first and the two provided language packs for English and German afterwards. Alternatively you can download the necessary installation files from [this site at Microsoft](https://www.microsoft.com/en-us/download/details.aspx?id=16789).
 
 After installing the language packs, it might be necessary to unblock the recognizer DLLs of Jona, which are provided in the *Binaries* folder. Windows might have blocked these DLLs for security reasons, because you downloaded it from a non-trusted location. You will find a little Powershell script in the *Utilities* folder, which you can copy to the *Binaries* folder and execute it there with Administrator privileges.
 
@@ -182,7 +182,7 @@ That said, we now come to an unpleasant part of the game, at least for the momen
 The *Race Engineer.settings* looks like this:
 
 	[Race Settings]
-	Duration=60
+	Duration=3600
 	Lap.AvgTime=106
 	Lap.Formation=true
 	Lap.PostRace=true
@@ -257,7 +257,7 @@ Beside that, the check boxes for repair of Suspension and Bodywork must be both 
 
 Jona uses several statistical models to derive the data, on which the recommendations for the pitstop or other information is based. Therefore it will take some laps, before Jonas conclusion get more and more precise. So be careful, if you let Jona plan a pitstop after you have driven only three or four laps. You might end up with not enough fuel to reach the finish line.
 
-The following statsitical models are currently implemented:
+The following statistical models are currently implemented:
 
   1. Tyre pressure development
   
@@ -275,9 +275,15 @@ The following statsitical models are currently implemented:
   
      Based on the same model, Jona suggests repairs for the upcoming pitstop. You can configure various strategies (Repair Always, Repair Never, Repair when damage is above a given threshold, ...) using the settings tool.
 	 
-  5. Tyre compound selection and tyre pressure gambling
+  5. Tyre pressure gambling
   
-     Linear regression models are used here. Depending on the development of ambient, track and tyre temperatures, as well as weather changes (not yet implemented), Jona might suggest higher or lower pressures than currently perfect as a result of clear past trend, thereby giving you a good compromise for the upcoming stint. A future version will also recommend a tyre compouund change here as well.
+     Linear regression models are used here. Depending on the development of ambient, track and tyre temperatures and the resulting tyre pressure development, Jona might suggest higher or lower pressures for the next pitstop than currently might be perfect as a result of a clear past trend, thereby giving you a good compromise for the upcoming stint.
+	 
+  6. Weather trend analysis and tyre compound recommendation
+  
+     Beginning with Release 2.5, a weather model has been integrated in the working memory. The raw data is acquired from the simulation. For example, *Assetto Corsa Competizione* supplies weather information ranging from "Dry" up to full "Thunderstorm" from now on up to 30 minnutes into the future. Based on this information and currently mounted tyres, Jona might recommend a tyre change.
+	 
+	 Plese note, that with Release 2.5 parts of the rule set are runnning in a so called shadow mode, which means that important functionalities are not yet active. Especially the tyre compouund recommendation will not yet be considered for an upcoming pitstop. This will be part of Release 2.6 or 2.7.
 
 ## Technical information
 
@@ -337,35 +343,48 @@ You can take a look at the knowledge base by enabling "Debug" mode in the config
 
 ### Telemetry Integration
 
-A considerable part of the knowledge of Jona comes from the telemetry information of the simulation game. As said, a data provider for *Assetto Corsa Competizione* is already builtin and is used by the ACC plugin to load the data and hand it over to Jona. A small spplication "ACC SHM Reader.exe", which is located in the *Binaries* folder, is used to acquire the data. This reader ist run periodically and outputs the following data:
+A considerable part of the knowledge of Jona comes from the telemetry information of the simulation game. As said, a data provider for *Assetto Corsa Competizione* is already builtin and is used by the ACC plugin to load the data and hand it over to Jona. A small spplication "ACC SHM Reader.exe", which is located in the *Binaries* folder, is used to acquire the data. This reader runs periodically and outputs the following data:
 
 	[Car Data]
-	AirTemperature=24.9965
 	BodyworkDamage=0, 0, 0, 0, 0
-	FuelRemaining=9.39671
-	RoadTemperature=31.8178
 	SuspensionDamage=0, 0, 0, 0
+	FuelRemaining=54.6047
 	TyreCompound=Wet
-	TyrePressure=27.1306, 27.3363, 27.166, 27.5029
-	TyreTemperature=82.8184, 71.4197, 86.3127, 77.3212
-	[Race Data]
-	Car=mclaren_720s_gt3
-	FuelAmount=125
-	Track=Barcelona
+	TyreTemperature=84.268, 74.6507, 85.6955, 77.2675
+	TyrePressure=27.6296, 27.6063, 27.6666, 27.5575
 	[Stint Data]
-	DriverForname=The
-	DriverSurname=BigO
-	DriverNickname=TBO
 	Active=true
 	Paused=false
 	Session=RACE
+	DriverForname=The
+	DriverSurname=BigO
+	DriverNickname=TBO
+	Laps=3
+	LapLastTime=116697
+	LapBestTime=116697
+	TimeRemaining=1.41874e+06
 	InPit=false
-	LapBestTime=110091
-	LapLastTime=110091
-	Laps=2
-	TimeRemaining=2.47009e+06
-		
-The shared memory of *Assetto Corsa Competizione* provides a lot more information, but this is all that is needed for Jona at the momemnt. Future versions of Jona will incorporate more data, as Jona gets smarter. Unfortunately, the shared memory interface of *Assetto Corsa Competizione* does not provide any weather or car setup information at the moment, but time will tell.
+	[Track Data]
+	Temperature=25.5913
+	Grip=OPTIMUM
+	[Pitstop Data]
+	TyreSet=2
+	FuelAmount=0
+	TyrePressureFL=25.3
+	TyrePressureFR=26.6
+	TyrePressureRL=25
+	TyrePressureRR=26.2
+	[Weather Data]
+	Temperature=22.9353
+	Weather=Dry
+	Weather10min=Dry
+	Weather30min=Dry
+	[Race Data]
+	Car=mclaren_720s_gt3
+	Track=Paul_Ricard
+	FuelAmount=125
+
+The shared memory of *Assetto Corsa Competizione* provides a lot more information, but this is all that is needed for Jona at the momment. Future versions of Jona will incorporate more data, as Jona gets smarter. For example, version 1.7 of *Assetto Corsa Competizione* introduced updated information for weather information and the current settings of the Pitstop MFD, which had been incorporated into the above telemetry file.
 
 The ACC plugin writes this information to a temporary file and hands it over to Jona for each new lap. A special case is the flag *InPit*. If this is found to be *true*, the driver is currently in the pit. In this case, the ACC plugin informs Jona about this by raising the corresponding event. Another special case is the flag *Active* which is used to detect, whether you are in a simulation (race, training, whatever) right now.
 
