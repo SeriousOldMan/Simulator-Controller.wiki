@@ -50,6 +50,20 @@ You can add all the simulation games installed on your PC to the list in the thi
 
 The last group, which is only present in developer mode as mentioned above, lets you activate the debug mode, define the log level and enter the path to an AutoHotkey installation on your PC. Be careful with the log level *Info*, since the log files found in the *Simulator Controller\Logs* folder found in the users *Documents* folder may grow quite fast.
 
+### Tab *Voice Control*
+
+On this tab, you can configure the voice control support of Simulator Controller. Voice output is used by Jona, the [virtual race engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer), to give you crucial information during a race. But Simulator Controller also supports voice input to give you complete hands free control over all possible commands. These commands can be configured in the [*Controller* tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) tab below. Jona also supports voice recognition, thereby allowing you a full interactive dialog with your race engineer.
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Configuration%20Tab%207.JPG)
+
+You can define the language you want to use for voice generation and recognition with the first dropdown menu. Beside that, you can choose the concrete voice to be used for voice generation and also the voice recognizer language with the second and third dropdown menu. Be careful, a mismatch between chosen language and the selected voice and/or recognizer will give you very funny results. Generally, I recommend to use the "Automatic" setting for both and let Simulator Controller decide which is the best voice and the best recognizer for your current selected language. If more than one voice is available for voice generation, each time one is selected randomly, thereby providing some variety.
+
+With the last option, you can configure a *Push To Talk* function for voice recognition, which will greatly enhance the voice recognition quality and will avoid almost all false positives, if you are not in a very quite environment. The argument to be entered in the field is a key code as defined in the AutoHotkey [key list](https://www.autohotkey.com/docs/KeyList.htm). For example, "LControl" defines the left control key on the keyboard, whereas "4Joy2" defines the second button on your 4th connected hardware controller.
+
+Before you can use the voice capabilities of Simulator Controller, you must configure Windows for voice generation and recognition. Voice generation is normally preinstalled and preconfigured, but you can add additional voices using the Windows Settings dialog. The speech recognition runtime from Microsoft is not necessarily part of a Windows standard distribution. You can check this in your Settings dialog as well. If you do not have any voice recognition capabilities available, you can use the installer provided for your convinience in the *Utilities\3rd party* folder, as long you have a 64-bit Windows installation. Please install the runtime first and the two provided language packs for English and German afterwards. Alternatively you can download the necessary installation files from [this site at Microsoft](https://www.microsoft.com/en-us/download/details.aspx?id=16789).
+
+Note: You can use the [Key Detector Tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#key-detector-tool) to find out, which button codes your connected controller actually use, by clicking the small button on the right side of the *Push To Talk* entry field.
+
 ### Tab *Plugins*
 
 In this tab you can configure the plugins currently in use by the Simulator Controller.
@@ -62,7 +76,7 @@ Note: You can deactivate or delete all plugins except *System*. The *System* plu
 
 ### Tab *Applications*
 
-Simulator Controller can handle as many applications as you want. Beside the simulation games itself, you may want to launch your favorite telemetry or voice chat application with a push of a button. Or you want a voice recognition software to be started together with the Simulator Controller to be able to handle all activaties not only by the Button Box, but by voice commands as well. The possibilities are endless. To be able to do that, Simulator Controller needs needs knowledge about these applications, where to find them and how to handle them. This is the purpose of the *Applications* tab.
+Simulator Controller can handle as many applications as you want. Beside the simulation games itself, you may want to launch your favorite telemetry or voice chat application with a push of a button. Or you want a voice recognition software to be started together with the Simulator Controller to be able to handle all activaties not only by the Button Box, but by voice commands as well. The possibilities are endless. To be able to do that, Simulator Controller needs knowledge about these applications, where to find them and how to handle them. This is the purpose of the *Applications* tab.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Configuration%20Tab%203.JPG)
 
@@ -80,7 +94,9 @@ This tab represents the most important, the most versatile and also the most dif
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Configuration%20Tab%204.JPG)
 
-Note: Beginning with Release 2.4, Simulator Controller supports multiple Button Boxes. For the moment, the functions defined on the *Controller tab* will span all Button Boxes. So, the first Button Box might define Button #1 to Button #8 and the second Button Box will define Button #9 onwards. Also, only one mode will be active for all Button Boxes at the same time. This might chnage in a future version.
+Note: Beginning with Release 2.4, Simulator Controller supports multiple Button Boxes. For the moment, the functions defined on the *Controller tab* will span all Button Boxes. So, the first Button Box might define Button #1 to Button #8 and the second Button Box will define Button #9 onwards. Also, only one mode will be active for all Button Boxes at the same time. This might change in a future version.
+
+In the first step you have to define the Button Boxes, which will be activated by Simulator Controller, by entering them into the list. The name entered here must be identical to that used, when defining the corresponding Button Box layout and configuration, a task, which is described in a [dedicated documentation chapter](*) below. The order, in which the Button Boxes are entered in the list, establish the order these boxes initially appear on screen, but you can move them around using the mouse later.
 
 In the *Bindings* group, you define one or two hotkeys and corresponding actions, depending on whether you have defined a unary or binary function type. 2-way toggles and dials need two bindings for the "On" and "Off", respectivly the "Increase" and "Decrease" trigger. The binding of a function happens by defining [hotkeys](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#hotkeys), which might trigger the given function. You can define more than one hotkey descriptor, delimited by the vertical bar "|", for each trigger in the controller tab. This might be useful, if you have several sources, which can trigger a given function. For example you might have a function, which can be triggered by pushing a button on the controller, but also from the keyboard, which might be emulated by another tool, for example a voice recognition software.
 
@@ -196,3 +212,31 @@ With the drop down menu at the top of the window you can choose any of the avail
 Note: The original text sometimes has leading and/or trailing spaces. Be sure to include them in the translated text as well, since they are important for formatting.
 
 Important: The ISO language code and the language name itself cannot be changed, once a new language has been initially saved. So choose them wisely. And last but not least be careful, if you ever want to edit the translation files directly using a text editor. This editor must be able to handle multibyte files, since the tranlation files are stored in an UTF-16 format.
+
+# Button Box Layouts
+
+Beginning with Release 2.5 it is possible to define Button Box layouts using a structured configuration file. A future version will introduce a graphical editor to work on these configurations, but for now you have to create the configuration file using a text editor.
+
+	[Controls]
+	Switch=2WayToggle;%kButtonBoxImagesDirectory%Photorealistic\Toggle Switch.png;54 x 85
+	Push=Button;%kButtonBoxImagesDirectory%Photorealistic\Push Button 3.png;40 x 40
+	Rotary=Dial;%kButtonBoxImagesDirectory%Photorealistic\Rotary Dial 3.png;42 x 42
+	[Labels]
+	Label=56 x 30
+	[Layouts]
+	Master Controller.Layout=3 x 5
+	Master Controller.1=Switch.1,Label;Switch.2,Label;Switch.3,Label;Switch.4,Label;Switch.5,Label
+	Master Controller.2=Push.1,Label;Push.2,Label;Push.3,Label;Push.4,Label;Rotary.1,Label
+	Master Controller.3=Push.5,Label;Push.6,Label;Push.7,Label;Push.8,Label;Rotary.2,Label
+	Slave Controller.Layout=3 x 4
+	Slave Controller.1=Push.9,Label;Push.10,Label;Push.11,Label;Push.12,Label
+	Slave Controller.2=Push.13,Label;Push.14,Label;Push.15,Label;Push.16,Label
+	Slave Controller.3=Push.17,Label;Push.18,Label;Push.19,Label;Push.20,Label
+
+You can define as many Button Boxes as you whish, but only those Boxes will be activated by Simulator Controller, that also have been added to the list of active Button Boxes list at the top of the [*Controller* tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller).
+
+In the given configuration file, you first have to define the different *Control* types, you want to use on your Button Box layouts. In the example above, three different *Control* types are defined, each one consisting of the name of the corresponding class, the image for the visual representation and the size information for this image. Supported classes are "1WayToggle", "2WayToggle", "Button" and "Dial", which corresponds with the controller functions used on the [*Controller* tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller). The given name of the *Control* type definition will then be used in the configuration of the concrete layouts in the *[Layouts]* section.
+
+You may define different *Label* types, if you are using label fields of different sizes for your controls. The example only introduces one label with a fixed size for all controls.
+
+In the last section, the layouts of one or more Button Boxes are described using these components. For each Button Box you have to define the layout grid with *.Layout*" descriptor and then you enumerate the controls of each row seperately. It is possible to leave positions in the grid blank, when not every corresponding position on your Button Box is occupied with a control. It is also possible to create a control without a label field. The number of each control must correspond with the number of the corresponding controller function defined on the [*Controller* tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller).
