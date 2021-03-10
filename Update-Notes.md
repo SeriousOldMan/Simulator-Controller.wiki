@@ -43,7 +43,7 @@ Note: Some of you might want to have more control. No problem. All the files in 
 
 ***
 
-## Release 2.5.5
+## Release 2.5.4
 
 With this release, Jona is feature complete and therefore no longer to be considered in alpha stage. There still might be situations, where Jonas recommendations are wrong, so always double check, especially during important races. See the documentation on the [virtual race engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer), especially the chapter on [How it works](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#how-it-works) for updated information.
 
