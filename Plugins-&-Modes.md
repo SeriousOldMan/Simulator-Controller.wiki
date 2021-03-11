@@ -248,7 +248,7 @@ Note: The picture search will initially take some time, but the algorithm will l
 
 #### Vitual Race Engineer Integration
  
-The ACC plugin can automatically start Jona, the [Virtual Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer) to support you during an *Assetto Corsa Competizione* race event. The following configuration parameters allow you to customize Jona to your preferences:
+The ACC plugin can automatically start Jona, the [Virtual Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer), to support you during an *Assetto Corsa Competizione* race event. The following configuration parameters allow you to customize Jona to your preferences:
 
 	raceEngineer: *initialState* *onOffFunction*; raceEngineerSettings: *settingsFunction*;
 	raceEngineerName: *name*; raceEngineerLogo: true or false;
