@@ -13,6 +13,7 @@
   5. Initial setup of database for Big Data race setup collection
      - Opt In for community based data acquisition
   6. Larger window size for configuration tool and support for configuration plugins
+     - You can open related documentation directly from the configuration tool in several places
   
 ## 2.5.4-release 03/12/21
   
