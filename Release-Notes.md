@@ -7,6 +7,7 @@
      - Better support for Single Screen Setups
 	 - Several edge case optimizations
 	 - Full integration of shared memory information for refuel amount and tyre pressuresm, therefore simplified initial race setup
+	 - *Race Engineer Settings* Dialog can now import the current settings from the Pitstop MFD 
   5. Initial setup of database for Big Data race setup collection
      - Opt In for community based data acquisition
   6. Larger window size for configuration tool and support for configuration plugins
