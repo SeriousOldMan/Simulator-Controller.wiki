@@ -30,13 +30,15 @@ The configuration tool is located in the *Binaries* folder and is named *Simulat
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Configuration%20Editor.JPG)
 
-The tool is divided in tabs for each aspect of the configuration process. You will find an explanation of each tab and its content below. Before you start experimenting with the configuration tool, be sure to make a backup copy of the current configuration file *Simulator Configuration.ini* in the *Config* folder, just to be safe. But you will always find a fresh copy in the *Resources\Templates* folder for your peace of mind.
+The tool is divided in tabs for each aspect of the configuration process. You will find an explanation of each tab and its content below. Before you start experimenting with the configuration tool, be sure to make a backup copy of the current configuration file *Simulator Configuration.ini* in the *Config* folder, just to be safe. But you will always find a fresh copy in the *Resources\Templates* folder for your peace of mind. Generally, all your changes to the configuration files will be saved to the *Simulator Controller\Config* folder in your user *Documents* folder.
 
 Hint: Beside simply running the configuration tool by double clicking it, there are two hidden modifiers. First, if you hold the Control key down while starting the configuration tool, any currently available configuration file in the *Config* folder will be ignored and you will start with a fresh, completely empty configuration. And if you hold the Shift key down, additional options for developers will be available. These will automatically appear, when an active AutoHotkey installation is detected (by checking, if the folder C:\Program Files\AutoHotkey is available).
 
 ## Using the configuration tool
 
 The configuration tool consists of several pages or tabs. Below you will find a description of each tab. Beside the pages, there are the well known buttons "Ok", "Cancel" and "Apply".
+
+Note: You will find field labels that look like well known hyperlinks at several places in the configuration tool. Yes, you can click on them and a context sensitive section of the this documentation will be opened in your browser. With the *Save* mode dropdown menu in the lower left corner of the configuration dialog you can choose between *manual* and *Automatic* save mode of all your changes to list items in the different editors.
 
 ### Tab *General*
 
@@ -224,14 +226,14 @@ Beginning with Release 2.5 it is possible to define Button Box layouts using a s
 	[Labels]
 	Label=56 x 30
 	[Layouts]
-	Master Controller.Layout=3 x 5
-	Master Controller.1=Switch.1,Label;Switch.2,Label;Switch.3,Label;Switch.4,Label;Switch.5,Label
-	Master Controller.2=Push.1,Label;Push.2,Label;Push.3,Label;Push.4,Label;Rotary.1,Label
-	Master Controller.3=Push.5,Label;Push.6,Label;Push.7,Label;Push.8,Label;Rotary.2,Label
-	Slave Controller.Layout=3 x 4, 20, 60, 20, 15
-	Slave Controller.1=Push.9,Label;Push.10,Label;Push.11,Label;Push.12,Label
-	Slave Controller.2=Push.13,Label;Push.14,Label;Push.15,Label;Push.16,Label
-	Slave Controller.3=Push.17,Label;Push.18,Label;Push.19,Label;Push.20,Label
+	Main Controller.Layout=3 x 5
+	Main Controller.1=Switch.1,Label;Switch.2,Label;Switch.3,Label;Switch.4,Label;Switch.5,Label
+	Main Controller.2=Push.1,Label;Push.2,Label;Push.3,Label;Push.4,Label;Rotary.1,Label
+	Main Controller.3=Push.5,Label;Push.6,Label;Push.7,Label;Push.8,Label;Rotary.2,Label
+	Support Controller.Layout=3 x 4, 20, 60, 20, 15
+	Support Controller.1=Push.9,Label;Push.10,Label;Push.11,Label;Push.12,Label
+	Support Controller.2=Push.13,Label;Push.14,Label;Push.15,Label;Push.16,Label
+	Support Controller.3=Push.17,Label;Push.18,Label;Push.19,Label;Push.20,Label
 
 You can define as many Button Boxes as you whish, but only those Boxes will be activated by Simulator Controller, that also have been added to the list of active Button Boxes list at the top of the [*Controller* tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller).
 
@@ -239,4 +241,4 @@ In the given configuration file, you first have to define the different *Control
 
 You may define different *Label* types, if you are using label fields of different sizes for your controls. The example only introduces one label with a fixed size for all controls.
 
-In the last section, the layouts of one or more Button Boxes are described using these components. For each Button Box you have to define the layout grid with *.Layout*" descriptor. The grid argument is required, the other optional parts as in "Slave Controller.Layout=3 x 4, 20, 60, 20, 15" are the *Row Margin*, *Column Margin*, *Border Margin* and *Bottom Margin* with 20, 40, 20 and 15 as default. After defining the layout, you enumerate the controls of each row seperately. It is possible to leave positions in the grid blank, when not every corresponding position on your Button Box is occupied with a control. It is also possible to create a control without a label field. The number of each control must correspond with the number of the corresponding controller function defined on the [*Controller* tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller).
+In the last section, the layouts of one or more Button Boxes are described using these components. For each Button Box you have to define the layout grid with *.Layout*" descriptor. The grid argument is required, the other optional parts as in "Support Controller.Layout=3 x 4, 20, 60, 20, 15" are the *Row Margin*, *Column Margin*, *Border Margin* and *Bottom Margin* with 20, 40, 20 and 15 as default. After defining the layout, you enumerate the controls of each row seperately. It is possible to leave positions in the grid blank, when not every corresponding position on your Button Box is occupied with a control. It is also possible to create a control without a label field. The number of each control must correspond with the number of the corresponding controller function defined on the [*Controller* tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller).
