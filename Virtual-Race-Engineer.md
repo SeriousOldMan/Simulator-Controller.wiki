@@ -272,6 +272,8 @@ Beginning with Release 2.6 this is not necessary anymore, since Jona can acquire
 
 Last but not least, the check boxes for repair of Suspension and Bodywork must be both selected at the start of the race in the Pitstop MFD. After you have done all that, you can let Jona handle the pitstop setttings. Only be sure to not interfere with the artificial click and keyboard events, while Jona is managing the pitstop settings.
 
+A final warning: If you ever perform a pitstop, which has not been planned and prepared by Jona, Jona will be very confused, say the least. You can do this, but please double check the recommendations of Jona for each subsequent pitstop, especially the chosen tyre set, if you don't want to end up with worn out tyres for your last stint.
+
 ### Race & Setup database
 
 With the introduction of Release 2.6, Jona, the virtual race engineer, collects several data points from your races and saves them together with the associated setup, air and asphalt temperature and other environmental conditions in a local database. This information will then be used by future versions of Simulator Controller as a starting point for a setup in an upcoming race under the same or similar conditions. In order to build up a comprehensive collection of data on vehicles, tracks and environmental conditions as quickly as possible, Jona can integrate your data with the data of all other drivers, and in return will make the consolidated database available to all contributors.
