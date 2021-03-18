@@ -114,7 +114,10 @@ Almost every Windows installation already has builtin support for voice generati
 
 The installation of the voice recognition engine sometimes needs a little bit more effort. Jona relies on the speech recognition runtime from Microsoft, which is not necessarily part of a Windows standard distribution. You can check this in your settings dialog as well. If you do not have any voice recognition capabilities available, you can use the installer provided for your convinience in the *Utilities\3rd party* folder, as long you have a 64-bit Windows installation. Please install the runtime first and the two provided language packs for English and German afterwards. Alternatively you can download the necessary installation files from [this site at Microsoft](https://www.microsoft.com/en-us/download/details.aspx?id=16789).
 
-After installing the language packs, it might be necessary to unblock the recognizer DLLs of Jona, which are provided in the *Binaries* folder. Windows might have blocked these DLLs for security reasons, because you downloaded it from a non-trusted location. You will find a little Powershell script in the *Utilities* folder, which you can copy to the *Binaries* folder and execute it there with Administrator privileges.
+After installing the language packs, it might be necessary to unblock the recognizer DLLs of Jona, which are provided in the *Binaries* folder. Windows might have blocked these DLLs for security reasons, because you downloaded it from a non-trusted location. You will find a little Powershell script in the *Utilities* folder, which you can copy to the *Binaries* folder and execute it there with Administrator privileges. These are the commands, which need be executed:
+
+	takeown.exe /F . /R /D N
+	Get-ChildItem -Path '.' -Recurse | Unblock-File
 
 Note: Since the time for offline voice recognition is almost over, a future version of Jona will use Google, Amazon or Azure services for voice recognition. But this might be a pay per use kind of service.
 
@@ -226,7 +229,7 @@ Most options above define general settings which will be applicable to any race 
   - The first fresh tyre set (*Tyre.Set.Fresh*), which is available for a pitstop and the tyres and pressures (*Tyre.XXX.Pressure.YY*) used in for the first stint. Jona needs this information to calculate the target pressures for the first pitstop.
   - The *Lap.AvgTime* and *Fuel.AvgConsumption* are more informational, but might lead to more accurate estimations for the fuel calulations in the first few laps, where you typically have much slower lap times.
 
-Let's have a look at the settings tool, which provides two sections. The first section, *Settings*, contains information that are independent of the current race situation.
+Let's have a look at the settings tool, which provides a graphical user interface for the *Race Engineer.settings* file. The dialog provides two distinct areas as tabs. The first tab, *Settings*, contains information that are independent of the current race situation.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Race%20Engineer%20Settings%201.JPG)
 
@@ -238,11 +241,15 @@ For tyre compound changes, you can choose between the triggers "Never", "Tyre Te
 
 In the lower area you can define the optimal tyre pressures. When there is a deviation larger than *Deviation Threshold* form these target pressures is detected by Jona, corresponding pressure adjustments will be applied for the next pitstop. Beside this very simple approach, there are rules in the AI kernel, which try to predict future incluences by falling ambient temperatures and upcoming weather changes. You can modify the bahaviour of these rules by using the controls in the upper area.
 
-The second section of the settings tool contains information about the actual race.
+The second tab of the settings tool contains information about the actual race.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Race%20Engineer%20Settings%202.JPG)
 
-You must supply the tyre selection and pressure setup, that is used at the beginning of the race, in the lower area of the *Race* section, wherease the static information for the given track and race is located in the upper area. Worth mentioning is the field *Pitstop Duration*, with which you supply the difference time needed for a normal pitstop (time for pit in and pit out plus the time needed for a tyre change minus the time to pass the pit area on the track). This information is used by Jona to decide, whether an early pitstop for a tyre change or damage repair might be worthwhile.
+You must supply the tyre selection and pressure setup, that is used at the beginning of the race, in the lower area of the *Race* tab, wherease the static information for the given track and race is located in the upper area. You can use the "Import" button to retrieve the current tyre setup information from *Assetto Corsa Competizione*. Currently, *Assetto Corsa Competizione* only gives access to the tyre pressures that are currently configured in the Pitstop MFD. But you may use the "Use current pressures..." option in the *Assetto Corsa Competizione* "Fuel & Strategy" area to transfer your current tyre setup to the Pitstop MFD and "import" the settings from there. Depending on your currently mounted tyres, the values will be imported as "Dry" or "Wet" setup values.
+
+Note: We requested a more versatile access to setup informations from Kunos already. Hopefully, this will be available in a future version of *Assetto Corsa Competizione*, and the whole process will become much less cumbersome.
+
+Additionally worth to be mentioned is the field *Pitstop Duration*, with which you supply the difference time needed for a normal pitstop (time for pit in and pit out plus the time needed for a tyre change minus the time to pass the pit area on the track). This information is used by Jona to decide, whether an early pitstop for a tyre change or damage repair might be worthwhile.
 
 If you open the settings tool, it will load the *Race Engineer.settings* file located in the *Simulator Controller\Config* folder in your user *Documents* folder. If you close the tool with the "Ok" button, this file will be overwritten with the new information. Beside that, you can load a settings file from a different location with the "Load..." button and you can save the current settings with the "Save..." button. This may be used to create a settings database for all your cars and tracks in the various environmental conditions. By the way - a future version of Simulator Controller will create this database automatically.
 
@@ -256,6 +263,22 @@ To enable Jona to handle the pitstop settings in *Assetto Corsa Competizione* fu
   - For each strategy, the tyre pressures must be those as used for the first stint and documented in the *Race Engineer.settings* file as described above
 
 Beside that, the check boxes for repair of Suspension and Bodywork must be both selected by the start of the race in the Pitstop MFD. After you have done all that, you can let Jona handle the pitstop setttings. Only be sure to not interfere with the artificial click and keyboard events, while Jona is managing the pitstop settings.
+
+### Race & Setup database
+
+With the introduction of Release 2.6, Jona, the virtual race engineer, collects several data points from your races and saves them together with the associated setup, air and asphalt temperature and other environmental conditions in a local database. This information will then be used by future versions of Simulator Controller as a starting point for a setup in an upcoming race under the same or similar conditions. In order to build up a comprehensive collection of data on vehicles, tracks and environmental conditions as quickly as possible, Jona can integrate your data with the data of all other drivers, and in return will make the consolidated database available to all contributors.
+
+When your data is transferred, no direct or indirect personal data is involved. It is not possible to draw any conclusions about the individual user or the computers from which the data originated. A randomly generated key is used to identify the local database and the data supplied for further processing. Nevertheless and according to good data privacy standards, you must give your consent to share your local race data with users of Simulator Controller by answering "Yes" on the dialog below. This consent is saved in the "CONSENT" file in the "Simulator Controller\Config" directory which is located in your user *Documents* folder. If you want to change your consent in the future, delete this file and this dialog will appear again.
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Consent.JPG)
+
+If you give your consent, all data of your local races will be transferred to a cloud database once a week. For the moment, nothing more will be happen. The functionality will come to live with Release 3.0. You will get a payback in terms of a consilidated database of all contributors and Jona will use the data to help you in your setup task in the pit, but also during a race, when radical weather changes are upcoming. This database will then be updated for you once a week too, so you will always get the latest and greatest setup data.
+
+For the moment, the data collection consist of tyre setup information for the different track and weather conditions. There will be other areas of information in the future, as long as Kunos is willing to make more and more of the setup information available to external applications via APIs. For example, there are ideas in the backlog to use race position data and pitstop events from the races to optimize the pitstop strategy with regards to the most positive effect on race position. Neural networks and reenforcment learning algorithms will be used for that, but to be able to do this, our joint database needs to have enough data points, so this will take some time.
+
+Note: The database is stored in the *Simulator Controller\Setup Database* folder, which is located in your users *Documents* folder. Your own data files will be located in the *Local* subfolder, whereas the consolidated data will end up in the *Global* subfolder.
+
+*Very Important*: As long as we can't get the actual car setup information from *Assetto Corsa Competizione* via APIs, you **really** have to follow the guidelines from [above sections](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#race-engineer-settings), so that Jona has a correct understanding of your car and tyre setup. This has been important in the past to get a correct setup for an upcoming pitstop, but it is even more important when building the setup databse, so that we do not end up with compromised data. If you haven't created the required setup information with the *Race Engineer Settings* application, please make sure that Jona is disabled for this race, for example by [disabling the virtual race engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#vitual-race-engineer-integration) with your hardware controller. If you missed that, you might want to delete the recorded data file in the above mentioned database folder.
 
 ### How it works
 
@@ -366,7 +389,9 @@ A considerable part of the knowledge of Jona comes from the telemetry informatio
 	Laps=3
 	LapLastTime=116697
 	LapBestTime=116697
-	TimeRemaining=1.41874e+06
+	RaceTimeRemaining=1.41874e+06
+	StintTimeRemaining=1.41874e+06
+	DriverTimeRemaining=1.41874e+06
 	InPit=false
 	[Track Data]
 	Temperature=25.5913
