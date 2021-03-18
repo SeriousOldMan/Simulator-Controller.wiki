@@ -105,6 +105,9 @@ Returns the position of *value* in the given list or array, or *false*, if not f
 #### *concatenate(#rest lists :: Array)*
 Returns a freshly allocated list containing all the elements contained in the supplied lists. The global order is preserved.
 
+#### *reverse(list :: Array)*
+Returns a freshly allocated list containing all the elements of the supplied list in reversed order.
+
 #### *map(list :: Array, function :: TypeUnion(String, FuncObj))*
 Returns a new list with the result of *function* applied to each element in *list*, while preserving the order of elements.
 
@@ -160,14 +163,6 @@ Important: This function is deprecated and will be removed in a future version o
 #### *hideSplash()*
 Closes the current splash window. Note: If the splash window had been opened using *showSplashTheme*, use *hideSplashTheme* instead.
 
-#### *showSplashAnimation(gif :: String)*
-*gif* must be the name of a GIF file located in [kSplashMediaDirectory](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#ksplashmediadirectory-kbuttonboximagesdirectory-kiconsdirectory) or in the *Simulator Controller\Splash Media* folder, which is located in the *Documents* folder of the current user. *showSplashAnimation* will show this animated GIF in the currently open splash screen window.
-Note: This is a building block function for *showSplashTheme* and will normally not be used on its own.
-
-#### *hideSplashAnimation()*
-Finishes the current animation, but the splash screen window stays open.
-Note: This is a building block function for *hideSplashTheme* and will normally not be used on its own.
-
 #### *showSplashTheme(theme :: String, songHandler :: TypeUnion(String, FuncObj) := false, alwaysOnTop :: Boolean := true)*
 Themes are a collection of pictures or a GIF animation possibly combined with a sound file. Themes are maintained by the [themes editor](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#themes-editor). *showSplashTheme* opens a splash window according to the themes definition. If *songHandler* is not provided, a default handler will be used, but the song will stop playing, if the current splash window is closed.
 
@@ -176,6 +171,12 @@ Closes the current theme based splash window.
 
 #### *showMessage(message :: String, title :: String := "Modular Simulator Controller System", icon :: String := "Information.png", duration :: Integer := 1000, x :: TypeUnion(String, Integer) := "Center", y :: TypeUnion(String, Integer) := "Bottom", width :: Integer := 400, height :: Integer := 100)*
 Displays a message box on the main screen. *duration* defines the number of milliseconds, the message box will be shown. Beside giving normal screen coordinates for *x* and *y*, you can supply "Left", "Center" or "Right" for the horizontal and "Top", "Center" or "Bottom" for the vertical position.
+
+#### *showProgress(options :: Map(X, Y, Width := 300, Title, Message, Color, Progress))*
+Opens or updates a progress bar window. For the initial call, when the progress window is opened, the parameters *X* and *Y* must and *Width* may be supplied. The arguments for *Title*, *Messsage*, *Color* and *Progress* will be used in every call and will update those aspects of the progress bar window accordingly. The argument for the *Color* of the progress bar must be a HTML color name as described in the [Autohotkey documentation](https://www.autohotkey.com/docs/commands/Progress.htm#colors) and *Progress* must be an integer between 0 and 100.
+
+#### *hideProgress()*
+Closes the currently open progress window.
 
 ***
 
