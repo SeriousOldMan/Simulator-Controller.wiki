@@ -27,9 +27,11 @@ The "System" plugin creates the controller mode "Launch", which serves as a laun
 
 The "System" plugin accepts one configuration argument in the [Plugins tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-plugins) of the configuration tool, which you almost always will provide:
 
-	modeSelector: *modeSelectorFunction*, shutdown: *shutdownFunction*
+	modeSelector: *modeSelectorFunction1* *modeSelectorFunction2* ...;
+	shutdown: *shutdownFunction*
 	
-The *modeSelector* parameter allows you to define a controller function to switch between modes. The *modeSelectorFunction* must be in the descriptor format, i.e. *"functionType*.*number*". You can use binary functions, such as 2-way toggle switches or dials, to switch forward and backward between modes, but a simple push button can also be used. Example: "modeSelector: 2WayToggle.1".
+The *modeSelector* parameter allows you to define controller functions that switch between modes on your Button Boxes. The *modeSelectorFunctionX* must be in the descriptor format, i.e. *"functionType*.*number*". You can use binary functions, such as 2-way toggle switches or dials, to switch forward and backward between modes, but a simple push button can also be used. Example: "modeSelector: 2WayToggle.1". If you have multiple Button Boxes, you may want to create a mode selector for each one, especially, if you have defined modes, whose actions are exclusive for one of those Button Boxes. Doing this, you can have mutiple modes active on the same time on your Button Boxes and you can switch between those modes on each of those Button Boxes separately. An example: You may bind all action for controlling the ["Motion" mode](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#mode-motion) to one Button Box and all actions for the ["Pitstop" mode](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#mode-pitstop) to a different Button Box. In this configuration, both modes can be active at the same time.
+
 With the *shutdown* parameter, a unary function can be supplied to shutdown the complete simulator system. This function will be available in the "Launch" mode.
 
 ## Plugin *Tactile Feedback*
@@ -251,11 +253,11 @@ Note: The picture search will initially take some time, but the algorithm will l
 The ACC plugin can automatically start Jona, the [Virtual Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer) to support you during an *Assetto Corsa Competizione* race event. The following configuration parameters allow you to customize Jona to your preferences:
 
 	raceEngineer: *initialState* *onOffFunction*; raceEngineerName: *name*; raceEngineerLogo: true or false;
-	raceEngineerSettings: *settingsFunction*; raceEngineerImportSettings: *importFunction*;
+	raceEngineerOpenSettings: *settingsFunction*; raceEngineerImportSettings: *importFunction*;
 	raceEngineerSpeaker: false, true or *Microsoft Speech Generation Language*;
 	raceEngineerListener: false, true or *Microsoft Speech Recognition Language*
 	
-For Jona to be generally available, you must supply an argument for the *raceEngineerName* parameter. You can define a function on your hardware controller with the parameter *raceEngineer*, to enable or disable the Virtual Race Engineer dynamically. *initialState* must be either "On" or "Off" and for *onOffFunction* unary and binary functions are supported. The function will be bound to a plugin action. Additionally, the parameter *raceEngineerSettings* allows you to bind a plugin action to your hardware controller, which opens the race engineer [settings dialog](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#race-engineer-settings), which you must use before a race to give Jona the necessary information about your car setup and other stuff. As an alternative you can use the plugin action *raceEngineerImportSettings* to import the current setup data, without opening the settings dialog.
+For Jona to be generally available, you must supply an argument for the *raceEngineerName* parameter. You can define a function on your hardware controller with the parameter *raceEngineer*, to enable or disable the Virtual Race Engineer dynamically. *initialState* must be either "On" or "Off" and for *onOffFunction* unary and binary functions are supported. The function will be bound to a plugin action. Additionally, the parameter *raceEngineerOpenSettings* allows you to bind a plugin action to your hardware controller, which opens the race engineer [settings dialog](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#race-engineer-settings), which you must use before a race to give Jona the necessary information about your car setup and other stuff. As an alternative you can use the plugin action *raceEngineerImportSettings* to import the current setup data, without opening the settings dialog. Nevertheless, you will get a notification, when the setup has been imported successfully.
 
 Note: If you disable Jona during an active race, the race engineer will stop working immediately. You can also enable Jona at the beginning of a race, but only until you cross the start/finish line for the first time. If you enable Jona after the initial lap, Jona will not be available until the next race. 
 
