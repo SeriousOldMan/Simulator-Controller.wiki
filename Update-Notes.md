@@ -45,7 +45,9 @@ Note: Some of you might want to have more control. No problem. All the files in 
 
 ## Release 2.7
 
-VERY IMPORTANT: You MUST run *Simulator Tools* from the *Binaries* folder BEFORE running any other application of Simulator Tools, and accept the "Update" of the local database. Otherwise you might get execution errors from the other applications. But before you do this, read this update notes carefully, since you may want to *rescue* your setup database, before running the update. If you have you already installed and used an early release for version 2.7, it is necessary to rerun the update procedure for the final release to be sure to include all necessary updates. To achieve this, just delete the corresponding line from the *UPDATES* file in the *Simulator Controller\Config* folder in your users *Documents* folder, and the update procedure will take care of the rest.
+VERY IMPORTANT: You MUST run *Simulator Tools* from the *Binaries* folder BEFORE running any other application of Simulator Tools, and accept the "Update" of the local database. Otherwise you might get execution errors from the other applications. But before you do this, read this update notes carefully, since you may want to *rescue* your setup database, before running the update.
+
+Note: If you have you already installed and used an early or development release for version 2.7, it is NECESSARY to rerun the update procedure for the final release to be sure to include all required updates. To achieve this, just delete the corresponding line from the *UPDATES* file in the *Simulator Controller\Config* folder in your users *Documents* folder, and the update procedure will take care of the rest.
 
 Most of the changes necessary for release 2.7 will then have been handled automatically by *Simulator Tools*, as described above. But there are a few more things to mention:
 
