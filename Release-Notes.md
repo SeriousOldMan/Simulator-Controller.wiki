@@ -2,12 +2,12 @@
 
   1. Bugfixes, as always
   2. Documentation updates, as always
-  3. The format of the VERSION file changed, much more information is now included.
-  4. Refactoring of the Simulator Plugins makes the implementation of a new simulator very simple now.
-  5. The shared memory reader applications for the different simulators now have their Windows Explorer icons.
-  6. The "Controller Plugin Labels" file is now available in different translations.
-  7. The active modes of the connected controllers (aka Button Boxes) can now be automatically activated depending on the current simulator and the active session.
-  8. Full Pitstop handling support by Jona for rFactor 2.
+  3. (Internal): The format of the VERSION file changed, much more information is now included.
+  4. The shared memory reader applications for the different simulators now have their Windows Explorer icons.
+  5. The "Controller Plugin Labels" file is now available in different translations. See the documentation on [plugin configuration](*) for more information and read the [update notes](*), in case you have changed this file locally.
+  6. The active modes of the connected controllers (aka Button Boxes) can now be automatically activated depending on the current simulator and the active session. A default configuration, which behaves as before, is automatically created by the update procedure, but you might want to define your own [automation rules](*).
+  7. Jona now can handle the pitstop setup for you in the *rFactor 2* simulation.
+  8. (Developer only): Introduced two new base classes *SimulatorPlugin* and *RaceEngineerSimulatorPlugin*, which reduces implementing plugins for simulation games to a few lines of code from now on. Please see the [updated developer reference documentation](*) for more information.
 
 ## 2.8-release 04/09/21
 
@@ -171,7 +171,7 @@
   1. Bugfixes, as always
   2. Documentation updates, as always
   3. The ACC Plugin has been greatly extended to support complete hands-free control over all the pitstop settings. New controller actions can be connected to an external event source like VoiceMarco to control the pitstop settings by voice. What the driving instructor always said - keep your hands on the steering wheel. But for the Button Box lovers, a new plugin mode "Pitstop" supplies control of all pitstop settings from the hardware controller as well. Please be sure, to read the updated documentation on the [ACC Plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-acc) to get an understanding of all the new features.
-  4. A mostly [automatic update procedure](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#automated-update-procedure) for all user configurations has been implemented. When a new release package has been installed, the applications check, whether the user configurations needs to be adopted to the new version and perform the necessary changes as automatic as possible. A full [update information](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes) will acompany every release from now on for all possible additional steps to be performed by the user.
+  4. A mostly [automatic update procedure](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#automated-update-procedure) for all user configurations has been implemented. When a new release package has been installed, the applications check, whether the user configurations needs to be adopted to the new version and perform the necessary changes as automatic as possible. A full [update information](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes) will acompany every release from now on for all possible additional steps to be carried out by the user.
   5. Much better user experience in all list elements of the configuration editor. Single click selection is supported in every list and you can move around using the cursor keys. *Alt-S* as a shortcut to save the current edited element has also been implemented everywhere.
 
 

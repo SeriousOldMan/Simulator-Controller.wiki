@@ -7,7 +7,7 @@ All these constants define paths pointing to a specific folder in the Simulator 
 #### *kSplashMediaDirectory, kScreenImagesDirectory, kButtonBoxImagesDirectory, kIconsDirectory*
 Paths for graphical and audio resources contained in the Simulator Controller distribution.
 
-#### *kUserHomeDirectory, kUserConfigDirectory, kUserSplashMediaDirectory, kUserScreenImagesDirectory, kUserPluginsDirectory, kLogsDirectory*, *kSetupDatabaseDirectory*
+#### *kUserHomeDirectory, kUserConfigDirectory, kUserSplashMediaDirectory, kUserScreenImagesDirectory, kUserPluginsDirectory, kLogsDirectory*, *kTempDirectory*, *kSetupDatabaseDirectory*
 A special folder *Simulator Controller* will be created in the user *Documents* folder. It will contain various subfolders for adding user-specific extensions or substitutions (media, plugins, ...), and for storing configuration and log files.
 
 #### *kSimulatorConfigurationFile, kSimulatorSettingsFile*
@@ -36,6 +36,14 @@ Used to identify the different types of hardware controller functions in a confi
 
 #### *k1WayToggleType, k2WayToggleType, kButtonType, kDialType, kCustomType*
 All currently defined controller function types.
+
+***
+
+## Simulation Session Types ([Simulator Plugin.ahk](*))
+Thse constants define the different session types, a given simulation might support. See the subclasses of [SimulatorPlugin](*) for more information about simulations and sessions.
+
+#### *kSessionFinished, kSessionPaused, kSessionOther, kSessionPractice, kSessionQualification, kSessionRace*
+All currently defined and supported simulator session types. *kSessionFinished = 0* is special in the sense, that there is no current session, as is *kSessionPaused = -1*, which means, there is a current session, but the simulation is paused at the moment.
 
 ***
 
