@@ -849,7 +849,7 @@ Adds the *direction* parameter, which must be either "Increase" or "Decrease". T
 			this.Plugin.changePitstopOption(this.Option, this.Direction, this.Steps)
 	}
 
-## PitstopSelectAction extends [PitstopChangeAction](*) ([Simulator Plugin.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/Libraries/Simulator%20Plugin.ahk))
+## PitstopSelectAction extends [PitstopChangeAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#pitstopchangeaction-extends-pitstopaction-simulator-pluginahk) ([Simulator Plugin.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/Libraries/Simulator%20Plugin.ahk))
 A *PitstopSelectAction* is a specialized *PitstopChangeAction*, which changes the corresponding pitstop option always to the next value, which means that the *direction* will allways be "Increase".
 
 ### Public Methods
@@ -858,7 +858,7 @@ A *PitstopSelectAction* is a specialized *PitstopChangeAction*, which changes th
 Removes the *direction* parameter from the inherited constructor, which defaults to "Increase".
 
 ## PitstopToggleAction extends [PitstopAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-pitstopaction-extends-controlleraction-simulator-pluginahk) ([Simulator Plugin.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/Libraries/Simulator%20Plugin.ahk))
-Used when the configured controller function is a binary one, for example a toggle switch or a dial. Therefore the corresponding pitstop setting can be incremented ("Increase") or decremented ("Decrease").
+Used when the configured controller function is binary, for example a toggle switch or a dial. Therefore the corresponding pitstop setting can be incremented ("Increase") or decremented ("Decrease").
 
 ## RaceEngineerAction extends [ControllerAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk) ([Simulator Plugin.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/Libraries/Simulator%20Plugin.ahk))
 Used for the *PitstopPlan* and *PitstopPrepare* pitstop actions. The implementation of *fireAction* simply calls the [planPitstop](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#planpitstop) or [preparePitstop](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#preparepitstop) methods of the simulator plugin, when the Virtual Race Engineer is running.
