@@ -4,8 +4,8 @@
   2. Documentation updates, as always
   3. Low level integration of *iRacing* telemetry information
   4. Renaming of selected shared memory data fields
-  5. Pitstop mode for *iRacing* plugin
-  6. Jona integration incl. pitstop handling for *iRacing*
+  5. ["Pitstop" mode](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#mode-pitstop-1) for *iRacing* plugin
+  6. [Jona integration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer) incl. pitstop handling for *iRacing*
 
 ## 2.8.5-release 04/23/21
 
