@@ -1,3 +1,11 @@
+## 3.0.2-release 05/14/21 (planned)
+
+  1. Bugfixes, as always
+  2. Documentation updates, as always
+  3. Tyre pressures can be loaded from the setup database in the *Race Engineer Settings* tool
+  4. Jona consults the setup database for a second opinion for tyre pressures
+  5. Refactoring of the setup database code
+
 ## 3.0.0-release 05/07/21
 
   1. Bugfixes, as always
