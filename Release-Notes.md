@@ -1,3 +1,17 @@
+## 3.1.4-release 06//21 (planned)
+
+  1. Bugfixes, as always
+  2. Documentation updates, as always
+  3. New Assetto Corsa Competizione data acquisition for Cato, the Virtual Race Strategist.
+  4. Full propabilistic model for future race positions. You can ask Cato for future race standings (Example: "What will be my position in 4 laps").
+  5. New settings for the Virtual Race Strategist in order to customize the standings prediction model. See the ["Strategy" tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#tab-strategy) in the "Race Settings" tool for more information.
+  6. Renaming of several applications:
+     - "Race Engineer Settings" => "Race Settings"
+	 - "Race Engineer Setups" => "Setup Database"
+  7. Renamed "Race Engineer.settings" => "Race.settings"
+  8. The "Race Strategist" plugin now supports plugin parameters ("raceStrategistOpenSettings", "raceStrategistOpenSetups") to open the settings dialog and the setup database query tool similar to the plugin parameters of the "Race Engineer" plugin. Please see the [plugin documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) for more information.
+  9. [VERY IMPORTANT]: This release introduces an extended *Push To Talk*, which will be active, when multiple *dialog partners* are active. Please read the [revised voice commands documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#voice-commands) for more information.
+
 ## 3.1.2-release 06/18/21
 
   1. Bugfixes, as always
