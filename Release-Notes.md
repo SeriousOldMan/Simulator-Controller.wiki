@@ -1,3 +1,11 @@
+## 3.2.0-release 07/09/21 (planned)
+
+  1. Bugfixes, as always
+  2. Documentation updates, as always
+  3. New fully integrated telemetry provider for *Automobilista 2*, incl. support for Jona and Cato.
+  4. New "Pitstop" mode for the "AMS2" plugin to control the pitstop settings from your hardware controller.
+  4. New controller action "execute" can integrate and control each Windows application from your hardware controller.
+
 ## 3.1.6-release 07/02/21
 
   1. Bugfixes, as always
