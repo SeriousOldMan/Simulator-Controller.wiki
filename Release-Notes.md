@@ -1,3 +1,13 @@
+## 3.2.2-release 07/16/21 (planned)
+
+  1. Bugfixes, as always
+  2. Documentation updates, as always
+  3. More information is supplied by Cato. You can ask for gaps to other cars either in relation to the standings or in relation to the positions on the track.
+  4. New plugin arguments for Race Strategist plugin. You can trigger the recommendation of a pitstop lap by your hardware controller now.
+  5. Accept & Reject plugin commands now work always for the currently focused voice assistant.
+  6. New information actions for "Race Engineer" and "Race Strategist" plugin. With those you can request almost any information regarding your car state or the race situation with the press of a button on your hardware controller.
+  7. New "Assistant" mode for all simulator plugins, which may be used to group all assistant actions, like information requests or pitstop planning, into one dedicated layer for your hardware controller.
+
 ## 3.2.0-release 07/09/21
 
   1. Bugfixes, as always
