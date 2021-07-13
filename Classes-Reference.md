@@ -693,7 +693,7 @@ Call this method from an event handler. It will move the Button Box window follo
 
 # Simulator Plugin Implementation Classes
 
-The two classes *SimulatorPlugin* and *RaceEngineerSimlatorPlugin* can be used as building blocks, when implementing a plugin for a race simulation game. Since these classes are placed in a special library file, you must include the following line at the top of your plugin script:
+The two classes *SimulatorPlugin* and *RaceAssistantSimlatorPlugin* can be used as building blocks, when implementing a plugin for a race simulation game. Since these classes are placed in a special library file, you must include the following line at the top of your plugin script:
 
 	#Include ..\Plugins\Libraries\SimulatorPlugin.ahk
 
@@ -758,8 +758,8 @@ Returns the instance of *RaceStrategistPlugin* (see the [documentation](https://
 
 ### Public Methods
 
-#### *createRaceEngineerAction(controller :: SimulatorController, action :: String, actionFunction :: String)*
-Very similar to the [createPitstopAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#createpitstopactioncontroller--simulatorcontroller-action--string-increasefunction--string-morearguments--string) factory method, this method is called for the *PitstopPlan* and *PitstopPrepare* actions. An instance of [RaceEngineerAction] will be created for each action and will be registered for the "Pitstop" mode.
+#### *createRaceAssistantAction(controller :: SimulatorController, action :: String, actionFunction :: String)*
+Very similar to the [createPitstopAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#createpitstopactioncontroller--simulatorcontroller-action--string-increasefunction--string-morearguments--string) factory method, this method is called for the *PitstopPlan* and *PitstopPrepare* actions. An instance of [RaceAssistantAction](*) will be created for each action and will be registered for the "Pitstop" mode.
 
 #### *planPitstop()*
 Calling this method will ask Jona to plan an upcoming pitstop.
@@ -769,6 +769,9 @@ Calling this method will ask Jona to prepare the last planned pitstop.
 
 #### *supportsPitstop()*
 If this method returns *true*, this plugin supports automated pitstop handling together with the Virtual Race Engineer. The default implementation returns *false*. Whenever a subclass of *RaceAssistantSimulatorPlugin* returns *true* here, it will implement at least some of the following methods as well.
+
+#### *supportsSetupImport()*
+If this method returns *true*, this plugin supports loading setup information from the underlying . The default implementation returns *false*. Whenever a subclass of *RaceAssistantSimulatorPlugin* returns *true* here, the telemetry provider must implement the "-Setup" protocol.
 
 #### *pitstopPlanned(pitstopNumber :: Integer)*
 *pitstopPlanned* is called by the Race Engineer, whenever there is an updated plan for an upcoming pitstop. The default method does nothing here.
@@ -800,8 +803,8 @@ This is the last method of the pitstop preparation cycle. It requests repairs fo
 #### *updateStandingsData(data :: ConfigurationMap)*
 *updateStandingsData* is called after the [telemetry data](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#telemetry-integration) has been loaded from the given simulation, but before the data is transferred to the Virtual Race Strategist. The implementation of *updateStandingsData* must add the position and timing information for all cars to the data object. See the documentation for the Virtual Race Strategist for more information about a [description of the corrsponding data fields](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#data-acquisition).
 
-#### *updateSimulatorData(data :: ConfigurationMap)*
-*updateSimulatorData* is called after the [telemetry data](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#telemetry-integration) has been loaded from the given simulation, but before the data is transferred to the Virtual Race Engineer. The implementation of *updateSimulatorData* might add some additional fields or change fields that has been provided by the simulation. See the [implementation of the *RaceRoom Racing Experience*](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/R3E%20Plugin.ahk) simulation for an example, where the name of the current car is read from an external JSON database file.
+#### *updateSessionData(data :: ConfigurationMap)*
+*updateSessionData* is called after the [telemetry data](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#telemetry-integration) has been loaded from the given simulation, but before the data is transferred to the Virtual Race Engineer. The implementation of *updateSessionData* might add some additional fields or change fields that has been provided by the simulation. See the [implementation of the *RaceRoom Racing Experience*](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/R3E%20Plugin.ahk) simulation for an example, where the name of the current car is read from an external JSON database file.
 
 ## PitstopMode extends [ControllerMode](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controllermode-simulator-controllerahk) ([SimulatorPlugin.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/Libraries/SimulatorPlugin.ahk))
 This special controller mode is created automatically by the *SimulatorPlugin* whenever a pitstop action has been configured for the plugin.
@@ -811,7 +814,7 @@ This special controller mode is created automatically by the *SimulatorPlugin* w
 #### *updatePitstopActions(sessionState :: OneOf(kSessionFinished, kSessionPaused, kSessionOther, kSessionPractice, kSessionQualification, kSessionRace))*
 This is called whenever the session state changes. The availability of all pitstop actions will be updated according to the new session state. The standard implementation enables the actions, whenever you are in a race or practice session.
 
-#### *updateRaceEngineerActions(sessionState:: OneOf(kSessionFinished, kSessionPaused, kSessionOther, kSessionPractice, kSessionQualification, kSessionRace))*
+#### *updateRaceAssistantActions(sessionState:: OneOf(kSessionFinished, kSessionPaused, kSessionOther, kSessionPractice, kSessionQualification, kSessionRace))*
 This is called whenever the session state changes. The availability of the race engineer actions "PitstopPlan" and "PitstopPrepare* will be updated according to the new session state. The standard implementation enables the actions, whenever you are in a race session and the virtual race engineer is running.
 
 ## [Abstract] PitstopAction extends [ControllerAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk) ([SimulatorPlugin.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/Libraries/SimulatorPlugin.ahk))
@@ -866,7 +869,7 @@ Removes the *direction* parameter from the inherited constructor, which defaults
 ## PitstopToggleAction extends [PitstopAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-pitstopaction-extends-controlleraction-simulatorpluginahk) ([SimulatorPlugin.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/Libraries/SimulatorPlugin.ahk))
 Used when the configured controller function is binary, for example a toggle switch or a dial. Therefore the corresponding pitstop setting can be incremented ("Increase") or decremented ("Decrease").
 
-## RaceEngineerAction extends [ControllerAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk) ([SimulatorPlugin.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/Libraries/SimulatorPlugin.ahk))
+## RaceAssistantAction extends [ControllerAction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#controlleraction-simulator-controllerahk) ([SimulatorPlugin.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/Libraries/SimulatorPlugin.ahk))
 Used for the *PitstopPlan* and *PitstopPrepare* pitstop actions. The implementation of *fireAction* simply calls the [planPitstop](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#planpitstop) or [preparePitstop](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#preparepitstop) methods of the simulator plugin, when the Virtual Race Engineer is running.
 
 ### Public Properties
