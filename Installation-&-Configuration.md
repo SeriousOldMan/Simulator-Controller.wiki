@@ -1,6 +1,21 @@
 # Installation
 
-Download one of the releases, preferably the latest stable build, and unzip it at any location you like. Then go to the *Binaries* folder, where you will find several applications. Depending on your Windows security settings, you need to unblock these applications, since Windows might not trust them. You can do this by checking the checkbox in the standard properties dialog. Do this for the DLL files in the *Binaries* folder as well.
+Download one of the releases, preferably the latest stable build, and unzip it at any location you like. Then go to the *Binaries* folder, where you will find two applications, which handle the installation & setup process.
+
+  - The first, ["Simulator Setup"](*), which was introduced with Release 3.5, is an intelligent *Setup Wizard*, which guides you through the initial installation & configuration process. Many of the tasks described below will be handled automatically by this tool. After you have successfully completed the process using this tool, you will have a running installation of Simulator Controller completely customized to your environment.
+  - After you have finished the initial installation process and created your first running configuration using *Simulator Setup*, you might decide to use [*Simulator Configuration*](*) for all your further configuration tasks. This tool requires a much deeper knowledge about the inner workings of Simulator Controller, but on the other side gives you access to even more functionality compared to the more simple *Simulator Setup* tool. However, as long as you are happy with the options provided by *Simulator Setup*, I recommend to stick to this tool, since it is much easier and more fail-safe.
+
+Before you start the installation & configuration process, some *behind the curtain* information might might give you a better understanding of the installation & configuration process (on the other hand, you can skip these for the time being and go straight to the instructions for the [*Setup Wizard*](*)):
+
+## Storage of the configuration files of Simulator Controller
+
+All our (configuration) files will be saved to the *Simulator Controller* folder in your user *Documents* folder. There are also a locations in the main folder of Simulator Controller, where similar configuration files might be found. These files will be used, whenever you have not created your own configuration files, for example for translations. But your local folder will always be searched first, whenever a configuration file is looked up.
+
+For your safety and your peace of mind, I recommend that you always make a backup of this folder, whenever you change your configuration, either with *Simulator Setup* or with *Simulator Configuration*.
+
+## Unblocking of Applications & DLLs
+
+Depending on your Windows security settings, you need to unblock all the files in the *Binaries* folder, since Windows might not trust them, because you downloaded them from an untrusted location on the internet. You can do this by checking the checkbox in the standard properties dialog. Do this for the DLL files in the *Binaries* folder as well.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Unblock.JPG)
 
@@ -9,15 +24,9 @@ You might still encounter execution errors later on because of Windows security 
 	takeown.exe /F . /R /D N
 	Get-ChildItem -Path '.' -Recurse | Unblock-File
 
-After you have done all that, I recommend to add a Start menu shortcut to *Simulator Startup.exe* and *Simulator Configuration.exe*, since you will need those two applications the most. After that, you want to visit the *Config* folder. If you want to start with a clean, empty configuration, you may want to delete all *.ini files, but it will be a good idea to make a backup copies for later reference. Also, leave all other files, like the *Simulator Tools.targets* file in place.
-
-As an alternative, which I would recommend, leave the configuration files in place and use the given configuration as a starting point to understand how everything fits together. Then create your own configuration by changing this configuration using *Simulator Configuration.exe*, as described in the chapters below. The files in the *Config* folder will never get overwritten, when you save your own configuration. Instead, your configuration files will be saved to the *Simulator Controller\Config* folder in your user *Documents* folder. This folder will be searched first, when a configuration file is looked up. You can always revert to the original configuration by deleting the *.ini files in the *Simulator Controller\Config* folder.
-
 ## Installing additional components
 
-As already mentioned in the [README](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/README.md#third-party-applications) file, you might want to install additional third party applications, that can be controlled by Simulator Controller or will enhance the overall user experience. Please take a look at this list and decide, which ones you want to install. If you want to start your own plugin development or even change the code of the Simulator Controller itself, you definitely need to have [AutoHotkey](https://www.autohotkey.com/) installed. Beginning with Release 2.1, an installation of [VisualStudio Community Edition](https://visualstudio.microsoft.com/de/vs/community/) might also be required, if you want do dig into the heavylifting part of telemetry data acquisition or voice recognition. But you can stick with the precompiled binaries from the distribution, if that is not your domain.
-
-Beside that, I can recommend [VoiceMacro](http://www.voicemacro.net/) for handling complex voice commands (support for simple commands is already builtin, but *VoiceMacro* is much better), and depending on your equipment configuration, [SimHub](https://www.simhubdash.com/) and [SimFeedback](https://www.opensfx.com/). For the later two, very sophisticated support is built into the Simulator Controller already.
+As already mentioned in the [README](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/README.md#third-party-applications) file, you might want to install additional third party applications, that can be controlled by Simulator Controller or will enhance the overall user experience. Please take a look at this list and decide, which ones you want to install during the installation & setup process. If you want to start your own plugin development or even change the code of the Simulator Controller itself, you definitely need to have [AutoHotkey](https://www.autohotkey.com/) installed. Beginning with Release 2.1, an installation of [VisualStudio Community Edition](https://visualstudio.microsoft.com/de/vs/community/) might also be required, if you want do dig into the heavylifting part of telemetry data acquisition or voice recognition. But you can stick with the precompiled binaries from the distribution, if that is not your domain.
 
 ## Using your own pictures, videos and sounds for all the splash screens
 
@@ -25,31 +34,52 @@ The startup process of Simulator Controller can entertain you with splash images
 
 Note: Choosing media files depending on the currently selected simulation game is on the wish list for a future release :-)
 
+## Special configuration steps for *Assetto Corsa Compeitizione* and *RaceRoom Racinng Experience*
+
+If you want to use the automated handling of the pitstop settings for the *Assetto Corsa Competizione* or *RaceRoom Racinng Experience* simulations, you need to create small graphical elements, which Simulator Controller uses to detect and *understand* the currently chossen pitstop settings. You will find detailed instructions for this task in the documentation for the [*Assetto Corsa Competizione* plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#important-preparation-for-the-pitstop-mfd-handling) and for the [*RaceRoom Racinng Experience* plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#important-preparation-for-the-pitstop-mfd-handling-1).
+
 ## Installation and Configuration of the different Race Assistants
 
 Release 2.1 introduced Jona, an artificial Race Engineer as an optional component of the Simulator Controller package. Since Jona is quite a complex piece of software, and also requires additional installation steps, you will find all necessary information about Jona in a separate [documentation chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer). The configuration for Cato, a Virtual Race Strategist (introduced with Release 3.1), is very similar, since it is based on the same technology. Please see the [separate documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist) for more information.
 
 # Configuration
 
-The different components of Simulator Controller can be customized to a large extent. Part of this customization is handled by the configuration process, which typically you need to do only once, or maybe twice, when the configuration of your simulation equipment might change in the future. This overall configuration is handled by a specialized tool, which will be described in the following chapters. Additional customization, which address special aspects of the operation of the different applications of Simulator Controller, is possible by using separate configuration dialogs. See the documentation on [how to use](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller) the Simulator Controller for more information.
+The different components of Simulator Controller can be customized to a large extent. Part of this customization is handled by the installation & configuration process, which typically you need to do only once, unless your the configuration of your simulation equipment might have changed in the future. As mentioned, there is a special *Setup Wizard* available for the initial installation & configuration, whereas the somewhat more advanced configuration is handled by a specialized tool, which will be described in the following chapters. Additional customization, which address special aspects of the day to day operations of the different applications of Simulator Controller, is possible by using separate settings dialogs. See the documentation on [how to use](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller) the Simulator Controller for more information.
 
-Before you start: Simulator Controller comes with some predefined configurations for specialized use cases already. You will find these in the *Profiles\Simulator Controller* folder. You can pickup the file "Simulator Configuration.ini" from one of the use case folder there and drop it into the *Simulator Controller\Config* directory, which you will find in your user *Documents* folder, BEFORE you start your configuration process. These are the predefined use cases:
+## Running the Setup tool
 
-   1. VRE Only: If you only want to use Jona, the Virtual Race Engineer, you can use this predefined configuration. All other components of Simulator Controller are disabled here and you will never see any Button Box or other visuals. You still might need to configure special aspects, for example the preparation of the [Assetto Corsa Competizione pitstop handling](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#important-preparation-for-the-pitstop-mfd-handling) for example, but that's it.
+The initial installation & configuration process is handled by the tool *Simulator Setup*.
 
-   2. VRS Only: Similar configuration for Cato, the Virtual Race Strategist.
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Setup%201.PNG)
 
-   3. VRE&VRS Only: Use this configuration, if you want to enable both assistants.
+This tool is self-explanatory to a great extent, so you don't have to read the remaining documentation chapters, before you start your initial installation & configuration process. And you can repeat the installation & configuration process with *Simulator Setup* as many times as you want, since the tool will retain your work between sessions. The current state of the installation & configuration process is stored in the folder *Simulator Controller\Setup* in your *Documents* folder, if you want to make a backup of your currently chosen settings and options.
 
-   4. Desktop Rig: Sorry for the *disrespectful* naming, more like a joke from my side. This configuration file contains everything, except for the tactile and motion feedback components, which most likely will be absent, when you are driving with a bolt-on steering wheel at your desktop. Though, you still have to customize all the other configuration items for the software only components to be up and running.
+If you ever have the need to start with an empty, fresh configuration, you can this either by deleting the *Simulator Controller\Setup* folder or you can hold the Shift and Control key, while starting *Simulator Setup*. You will be asked, if you want to ignore all the saved settings and options.
 
-## Running the configuration tool
+Additionally, since the configuration files will only be created in the last step the process, you can experiment with the settings & options until you are satisfied with your choices. Doing this, you will learn a lot about the functionalities of Simulator Controller. If you decide to generate a new configuration in the last step of the installation & configuration step, backup files of all changed configurartion files will be created automatically, so you can always rescue your current configuration, if something goes wrong.
 
-The configuration tool is located in the *Binaries* folder and is named *Simulator Configuration.exe*. If you start it, the following window will appear:
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Setup%202.JPG)
+
+Three files will be created by the *Simulator Setup* tool at the end of the installation & configuration process, all of which are stored in the *Simulator Controller\Config* folder in your *Documents* folder:
+
+  - *Simulator Configuration.ini*
+    This is the main configuration file of Simulator Controller. You can customize every aspect of this file using the *Simulator Configuration* application later on. See the remaining chapters in this documentation for more information.
+  - *Button Box Configuration.ini*
+    This special configuration file describes the [layout and control elements](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#button-box-layouts) of your connected hardware controller and Button Boxes.
+  - *Simulator Settings.ini*
+    This file is also created in the last step of *Simulator Setup* and is maintained in the future by the *Simulator Settings* application. It defines the [runtime and startup settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-process--settings) of Simulator Controller.
+
+As already said, I recommend to stick to this tool for all your configuration tasks, unless you have a configuration need, which cannot be handled by *Simulator Setup*. Please note, that ecach configuration change that you make with the *Simulator Configuration* tool, which is described in the following chapters, will be overwritten, if you ever use *Simulator Setup* afterwards.
+
+Here is a tip for very experienced users: It is possible to patch the generated configuration and/or settings files created by "Simulator Setup". To do this, create a *.ini file with those section/key/value information you want to substitute in or add to the final configuration and/or settings information, name them "Conifguration Patch.ini" or "Settings Patch.ini" and drop them into the *Simulator Controller\Setup* folder in your user *Documents* folder. Corresponding sample files can be found in the *Resources\Templates* folder.
+
+## Running the Configuration tool
+
+The more comprehesive configuration tool is located in the *Binaries* folder and is named *Simulator Configuration.exe*. If you start it, the following window will appear:
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Configuration%20Editor.JPG)
 
-The tool is divided in tabs for each aspect of the configuration process. You will find an explanation of each tab and its content below. Before you start experimenting with the configuration tool, be sure to make a backup copy of the current configuration file *Simulator Configuration.ini* in the *Config* folder, just to be safe. But you will always find a fresh copy in the *Resources\Templates* folder for your peace of mind. Generally, all your changes to the configuration files will be saved to the *Simulator Controller\Config* folder in your user *Documents* folder.
+The tool is divided in tabs for each aspect of the configuration process. You will find an explanation of each tab and its content below. Before you start experimenting with the configuration tool, be sure to make a backup copy of the current configuration file *Simulator Configuration.ini* in the *Config* folder, just to be safe. But you will always find a fresh copy in the *Resources\Templates* folder for your peace of mind. Generally, all your changes to the configuration files will be saved to the *Simulator Controller\Config* *Simulator Controller\Translations* folders in your user *Documents* folder.
 
 Hint: Beside simply running the configuration tool by double clicking it, there are two hidden modifiers. First, if you hold the Control key down, additional options for developers will be available. These will automatically appear, when an active AutoHotkey installation is detected (by checking, if the folder C:\Program Files\AutoHotkey is available). Second, if ou hold the Control key and the Shift key simultneously  while starting the configuration tool, any currently available configuration file in the *Config* folder will be ignored and you will start with a fresh, completely empty configuration.
 
@@ -113,7 +143,7 @@ Using *Activation Command* you can supply a keyword or a complete phrase to focu
 
 Before you can use the voice capabilities of Simulator Controller, you must configure Windows for voice generation and recognition. Voice generation is normally preinstalled and preconfigured, but you can add additional voices using the Windows Settings dialog. The speech recognition runtime from Microsoft is not necessarily part of a Windows standard distribution. You can check this in your Settings dialog as well. If you do not have any voice recognition capabilities available, you can use the installer provided for your convenience in the *Utilities\3rd party* folder, as long you have a 64-bit Windows installation. Please install the runtime first and the two provided language packs for English and German afterwards. Alternatively you can download the necessary installation files from [this site at Microsoft](https://www.microsoft.com/en-us/download/details.aspx?id=16789).
 
-Note: You can use the [Key Detector Tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#key-detector-tool) to find out, which button codes your connected controller actually use, by clicking the small button on the right side of the *Push To Talk* entry field. If you push a simple button on your external controller, the corresponding hotkey name will be inserted into the *Push To Talk* edit field.
+Note: You can use the [Trigger Detector Tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#trigger-detector-tool) to find out, which button codes your connected controller actually use, by clicking the small button on the right side of the *Push To Talk* entry field. If you push a simple button on your external controller, the corresponding hotkey name will be inserted into the *Push To Talk* edit field.
 
 ### Tab *Plugins*
 
@@ -181,7 +211,7 @@ Below you will find a brief and incomplete overview over the possible hotkeys, t
 | F1 - Fn | A function key on the keyboard, if avilable. |
 | Numpad0 - Numpad9 | A numpad key on the keyboard, if avilable. These will only be send, if NumLock is activated on the keyboard. |
 | LMouse, RMouse | The left and the right mouse button. |
-| {X}Joy{Y}| The y-th button on the x-th connected joystick or general hardware controller. Example: "2Joy7". You can use the [Key Detector Tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#key-detector-tool) to find out, which button codes your connected controller actually use. |
+| {X}Joy{Y}| The y-th button on the x-th connected joystick or general hardware controller. Example: "2Joy7". You can use the [Trigger Detector Tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#trigger-detector-tool) to find out, which button codes your connected controller actually use. |
 
 #### Actions
 
@@ -226,10 +256,10 @@ Although you may call any globally defined function, you should use only the fol
 | preparePitstop | - | Race Engineer | *preparePitstop* triggers Jona, the Virtual Race Engineer, to prepare a previously planned pitstop. |
 | openRaceSettings | import | Race Engineer, Race Strategist | Opens the settings tool, with which you can edit all the race specific settings, Jona needs for a given race. If you supply *true* for the optional *import* parameter, the setup data is imported directly from a running simulation and the dialog is not opened. |
 | openSetupDatabase | - | Race Engineer, Race Strategist | Opens the query tool for the setup database, with which you can get the tyre pressures for a given session depending on the current environmental conditions. If a simulation is currently running, most of the query arguments will already be prefilled. |
- 
-#### Key Detector Tool
 
-This little tool will help you identifying the button numbers of your hardware controller. If you push the "Key Detector" button, a flying tool tip will apear next to your mouse cursor, which provide some information about your connected controller devices and the buttons or other triggers, that are currently beeing pushed there. To disable the tool tip, press the "Key Detector" button again.
+#### Trigger Detector Tool
+
+This little tool will help you identifying the button numbers of your hardware controller. If you push the "Trigger..." button, a flying tool tip will apear next to your mouse cursor, which provide some information about your connected controller devices and the buttons or other triggers, that are currently beeing pushed there. To disable the tool tip, press the "Trigger..." button again or use the "ESC" key.
 
 ### Tab *Launchpad*
 
@@ -305,10 +335,12 @@ Beginning with Release 2.5 it is possible to define Button Box layouts using a s
 	Label=56 x 30
 	[Layouts]
 	Controller 1.Layout=3 x 5
+	Controller 1.Visible=true
 	Controller 1.1=Switch.1,Label;Switch.2,Label;Switch.3,Label;Switch.4,Label;Switch.5,Label
 	Controller 1.2=Push.1,Label;Push.2,Label;Push.3,Label;Push.4,Label;Rotary.1,Label
 	Controller 1.3=Push.5,Label;Push.6,Label;Push.7,Label;Push.8,Label;Rotary.2,Label
 	Controller 2.Layout=3 x 4, 20, 60, 20, 15
+	Controller 2.Visible=true
 	Controller 2.1=Push.9,Label;Push.10,Label;Push.11,Label;Push.12,Label
 	Controller 2.2=Push.13,Label;Push.14,Label;Push.15,Label;Push.16,Label
 	Controller 2.3=Push.17,Label;Push.18,Label;Push.19,Label;Push.20,Label
@@ -319,7 +351,7 @@ In the given configuration file, you first have to define the different *Control
 
 You may define different *Label* types, if you are using label fields of different sizes for your controls. The example above only introduces one label with a fixed size for all controls.
 
-In the last section, the layouts of one or more Button Boxes are described using these components. For each Button Box you have to define the layout grid with *.Layout*" descriptor. The grid argument ("R x C", where "R" define the number of rows and "C" the number of columns) is required, the other optional parts as in "Controller 2.Layout=3 x 4, 20, 60, 20, 15" are the *Row Margin*, *Column Margin*, *Sides Margin* and *Bottom Margin* with 20, 40, 20 and 15 as default. After defining the layout, you enumerate the controls of each row seperately. It is possible to leave positions in the grid blank, when not every corresponding position on your Button Box is occupied with a control, and it is also possible to create a control without a label field. The number of each control (as in "Push.17" must correspond with the number of the corresponding controller function defined on the [*Controller* tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller).
+In the last section, the layouts of one or more Button Boxes are described using these components. For each Button Box you have to define the layout grid with *.Layout*" descriptor. The grid argument ("R x C", where "R" define the number of rows and "C" the number of columns) is required, the other optional parts as in "Controller 2.Layout=3 x 4, 20, 60, 20, 15" are the *Row Margin*, *Column Margin*, *Sides Margin* and *Bottom Margin* with 20, 40, 20 and 15 as default. After defining the layout, you enumerate the controls of each row seperately. It is possible to leave positions in the grid blank, when not every corresponding position on your Button Box is occupied with a control, and it is also possible to create a control without a label field. The number of each control (as in "Push.17" must correspond with the number of the corresponding controller function defined on the [*Controller* tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller). Last, but not least: You can declare a Button Box to be invisible, so that its graphical representation will not be shown on the screen.
 
 After we now have an understanding of the Button Box layout definition format, let's have a look at the graphical editor, which handles this configuration file. As always, the file will be stored in the *Simulator Controller\Config* folder which resides in your user *Documents* folder.
 
