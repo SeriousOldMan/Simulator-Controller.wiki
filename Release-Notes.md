@@ -1,3 +1,11 @@
+## 3.5.4-release 09/03/21 (planned)
+
+  1. Bugfixes, as always
+  2. Documentation updates, as always
+  3. New "Race Reports" tool. This tool will bring post race analysis to Simulator Controller.
+  4. New options for the Race Strategist configuration to support the "Race Reports" tool.
+  5. More security questions when deleting settings or setups in the "Setup Database" tool.
+
 ## 3.5.2-release 08/27/21
 
   1. Bugfixes, as always
