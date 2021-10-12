@@ -169,11 +169,52 @@ The lower area allows you to create a race strategy. You have to enter the race 
 
 #### Rules & Settings
 
-In the first tab you enter the rules and settings for the upcoming event. Using the *Settings* drop down menu directly above the tabbed area, you can load settings values from different sources, from the *Setup Database* or the from the currently active simulation. You can also create a set of track and car independent default settings, if applicable.
+In the first tab you enter the rules and settings for the upcoming event. Using the *Settings* drop down menu directly above the tabbed area, you can load settings values from different sources, for example from the setup Database or the from the currently active simulation.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Strategy%20Settings%201.JPG)
+
+Loading of settings is supported for:
+
+  1. *Race.settings* file (from the setup database)
+  
+     The file chooser dialog is opened in the directory of the settings for the current simulator / car / track combination, but you may navigate to a totally different location if desired. The following fields are loaded from the settings file:
+	 
+	 - Rules & Settings
+	   - Race Duration
+	   - Formation Lap
+	   - Post Race Lap
+	   - Pitstop Delta
+	 - Pitstop & Service
+	   - Tyre Service Time
+	   - Refuel Service Time
+	 - Simulation
+	   - Tyre Compound
+	   - Tyre Compound Color
+	   - Average Lap Time
+	   - Average Fuel Consumption
+
+  2. Telemetry Data
+  
+     The best lap time and the best hot tyre pressures are extracted for for the current simulator / car / track combination and the following fields are initialized from this data:
+	 
+	 - Simulation
+	   - Map
+	   - Average Lap Time
+	   - Average Fuel Consumption
+
+  3. Simulation
+  
+     If a simulator session exists and is identical to the currently selected simulator / car / track combination, the following fields are initialized from data acquired from the simulator:
+	 
+	 - Rules & Settings
+	   - Fuel Capacity
+	 - Simulation
+	   - Initial Fuel Amount
+	   - Map
+	   - Tyre Compound
+	   - Tyre Compound Color
  
-Note: The loading of settings values is not yet implemented - please enter the values manually for the moment. Furthermore, the pitstop rules are currently ignored in the strategy simulation. This will be completed with next releases.
+Notes: If you specify a required pitstop window, this will be applied for the first pitstop. When a mandatory pitstop with a required tyre change and/or a required refueling has been defined, but actually there is no need for refueling or tyre change, the pitstop is planned as late as possible and only 1 liter will be refueled. All these are common scenarios for a GT3 solo or team sprint races. 
 
 #### Pitstop & Service
 
@@ -183,7 +224,7 @@ In this tab you have to enter the time required for several pitstop activities, 
 
 #### Simulation
 
-This is the central functionality for the strategy development. Using the fields in this tab, you can defined the conditions and settings for your first stint and run a strategy simulation. You can choose, whether to use only the values you entered here for engine map, ABS & TC settingd, average fuel consumption, tyre pressures, and so on, or you can include the full knowledge from the telemetry data from previous sessions on the same track in similar conditions.
+This is the central functionality for the strategy development. Using the fields in this tab, you can defined the conditions and settings for your first stint and run a strategy simulation. You can choose, whether to use only the values you entered here for engine map, lap time and average fuel consumption, or you can include the full knowledge from the telemetry data from previous sessions on the same track in similar conditions.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Strategy%20Settings%203.JPG)
 
@@ -201,7 +242,7 @@ The values in this tab and also the document display on the right side of the ta
 
 Good to know: The document shown on the right side can be printed using the right mouse button context menu.
 
-Note: All commands in the *Strategy* drop down menu are currently non-functional, will be completed with the next release.
+Note: Exporting strategies to Cato is not supported yet, will be completed with the next release.
 
 ## Technical information
 
