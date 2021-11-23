@@ -101,6 +101,7 @@
   - [Troubleshooting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#troubleshooting)
 
 [Team Server](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server)
+------
   - [Introduction](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server#introduction)
   - [Installation & Configuration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server#installation--configuration)
   - [Managing teams](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server#managing-teams)
