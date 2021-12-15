@@ -107,12 +107,15 @@ The reports at the top of the list are the well known report, wich are also avai
 Beside that, you can request several context specific data, which will be shown in the "Output" area in the lower right of the "Race Center" window.
 
   1. Details of the current stint
+  
      This will give you detailed data for all the laps in a stint as well as performance figures for the driver. Please select a stint in the list of stints to generate this report.
 
   2. Driver Statistics
+  
      You can generate a special report for all active drivers with detailed information about their stints as well as their individual performance figures (potential, race craft, pace, consistency and car control). Choose the "Driver Statistics" command from the "Data" menu to generate this report.
 	 
   3. Race Summary
+  
      This report is usefull by the end of a race to create a document to be stored away in the archive. It contains data on all stints and drivers. This report is also available in the "Data" menu.
 	 
 All these report documents are HTML-based and can be saved or printed using the context menu when right-clicking into the output area.
