@@ -204,10 +204,10 @@ Important: Please be aware, that curve names  containing spaces must be enclosed
 
 The "Race Engineer" plugin handles the interaction of the currently active simulation as represented by the plugins "ACC", "RF2", "R3E", and so on, and Jona, the Virtual Race Engineer. If one of these simulation is started, the "Race Engineer" plugin will be automatically activated, and will start Jona in the background according to the configuration arguments described below. The following configuration parameters allow you to customize Jona to your preferences:
 
-	raceAssistant: [*initialState*] [*onOffFunction*]; raceAssistantName: *name*; raceAssistantLogo: true or false;
+	raceAssistant: [*initialState*] [*onOffFunction*]; raceAssistantName: *name*; raceAssistantLogo: On | Off;
 	raceAssistantLanguage: DE | EN | ...; raceAssistantService: Windows | Azure|tokenIssuerEndpoint|subscriptionKey;
-	raceAssistantSpeaker: false, true or *Microsoft Speech Generation Language*;
-	raceAssistantListener: false, true or *Microsoft Speech Recognition Language*;
+	raceAssistantSpeaker: On | Off | *Microsoft Speech Generation Language*;
+	raceAssistantListener: On | Off | *Microsoft Speech Recognition Language*;
 	teamServer: [*initialState*] [*onOffFunction*];
 	openRaceSettings: *settingsFunction*; importSetup: *importFunction*;
 	openSetupDatabase: *setupsFunction*; openStrategyWorkbench: *strategyFunction*; openRaceCenter: *centerFunction*
@@ -218,11 +218,11 @@ Last, but not least, with *openSetupDatabase* you can open the [setup database q
 
 Note: If you disable Jona during an active race, the Race Engineer will stop working immediately. You can also enable Jona at the beginning of a race, but only until you cross the start/finish line for the first time in your first stint. If you enable Jona after the initial lap, Jona will not be available until the next session. 
 
-With *true* supplied for *raceAssistantLogo*, Jona will show a nice rotating AI brain in the lower right corner of the screen, while the AI kernel is working, but you will get a short lag in your simulation, when this window pops up.
+With "On" (or *true*) supplied for *raceAssistantLogo*, Jona will show a nice rotating AI brain in the lower right corner of the screen, while the AI kernel is working, but you will get a short lag in your simulation, when this window pops up.
 
 The paranmeter *raceAssistantService* allows you to specify the speech synthesis engine, which is used for this race assistant. If you supply *Windows*, you will use the synthesis engine on your local computer. If you supply *Azure|tokenIsszuerEndpoint|subscriptionKey* (with valid values for *tokenIssuerEndpoint* and *subscriptionKey*), you will use the cloud services of Microsoft to generate voice output and you will have access to more and more natural voices, but this possibly does not come for free. Please see the [Voice Control configuration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control) for more information. Default for the *raceAssistantService* parameter is the preconfigured engine.
 
-With *raceAssistantSpeaker* and *raceAssistantListener* you can customize the natural language interface (or the personality) of Jona. If you simply supply *true* as arguments, a voice and the corresponding recognition engine will be choosen based on the currently configured language. If you prefer a specific voice and / or a specific language, you can supply the name for this voice and language instead (Example: "Microsoft David Desktop" is a male US-English voice and "Microsoft Server Speech Recognition - TELE (de-DE)" provide german spoken language recognition. The phrase grammars of Jona can be localized for any language, with English and German already supplied by the standard distribution of Simulator Controller, but you will also need the corresponding Windows libraries for TTS (text-to-speech) and STT (speech-to-text). For more information about Jona, see the corresponding [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer). With *raceAssistantLanguage* you can overwrite the default language, which has been configured in the [voice tab of the configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control).
+With *raceAssistantSpeaker* and *raceAssistantListener* you can customize the natural language interface (or the personality) of Jona. If you simply supply "On" (or *true*) as arguments, a voice and the corresponding recognition engine will be choosen based on the currently configured language. If you prefer a specific voice and / or a specific language, you can supply the name for this voice and language instead (Example: "Microsoft David Desktop" is a male US-English voice and "Microsoft Server Speech Recognition - TELE (de-DE)" provide german spoken language recognition. The phrase grammars of Jona can be localized for any language, with English and German already supplied by the standard distribution of Simulator Controller, but you will also need the corresponding Windows libraries for TTS (text-to-speech) and STT (speech-to-text). For more information about Jona, see the corresponding [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer). With *raceAssistantLanguage* you can overwrite the default language, which has been configured in the [voice tab of the configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control).
 
 It is possible, although not much fun, to use Jona without its natural language interface. Only the pitstop planning and setup capabilities are available in this cconfiguration, but it is still useful. You can use the following parameters to connect these actions to your controller hardware:
 
@@ -257,10 +257,10 @@ Note: All these commands are also available in most of the simulation plugins, e
 
 The "Race Strategist" plugin handles the interaction of the currently active simulation as represented by the plugins "ACC", "RF2", "R3E", and so on, and Cato, the Virtual Race Strategist. If one of these simulation is started, the "Race Strategist" plugin will be automatically activated, and will start Cato in the background according to the configuration arguments described below. The following configuration parameters allow you to customize Cato to your preferences:
 
-	raceAssistant: [*initialState*] *onOffFunction*; raceAssistantName: *name*; raceAssistantLogo: true or false; 
+	raceAssistant: [*initialState*] *onOffFunction*; raceAssistantName: *name*; raceAssistantLogo: On | Off; 
 	raceAssistantLanguage: DE | EN | ...; raceAssistantService: Windows | Azure|tokenIssuerEndpoint|subscriptionKey;
-	raceAssistantSpeaker: false, true or *Microsoft Speech Generation Language*;
-	raceAssistantListener: false, true or *Microsoft Speech Recognition Language*;
+	raceAssistantSpeaker: On | Off | *Microsoft Speech Generation Language*;
+	raceAssistantListener: On | Off | *Microsoft Speech Recognition Language*;
 	teamServer: [*initialState*] [*onOffFunction*];
 	openRaceSettings: *settingsFunction*; openSetupDatabase: *setupsFunction*;
 	openStrategyWorkbench: *strategyFunction*; openRaceCenter: *centerFunction*
@@ -270,11 +270,11 @@ The *teamServer* parameter replicates the configuration option of the ["Team Ser
 
 Hint: You can bind the activation and deactivation of the Virtual Race Engineer and the Virtual Race Strategist to one function, if you want to control them both with the same switch on your hardwar controller.
 
-With *true* supplied for *raceAssistantLogo*, Cato will show a nice rotating AI brain in the lower left corner of the screen, while the AI kernel is working, but you will get a short lag in your simulation, when this window pops up.
+With "On" (or *true*) supplied for *raceAssistantLogo*, Cato will show a nice rotating AI brain in the lower left corner of the screen, while the AI kernel is working, but you will get a short lag in your simulation, when this window pops up.
 
 The paranmeter *raceAssistantService* allows you to specify the speech synthesis engine, which is used for this race assistant. If you supply *Windows*, you will use the synthesis engine on your local computer. If you supply *Azure|tokenIsszuerEndpoint|subscriptionKey* (with valid values for *tokenIssuerEndpoint* and *subscriptionKey*), you will use the cloud services of Microsoft to generate voice output and you will have access to more and more natural voices, but this possibly does not come for free. Please see the [Voice Control configuration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control) for more information. Default for the *raceAssistantService* parameter is the preconfigured engine.
 
-With *raceAssistantSpeaker* and *raceAssistantListener* you can customize the natural language interface (or the personality) of Cato. If you simply supply *true* as arguments, a voice and the corresponding recognition engine will be choosen based on the currently configured language. If you prefer a specific voice and / or a specific language, you can supply the name for this voice and language instead (Example: "Microsoft David Desktop" is a male US-English voice and "Microsoft Server Speech Recognition - TELE (de-DE)" provide german spoken language recognition. The phrase grammars of Cato can be localized for any language, with English and German already supplied by the standard distribution of Simulator Controller, but you will also need the corresponding Windows libraries for TTS (text-to-speech) and STT (speech-to-text). For more information about Cato, see the corresponding [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist). With *raceAssistantLanguage* you can overwrite the default language, which has been configured in the [voice tab of the configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control).
+With *raceAssistantSpeaker* and *raceAssistantListener* you can customize the natural language interface (or the personality) of Cato. If you simply supply "On" (or *true*) as arguments, a voice and the corresponding recognition engine will be choosen based on the currently configured language. If you prefer a specific voice and / or a specific language, you can supply the name for this voice and language instead (Example: "Microsoft David Desktop" is a male US-English voice and "Microsoft Server Speech Recognition - TELE (de-DE)" provide german spoken language recognition. The phrase grammars of Cato can be localized for any language, with English and German already supplied by the standard distribution of Simulator Controller, but you will also need the corresponding Windows libraries for TTS (text-to-speech) and STT (speech-to-text). For more information about Cato, see the corresponding [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist). With *raceAssistantLanguage* you can overwrite the default language, which has been configured in the [voice tab of the configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control).
 
 Similar as for Jona, you can use the following parameters to trigger some of Catos service without using voice commands:
 
@@ -364,7 +364,12 @@ Note: You can use all these commands in the *pitstopCommands* list as well, whic
 
 First, you need to define, how to open and close the Pitstop MFD in *Assetto Corsa Competizione*. If the standard keyboard mapping is used, this will be the "P" and the "Insert" keys on the keyboard.
 
-	openPitstopMFD: *openHotkey*; closePitstopMFD: *closeHotkey*
+	openPitstopMFD: *openHotkey*; closePitstopMFD: *closeHotkey*;
+	pitstopMFDMode: Event | Input | Play | Raw | Default
+
+The parameter *pitstopMFDMode* determines, how the communication to the simulator is handled. You can try different values for this parameter, if the Pitstop MFD does not open. Simulator Controller simulates keyboard input for the simulator and there are different ways to do that. These are named "Event", Input", "Play", "Raw" and "Default". For whatever reason, there is not the one method, which works for every Windows installation. For me, "Event" works best and is therefore the standard, if you don't supply the parameter.
+
+As a special case, you can provide "Off" as the argument to *openPitstopMFD*. This will disable the opening and thereby the complete control of the Pitstop MFD. The software, and especially the *Race Assistants* still *think*, that the pitstop settings had been changed, which is helpful, if you only want to get the target settings by voice, but want to dial them into the Pitstop MFD by your own.
 
 *Assetto Corsa Competizione* provides an UDP interface to gather the position information for all the cars in the grid. The default login to this service is 127.0.0.1,9000,asd, (where the last argument, the *commandPassword*, is empty). If you have changed the connection information in the ACC configuration, you have to provide this connection information using the *udpConnection* in the plugin configuration:
 
@@ -475,9 +480,16 @@ Note: You can use all these commands in the *pitstopCommands* list as well, whic
 
 First, you need to define, how to open and close the different Pitstop MFDs (aka Black Boxes) in *iRacing*. Please supply the bindings you have defined in the "Controls" setup in *iRacing*.
 
-	togglePitstopFuelMFD: *toggleHotkey*; togglePitstopTyreMFD: *toggleHotkey*
+	togglePitstopFuelMFD: *toggleHotkey*; togglePitstopTyreMFD: *toggleHotkey*;
+	pitstopMFDMode: Event | Input | Play | Raw | Default
 
 If the opening of the Pitstop MFD for *iRacing* is requested without specifying which type of MFD is meant (for example by calling the controller action *openPitstopMFD* without specifying the optional argument for the *descriptor* parameter), the MFD for the fuel settings will be opened.
+
+The parameter *pitstopMFDMode* determines, how the communication to the simulator is handled. You can try different values for this parameter, if the Pitstop MFD does not open. Simulator Controller simulates keyboard input for the simulator and there are different ways to do that. These are named "Event", Input", "Play", "Raw" and "Default". For whatever reason, there is not the one method, which works for every Windows installation. For me, "Event" works best and is therefore the standard, if you don't supply the parameter.
+
+If the opening of the Pitstop MFD for *iRacing* is requested without specifying which type of MFD is meant (for example by calling the controller action *openPitstopMFD* without specifying the optional argument for the *descriptor* parameter), the MFD for the fuel settings will be opened.
+
+As a special case, you can provide "Off" as the argument to *togglePitstopFuelMFD* or *togglePitstopTyreMFD*. This will disable the opening and thereby the complete control of the Pitstop MFD. The software, and especially the *Race Assistants* still *think*, that the pitstop settings had been changed, which is helpful, if you only want to get the target settings by voice, but want to dial them into the Pitstop MFD by your own.
 	
 With the plugin parameter *pitstopCommands* you can supply a list of the settings, you want to tweak from your hardware controller, when the "Pitstop" mode is active. For most settings, you can supply either one binary or two unary controller function to control the setting, depending on the available buttons or dials. For *stepped* settings (for example tyre pressure and fuel amount) you can supply an additional argument to define the number of increments you want change in one step.
 
@@ -561,7 +573,12 @@ Note: You can use all these commands in the *pitstopCommands* list as well, whic
 
 First, you need to define, how to open and close the Pitstop MFD (aka HUD) in *rFactor 2*. Please supply the bindings you have defined in the controller setup in *rFactor 2*.
 
-	openPitstopMFD: *openHotkey*; closePitstopMFD: *closeHotkey*
+	openPitstopMFD: *openHotkey*; closePitstopMFD: *closeHotkey*;
+	pitstopMFDMode: Event | Input | Play | Raw | Default
+
+The parameter *pitstopMFDMode* determines, how the communication to the simulator is handled. You can try different values for this parameter, if the Pitstop MFD does not open. Simulator Controller simulates keyboard input for the simulator and there are different ways to do that. These are named "Event", Input", "Play", "Raw" and "Default". For whatever reason, there is not the one method, which works for every Windows installation. For me, "Event" works best and is therefore the standard, if you don't supply the parameter.
+
+As a special case, you can provide "Off" as the argument to *openPitstopMFD*. This will disable the opening and thereby the complete control of the Pitstop MFD. The software, and especially the *Race Assistants* still *think*, that the pitstop settings had been changed, which is helpful, if you only want to get the target settings by voice, but want to dial them into the Pitstop MFD by your own.
 	
 With the plugin parameter *pitstopCommands* you can supply a list of the settings, you want to tweak from your hardware controller, when the "Pitstop" mode is active. For most settings, you can supply either one binary or two unary controller function to control the setting, depending on the available buttons or dials. For *stepped* settings (for example tyre pressure and fuel amount) you can supply an additional argument to define the number of increments you want change in one step.
 
@@ -649,11 +666,16 @@ Note: You can use all these commands in the *pitstopCommands* list as well, whic
 First, you need to define, how to open and close the Pitstop MFD (aka Menu) in *RaceRoom Racing Experience*. Please supply the bindings you have defined in the controller setup in *RaceRoom Racing Experience*.
 
 	openPitstopMFD: *openHotkey*; closePitstopMFD: *closeHotkey*;
+	pitstopMFDMode: Event | Input | Play | Raw | Default;
 	previousOption: *previousOptionHotkey*; nextOption: *nextOptionHotkey*;
 	previousChoice: *previousChoiceHotkey*; nextChoice: *nextChoiceHotkey*;
 	acceptChoice: *acceptChoiceHotkey*
 	
 Use the *...Option* and *...Choice* parameters to specify the keys, that will be send to *RaceRoom Racing Experience* to control the Pitstop MFD. These parameters are defaulted to "W", "S", "A", "D" and "{Enter}", which are the default bindings of *RaceRoom Racing Experience*, so you won't have to supply them normally.
+
+The parameter *pitstopMFDMode* determines, how the communication to the simulator is handled. You can try different values for this parameter, if the Pitstop MFD does not open. Simulator Controller simulates keyboard input for the simulator and there are different ways to do that. These are named "Event", Input", "Play", "Raw" and "Default". For whatever reason, there is not the one method, which works for every Windows installation. For me, "Event" works best and is therefore the standard, if you don't supply the parameter.
+
+As a special case, you can provide "Off" as the argument to *openPitstopMFD*. This will disable the opening and thereby the complete control of the Pitstop MFD. The software, and especially the *Race Assistants* still *think*, that the pitstop settings had been changed, which is helpful, if you only want to get the target settings by voice, but want to dial them into the Pitstop MFD by your own.
 	
 With the plugin parameter *pitstopCommands* you can supply a list of the settings, you want to tweak from your hardware controller, when the "Pitstop" mode is active. For most settings, you can supply either one binary or two unary controller function to control the setting, depending on the available buttons or dials. For *stepped* settings (for example tyre pressure and fuel amount) you can supply an additional argument to define the number of increments you want change in one step.
 
@@ -746,10 +768,15 @@ Note: You can use all these commands in the *pitstopCommands* list as well, whic
 First, you need to define, how to open the Pitstop MFD (a part of the In Car Menu, aka ICM) in *Automobilista 2*. "I" is the default value for *openPitstopMFD*, which is **not** the standard binding of *Automobilista 2*. You need to change these bindings in *Automobilista 2*, since the standard bindings are controller buttons, for which unfortunately no events can be generated by software.
 
 	openPitstopMFD: *openHotkey*;
+	pitstopMFDMode: Event | Input | Play | Raw | Default;
 	previousOption: *previousOptionHotkey*; nextOption: *nextOptionHotkey*;
 	previousChoice: *previousChoiceHotkey*; nextChoice: *nextChoiceHotkey*
 	
 Use the *...Option* and *...Choice* parameters to specify the keys, that will be send to *Automobilista 2* to control the Pitstop MFD. These parameters are defaulted to "Z", "H", "G" and "J", which are **not** the default bindings of *Automobilista 2* (see above).
+
+The parameter *pitstopMFDMode* determines, how the communication to the simulator is handled. You can try different values for this parameter, if the Pitstop MFD does not open. Simulator Controller simulates keyboard input for the simulator and there are different ways to do that. These are named "Event", Input", "Play", "Raw" and "Default". For whatever reason, there is not the one method, which works for every Windows installation. For me, "Event" works best and is therefore the standard, if you don't supply the parameter.
+
+As a special case, you can provide "Off" as the argument to *openPitstopMFD*. This will disable the opening and thereby the complete control of the Pitstop MFD. The software, and especially the *Race Assistants* still *think*, that the pitstop settings had been changed, which is helpful, if you only want to get the target settings by voice, but want to dial them into the Pitstop MFD by your own.
 	
 With the plugin parameter *pitstopCommands* you can supply a list of the settings, you want to tweak from your hardware controller, when the "Pitstop" mode is active. For most settings, you can supply either one binary or two unary controller function to control the setting, depending on the available buttons or dials. For *stepped* settings (for example tyre pressure and fuel amount) you can supply an additional argument to define the number of increments you want change in one step.
 
