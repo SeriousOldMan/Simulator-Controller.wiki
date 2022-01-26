@@ -22,11 +22,23 @@ Stores all the key / value pairs in the configuration map under the given sectio
 #### *removeConfigurationValue(configuration :: ConfigurationMao, section :: String, key :: String)*
 Removes the given key and its value from the configuration map.
 
+#### *removeConfigurationSection(configuration :: ConfigurationMao, section :: String)*
+Removes the given section including all keys and values from the configuration map.
+
 #### *readConfiguration(configFile :: String)*
 Reads a configuration map from an *.ini file. The Strings "true" and "false" will he converted to the literal values *true* and *false* when encountered as values in the configuration file. If *configFile* denotes an absolute path, this path will be used. Otherwise, the file will be looked up in the *kUserConfigDirectory* and in *kConfigDirectory* (see the [constants documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#installation-paths-constantsahk) for reference), in that order.
 
+#### *parseConfiguration(text :: String)*
+Simular to *readConfiguration*, but reads the configuration from a string instead of a file.
+
 #### *writeConfiguration(configFile :: String, configuration :: ConfigurationMap)*
 Stores a configuration map in the given file. All previous content of the file will be overwritten. The literal values *true* and *false* will be converted to "true" and "false", before being written to the configuration file. If *configFile* denotes an absolute path, the configuration will be saved in this file. Otherwise it will be saved relative to *kUserConfigDirectory* (see the [constants documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Constants-Reference#installation-paths-constantsahk) for reference).
+
+#### *printConfiguration(configuration :: ConfigurationMap)*
+Simular to *writeConfiguration*, but returns the textual configuration as a string.
+
+#### *getControllerConfiguration()*
+This function returns a representation of the file *Simulator Controller.config* which is located in the *Simulator Controller\Config* folder, which is located in your users *Documents* folder. The configuration object consists of information about the configured plugins and simulation applications and the available modes provided by the Simulator Controller. This file is created by the *Simulator Controller.exe* application and is updated on each startup.
 
 ***
 
@@ -111,6 +123,9 @@ Returns a freshly allocated list containing all the elements of the supplied lis
 #### *map(list :: Array, function :: TypeUnion(String, FuncObj))*
 Returns a new list with the result of *function* applied to each element in *list*, while preserving the order of elements.
 
+#### *remove(list :: Array, object :: Object)*
+Returns a new list with all occurencies of *object* removed from the original list.
+
 #### *bubbleSort(ByRef array :: Array, comparator :: Function Name)*
 Sorts the given array in place, using *comparator* to define the order of the elements. This function will receive two objects and must return *true*, if the first one is considered larger or of the same order than the other. Stable sorting rules apply.
 
@@ -126,7 +141,7 @@ Returns a map, where the key defines the [ISO language code](https://en.wikipedi
 Returns a translation map for the given [ISO language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). Keys are the original texts in English with the translated texts as their values. Normally, it is much more convinient to use the *translate* function below.
 
 #### *writeTranslations(languageCode :: String, languageName :: String, translations :: Map)*
-Saves a translation map for the given [ISO language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) and language name. The format of the *translations* map must be according to the description in *readTranslations*. The translation map is stored in the folder identified by *kUserConfigDirectory* in a file named "Translations.LC", where LC is the given ISO language code.
+Saves a translation map for the given [ISO language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) and language name. The format of the *translations* map must be according to the description in *readTranslations*. The translation map is stored in the *Simulator Controller\Translations* folder in your user *Documents* folder in a file named "Translations.LC", where LC is the given ISO language code.
 
 #### *setLanguage(languageCode :: String)*
 The [ISO language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) for the target language, for example "de" for German.
@@ -137,7 +152,7 @@ Returns the [ISO language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_
 #### *translate(string :: String)*
 *string* is a text in English. *translate* reads the translations for the current target language and returns the translated text, or *string* itself, if no translation can be found.
 
-#### *translateMsgBoxButtons(buttonLabels :: List)*
+#### *translateMsgBoxButtons(buttonLabels :: Array)*
 This function helps you to translate the button labels for standard dialogs like those of the AutoHotkey *MsgBox* command: A typical usage looks like this:
 
 	OnMessage(0x44, Func("translateMsgBoxButtons").bind(["Yes", "No", "Never"]))
@@ -169,11 +184,11 @@ Themes are a collection of pictures or a GIF animation possibly combined with a 
 #### *hideSplashTheme()*
 Closes the current theme based splash window.
 
-#### *showMessage(message :: String, title :: String := "Modular Simulator Controller System", icon :: String := "Information.png", duration :: Integer := 1000, x :: TypeUnion(String, Integer) := "Center", y :: TypeUnion(String, Integer) := "Bottom", width :: Integer := 400, height :: Integer := 100)*
+#### *showMessage(message :: String, title :: String := "Modular Simulator Controller System", icon :: String := "Information.png", duration :: Integer := 5000, x :: TypeUnion(String, Integer) := "Center", y :: TypeUnion(String, Integer) := "Bottom", width :: Integer := 400, height :: Integer := 100)*
 Displays a message box on the main screen. *duration* defines the number of milliseconds, the message box will be shown. Beside giving normal screen coordinates for *x* and *y*, you can supply "Left", "Center" or "Right" for the horizontal and "Top", "Center" or "Bottom" for the vertical position.
 
 #### *showProgress(options :: Map(X, Y, Width := 300, Title, Message, Color, Progress))*
-Opens or updates a progress bar window. For the initial call, when the progress window is opened, the parameters *X* and *Y* must and *Width* may be supplied. The arguments for *Title*, *Messsage*, *Color* and *Progress* will be used in every call and will update those aspects of the progress bar window accordingly. The argument for the *Color* of the progress bar must be a HTML color name as described in the [Autohotkey documentation](https://www.autohotkey.com/docs/commands/Progress.htm#colors) and *Progress* must be an integer between 0 and 100.
+Opens or updates a progress bar window. For the initial call, when the progress window is opened, the parameters *X* and *Y* must and *Width* may be supplied. The arguments for *Title*, *Messsage*, *Color* and *Progress* will be used in every call and will update those aspects of the progress bar window accordingly. The argument for the *Color* of the progress bar must be a HTML color name as described in the [Autohotkey documentation](https://www.autohotkey.com/docs/commands/Progress.htm#colors) and *Progress* must be an integer between 0 and 100. *showProgress* returns the name of the window to be used to own it by another window.
 
 #### *hideProgress()*
 Closes the currently open progress window.
@@ -197,7 +212,7 @@ Starts a protected section of code. Calls to protectionOn() may be nested.
 Finishes a protected section of code. Only if the outermost section has been finished, the current thread becomes interruptable again.
 
 #### *withProtection(function :: TypeUnion(String, FuncObj), #rest params)*
-Convinience function to call a given function with supplied parameters in a protected section.
+Convenience function to call a given function with supplied parameters in a protected section.
 
 ***
 
@@ -290,41 +305,50 @@ Starts the motion feedback system of your simulation rig. This action function i
 #### *stopMotion()*
 Stops the motion feedback system of your simulation rig and brings the rig back to its resting position. This action function is provided by the "Motion Feedback" plugin and is available depending on the concrete configuration.
 
-#### *openPitstopMFD()*
-Opens the pitstop settings dialog of *Assetto Corsa Competizione*. This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+#### *openPitstopMFD(descriptor :: false)*
+Opens the pitstop settings dialog of the currently running simulator, if supported. If the given simulation supports more than one pitstop settings dialog, the optional parameter *descriptor* can be used to denote the specific dialog. For IRC this is either "Fuel" or "Tyres", with "Fuel" as the default. This action function is provided by the *SimulatorPlugin* class and is available depending on the concrete configuration and simulation.
 
 #### *closePitstopMFD()*
-Closes the pitstop settings dialog of *Assetto Corsa Competizione*. This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+Closes the pitstop settings dialog of the currently running simulator, if supported. This action function is provided by the *SimulatorPlugin* class and is available depending on the concrete configuration and simulation.
 
-#### *togglePitstopActivity(activity :: String)*
-Enables or disables one of the activities performed by your pitstop crew. The supported activities are "Change Tyres", "Change Brakes", "Repair Bodywork" and "Repair Suspension". This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+#### *changePitstopOption(option :: String, selection :: String, increments :: Integer := false)*
+Enables or disables one of the activities carried out by your pitstop crew.  The supported options depend on the current simlation game. For example, for ACC the available options are "Change Tyres", "Change Brakes", "Repair Bodywork" and "Repair Suspension", for R3E "Change Tyres", "Repair Bodywork" and "Repair Suspension", for RF2 "Repair", and for IRC "Change Tyres" and "Repair". *selection* must be either "Next" / "Increase" or "Previous" / "Decrease". For stepped options, you can supply the number of increment steps by supplying a value for *increments*. This action function is provided by the *SimulatorPlugin* class and is available depending on the concrete configuration and simulation.
 
 #### *changePitstopStrategy(selection :: String)*
-Selects one of the pitstop strategies. *selection* must be either "Next" or "Previous". This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+Selects one of the pitstop strategies. *selection* must be either "Next" or "Previous". This action function is provided by the *SimulatorPlugin* class and is available depending on the concrete configuration and simulation.
 
 #### *changePitstopFuelAmount(direction :: String, liters :: Integer := 5)*
-Changes the amount of fuel to add during the next pitstop. *direction* must be either "Increase" or "Decrease" and *liters* may define the amount of fuel to be changed in one step. This parameter has a default of 5. This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+Changes the amount of fuel to add during the next pitstop. *direction* must be either "Increase" or "Decrease" and *liters* may define the amount of fuel to be changed in one step. This parameter has a default of 5. This action function is provided by the *SimulatorPlugin* class and is available depending on the concrete configuration and simulation.
 
 #### *changePitstopTyreSet(selection :: String)*
-Selects the tyre sez to change to during  the next pitstop. *selection* must be either "Next" or "Previous". This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+Selects the tyre sez to change to during  the next pitstop. *selection* must be either "Next" or "Previous". This action function is provided by the *SimulatorPlugin* class and is available depending on the concrete configuration and simulation.
 
-#### *changePitstopTyreCompound(compound :: String)*
-Selects the tyre compound to change to during  the next pitstop. *compound* must be either "Wet" or "Dry". This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+#### *changePitstopTyreCompound(selection :: String)*
+Selects the tyre compound to change to during  the next pitstop. *selection* must be either "Next" / "Increase" or "Previous" / "Decrease". This action function is provided by the *SimulatorPlugin* class and is available depending on the concrete configuration and simulation.
 
 #### *changePitstopTyrePressure(tyre :: String, direction :: String, increments :: Integer := 1)*
-Changes the tyre pressure during the next pitstop. *tyre* must be one of "All Around", "Front Left", "Front Right", "Rear Left" and "Rear Right", and *direction* must be either "Increase" or "Decrease". *increments* with a default of 1 define the change in 0.1 psi increments. This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+Changes the tyre pressure during the next pitstop. *tyre* must be one of "All Around", "Front Left", "Front Right", "Rear Left" and "Rear Right", and *direction* must be either "Increase" or "Decrease". *increments* with a default of 1 define the change in 0.1 psi increments. This action function is provided by the *SimulatorPlugin* class and is available depending on the concrete configuration and simulation.
 
 #### *changePitstopBrakeType(brake :: String, selection :: String)*
-Selects the brake pad compound to change to during the next pitstop. *brake* must be "Front Brake" or "Rear Brake" and *selection* must be "Next" or "Previous". This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+Selects the brake pad compound to change to during the next pitstop. *brake* must be "Front Brake" or "Rear Brake" and *selection* must be "Next" or "Previous". This action function is provided by the *SimulatorPlugin* class and is available depending on the concrete configuration and simulation.
 
 #### *changePitstopDriver(selection :: String)*
-Selects the driver to take the car during the next pitstop. *selection* must be either "Next" or "Previous". This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+Selects the driver to take the car during the next pitstop. *selection* must be either "Next" or "Previous". This action function is provided by the *SimulatorPlugin* class and is available depending on the concrete configuration and simulation.
 
 #### *planPitstop()*
-*planPitstop* triggers Jona, the virtual race engineer, to plan a pitstop. This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+*planPitstop* triggers Jona, the Virtual Race Engineer, to plan a pitstop. This action function is provided by the "Race Engineer" plugin and is available depending on the concrete configuration.
 
 #### *preparePitstop()*
-*preparePitstop* triggers Jona, the virtual race engineer, to prepare a previously planned pitstop. This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+*preparePitstop* triggers Jona, the Virtual Race Engineer, to prepare a previously planned pitstop. This action function is provided by the "Race Engineer" plugin and is available depending on the concrete configuration.
 
-#### *openRaceEngineerSettings()*
-Opens the settings tool, with which you can edit all the race specific settings, Jona needs for a given race. This action function is provided by the "ACC" plugin and is available depending on the concrete configuration.
+#### *openRaceSettings(import :: Boolean := false)*
+Opens the settings tool, with which you can edit all the race specific settings, Jona needs for a given race. This action function is provided by the "Race Engineer" plugin and is available depending on the concrete configuration. If you supply *true* for the *import* parameter, the setup data is imported directly from a running simulation and the dialog is not opened.
+
+#### *openSetupDatabase()*
+Opens the query tool for the setup database, with which you can get the tyre pressures for a given session depending on the current environmental conditions. If a simulation is currently running, most of the query arguments will already be prefilled. This action function is provided by the "Race Engineer" plugin and is available depending on the concrete configuration.
+
+#### *openStrategyWorkbench()*
+Opens the "Strategy Workbench" tool, with which you can explore the telemetrie data for past session, as long as they have been saved by the Race Strategist, and with which you can create a strategy for an upcoming race. If a simulation is currently running, several selections (car, track, and so on) will already be prefilled.
+
+#### *openRaceCenter()*
+Opens the "Race Center" tool, with which you can analyze the telemetry data of a running team session, plan and control pitstops and change race strategy on the fly.
