@@ -6,6 +6,6 @@ Please note, that this is the first release of Elisa. Only ACC is supported and 
 
 Since Elisa does not support any voice commands yet, it will be best to provide *false* for *raceAssistantListener*, so that Elisa does not interfere with voice commands for Jona and/or Cato. So you can use the following plugin arguments for the plugin in "Simulator Configuration" for the moment:
 
-raceAssistant: On; raceAssistantName: Elisa; raceAssistantSpeaker: true; raceAssistantListener: false
+    raceAssistant: On; raceAssistantName: Elisa; raceAssistantSpeaker: true; raceAssistantListener: false
 
 To be continued...
