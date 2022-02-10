@@ -1,3 +1,17 @@
+## 3.8.8-release 02/11/22 (planned)
+
+  1. Bugfixes, as always
+  2. Documentation updates, as always
+  3. Support for the new Spotter Assistant has been added for iRacing, Automobilista 2 and RaceRoom Racing Experience.
+  4. The capabilities of the Spotter has been extended. It now supports yellow flag and blue flag warnings as well as information about pit window events. See the [expanded documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Spotter#introduction) for the Spotter for more information.
+  5. New InformationRequest Action for Jona and Cato to request the current time. See the [revised documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) for more information.
+  6. Improved handling in Race Reports when drivers leave before the end of the session.
+  7. Fixed several bugs in iRacing Pitstop MFD control.
+  8. Fixed several bugs in Automobilista 2 Pitstop MFD control.
+  9. Start grid positions will be correctly reported in Race Reports.
+  10. Implemented a fallback algorithm for ACC Pitstop MFD control, when the image recognition fails. See the [revised documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#important-preparation-for-the-pitstop-mfd-handling) for more information.
+  11. Fuel requirements calculation in strategy development has been improved to always take the fuel reserve into account.
+
 ## 3.8.6-release 02/04/22
 
   1. Bugfixes, as always
