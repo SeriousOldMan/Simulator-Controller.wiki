@@ -372,7 +372,6 @@ The race assistants use several values from the race settings to calculate, how 
 | Settings for *all* cars and *all* tracks | Specific setting for *Hungaroring* |
 |------------------------------------------|------------------------------------|
 | ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Session%20Database%208.jpg) | ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Session%20Database%209.jpg) |
-|------------------------------------------|------------------------------------|
 
 You can use the "Test..." button to open the "Race Settings" tool to check the resulting settings for the current selected car / track / weather combination.
 
