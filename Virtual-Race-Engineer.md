@@ -417,6 +417,19 @@ The race assistants use several values from the race settings to calculate, how 
 |------------------------------------------|------------------------------------|
 | ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Session%20Database%208.jpg) | ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Session%20Database%209.jpg) |
 
+Below you find the concrete order, in which the different combinations will be loaded. As you can see, setting values from a more concrete combination of car / track / weather will *overwrite* those from a less concrete combination.
+
+| Car      | Track    | Weather  |
+|----------|----------|----------|
+| All      | All      | All      |
+| Specific | All      | All      |
+| All      | Specific | All      |
+| All      | All      | Specific |
+| Specific | Specific | All      |
+| Specific | All      | Specific |
+| All      | Specific | Specific |
+| Specific | Specific | Specific |
+
 Important note: The value for the setting "Race Duration" is stored in seconds, although it will display in minutes in many locations. So you will have to enter 3600 for 60 minute race here. Comparable transformations may apply to other values. Therefore use the "Test..." button to open the "Race Settings" tool to check the resulting values for the current selected car / track / weather combination, after you have entered or changed any settings.
 
 The default values for all these settings may not only be used to initialize the race settings for an upcoming session, but they may also be used in the "Strategy Workbench" to provide values for many [settings for strategy simulation & planning](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#rules--settings).
