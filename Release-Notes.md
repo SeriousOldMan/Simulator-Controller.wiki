@@ -1,4 +1,4 @@
-## 4.0.0-release 03/25/22
+## 4.0.0-release 03/25/22 (planned)
 
   1. Bugfixes, as always
   2. Documentation updates, as always
