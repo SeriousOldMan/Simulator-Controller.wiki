@@ -1,4 +1,4 @@
-## 4.0.2-release 04/01/22
+## 4.0.2-release 04/01/22 (planned)
 
   1. Bugfixes, as always
   2. Documentation updates, as always
