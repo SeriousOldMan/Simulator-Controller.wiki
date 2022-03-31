@@ -116,6 +116,13 @@ The following rules apply:
   
     *original value 1*->*new value 1* [ | *original value 2*->*new value 2* | ... ]
 
+  Example:
+  
+    [Substitute: Plugins]
+	Race Spotter=raceAssistantName: Elisa->raceAssistantName: Tom
+	Race Engineer=raceAssistantName: Jona->raceAssistantName: Frank
+	Race Strategist=raceAssistantName: Khato->raceAssistantName: Mary
+
 ## Running the Configuration tool
 
 The more comprehesive configuration tool is located in the *Binaries* folder and is named *Simulator Configuration.exe*. If you start it, the following window will appear:
