@@ -3,7 +3,7 @@
   1. Bugfixes, as always
   2. Documentation updates, as always
   3. Improvements and fixes in several edge cases with required pitstops for "Strategy Workbench".
-  4. Many new presets for the ACC ptstop search images thanks to contributions from iEnki (Robert Deutsch), Manfred Gnadl and Martin Moser.
+  4. Many new presets for the ACC pitstop search images thanks to contributions from iEnki (Robert Deutsch), Manfred Gnadl and Martin Moser.
   5. Fixed broken position reporting for RaceRoom Racing Experience.
   6. A couple of minor fixes and improvements for "Race Center".
   7. Performance improvements for the Virtual Race Strategist by 20% for standings, track gap and future predictions.
