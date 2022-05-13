@@ -1,4 +1,4 @@
-## 4.1.4-release 05/13/22 (planned)
+## 4.1.4-release 05/13/22
 
   1. Bugfixes, as always
   2. Documentation updates, as always
@@ -14,7 +14,12 @@
   12. Base setups can be configured for each participating driver in "Race Center". This information is used to adjust tyre pressures, when the driver changes for the next stint. See the [new documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server#managing-driver-specific-tyre-pressures) for more information.
   13. New settings in "Session Database" to specifiy tyre pressure correction values for changes in ambient and track temperatures.
   14. Track specific fuel capacity will be saved to the session database by the Race Engineer at the end of the session, when saving settings is configured.
-  15. Additional car specific rules in "Setup Advisor".
+  15. Additional car specific rules in "Setup Advisor" for
+  
+      - Bentley Continental GT3 (2018)
+      - Lamborghini Huracan GT3 EVO
+      - Porsche 991 II GT3 R
+      - BMW M2 CS
   
   Please also take a look on the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-414) and check whether any manual updates to your local configuration might be necessary.
 
