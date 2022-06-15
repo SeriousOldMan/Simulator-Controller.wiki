@@ -194,6 +194,12 @@ The most important part is the "[Setup.Settings.Handler]" section. Here you spec
   
     Similar in behaviour to the *IntegerHandler*, but uses floating point numbers. *precision* defines, how many places after the decimal point are considered and displayed.
 
+  - **DecimalHandler(baseValue, increment, precision, minValue, maxValue)**
+  
+    Similar in behaviour to the *FloatHandler*, but uses integer numbers internally. *precision* defines, how many places after the decimal point are considered and displayed, as well as used as integer increment. Example:
+	
+	  DecimalHandler(0, 0.1, 1, -3.5, 0.1) will create a continuous range of -35 to 1 in the simulator specific setup file, where -35 equals the display value -3.5 and 1 equals the display value 1.
+
 The sections "[Setup.Settings.Units.DE]" and "[Setup.Settings.Units.EN]" and so on allow you to supply language specific unit labels for all the settings. If an entry is missing for a given setting, the label will be "Clicks" (or a corresponding translation).
 
 ### Introducing new simulators
@@ -229,5 +235,5 @@ As you can see, the approach is quite simple, since the structure of the JSON-ba
 
   1. Only *Assetto Corsa* and *Assetto Corsa Competizione* are supported at the moment, when it comes to editing, comparing and saving setup files. Other simulators might follow with future releases, but a first investigation has shown that setup file handling and - even more important - setup file format is rather cryptic and undocumented in other simulators.
   2. The implementation for *Assetto Corsa Competizione* provides a generic car model and a couple of very detailed car specifications at the moment. More will be added in the future. If you don't find your favorite car, please feel free to implement the car definition and rules files (takes a couple of minutes, see the description in the previous section). I will be happy to add your car to the package as a community contribution.
-  3. The implementation for *Assetto Corsa* currently only provides a generic car model and the settings for front and rear ride height are also not supported, until I have figured out, how to derive the right height from the internal rod length.
+  3. The implementation for *Assetto Corsa* currently only provides only a generic car model and one detailed car model as an example at the moment. Other detailed car models will be added over time. If you don't find your favorite car, please feel free to implement the car definition and rules files (takes a couple of minutes, see the description in the previous section). I will be happy to add your car to the package as a community contribution.
   4. Last but not least, specifications for specific car models are missing as well at the moment for all other simulators, only a generic car is supported here. But only those settings, which are actually available in a given simulator, are used by "Setup Advisor". 
