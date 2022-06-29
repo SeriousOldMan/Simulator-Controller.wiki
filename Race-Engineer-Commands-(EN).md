@@ -8,7 +8,7 @@ Below you will find a complete list of all voice commands recognized by Jona, th
    
 2. Phrases
 
-   A phrase is a part of a sentence or even a complete sentence. It may not contain any number of words separated by spaces, but none of the reserved characters. It may contain alternatives (either direct or referenced by name) as defined below. Examples:
+   A phrase is a part of a sentence or even a complete sentence. It may contain any number of words separated by spaces, but none of the reserved characters. It may contain alternative parts (either direct or referenced by name) as defined below. Examples:
    
 		Mary wants an icecream
 
@@ -25,7 +25,7 @@ Below you will find a complete list of all voice commands recognized by Jona, th
    
 		{ pressures, tyre pressures }
 
-   If a given list of choices is used in several phrases, a variable may be defined for it and a variable reference (the name of the choices list enclosed by **(** and **)**) may be used instead of explicit syntax. All predefined choices are listed in the section "[Choices]" of the grammar file and look like this:
+   If a given list of choices is used in several phrases, a variable may be defined for it and a variable reference (the name of the choices list enclosed by **(** and **)**) may be used instead of explicit syntax. All predefined choices are listed in the section "[Choices]" of the [grammar file](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Assistants/Grammars/Race%20Engineer.grammars.en) and look like this:
 
 		TellMe=Can you tell me, Please tell me, Tell me, Can you give me, Please give me, Give me
 
@@ -46,10 +46,15 @@ Below you will find a complete list of all voice commands recognized by Jona, th
 #### Predefined Choices
 
 TellMe=Can you tell me, Please tell me, Tell me, Can you give me, Please give me, Give me
+
 WhatAre=Tell me, Give me, What are
+
 WhatIs=Tell me, Give me, What is
+
 CanYou=Can you, Please
+
 CanWe=Can you, Can we, Please
+
 Announcements=fuel warnings, damage warnings, damage analysis, weather warnings
 
 #### Commands
