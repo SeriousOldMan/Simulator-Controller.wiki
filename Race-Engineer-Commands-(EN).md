@@ -4,7 +4,7 @@ Below you will find a complete list of all voice commands recognized by Jona, th
 
 1. Reserved characters
 
-   The characters **[**, **]**, **{**, **}**, **(**, **)** and the **,** itself are all special characters and may not be used as part of normal words.
+   The characters **[**  **]**  **{**  **}**  **(**  **)** and the  **,**  itself are all special characters and may not be used as part of normal words.
    
 2. Phrases
 
@@ -54,58 +54,58 @@ Announcements=fuel warnings, damage warnings, damage analysis, weather warnings
 
 #### Commands
 
-1. Conversation
+1.  Conversation
 
-[{Hi, Hey} %name%, %name% do you hear me, %name% I need you, Hey %name% where are you]
+	[{Hi, Hey} %name%, %name% do you hear me, %name% I need you, Hey %name% where are you]
 
-[{Yes please, Yes of course, Yes go on, Perfect go on, Go on please, Head on please, Okay let's go on}, I agree, Right]
+	[{Yes please, Yes of course, Yes go on, Perfect go on, Go on please, Head on please, Okay let's go on}, I agree, Right]
 
-[No {thank you, not now, I will call you later}, Not at the moment]
+	[No {thank you, not now, I will call you later}, Not at the moment]
 
-[(CanYou) tell me a joke, Do you have a joke for me]
+	[(CanYou) tell me a joke, Do you have a joke for me]
 
-[Shut up, Silence please, Be quiet please, I must concentrate]
+	[Shut up, Silence please, Be quiet please, I must concentrate]
 
-[Okay you can talk, I can listen {now, again}, You can talk {now, again}]
+	[Okay you can talk, I can listen {now, again}, You can talk {now, again}]
 
-[Please no more (Announcements), No more (Announcements), No more (Announcements) please]
+	[Please no more (Announcements), No more (Announcements), No more (Announcements) please]
 
-[Please give me (Announcements), Can you give me (Announcements), Can you give me (Announcements) please, Give me (Announcements), Give me (Announcements) please]
+	[Please give me (Announcements), Can you give me (Announcements), Can you give me (Announcements) please, Give me (Announcements), Give me (Announcements) please]
 
-2. Information
+2.  Information
 
-[(TellMe) the time, What time is it, What is the {current time, time}]
+	[(TellMe) the time, What time is it, What is the {current time, time}]
 
-[(WhatAre) {the tire pressures, the current tire pressures, the pressures in the tires}, (TellMe) the current pressures]
+	[(WhatAre) {the tire pressures, the current tire pressures, the pressures in the tires}, (TellMe) the current pressures]
 
-[(WhatAre) {the tire temperatures, the current tire temperatures, the temperatures at the moment}, (TellMe) {the tire temperatures, the current tire temperatures, the temperatures at the moment}]
+	[(WhatAre) {the tire temperatures, the current tire temperatures, the temperatures at the moment}, (TellMe) {the tire temperatures, the current tire temperatures, the temperatures at the moment}]
 
-[{Check, Please check} {the tire wear, the tire wear at the moment}, (TellMe) {the tire wear, the tire wear at the moment}]
+	[{Check, Please check} {the tire wear, the tire wear at the moment}, (TellMe) {the tire wear, the tire wear at the moment}]
 
-[(TellMe) the remaining laps, How many laps are remaining, How many laps are left, How many laps to go]
+	[(TellMe) the remaining laps, How many laps are remaining, How many laps are left, How many laps to go]
 
-[How much {gas, fuel} is left, How much {gas, fuel} is {left in the tank, still there}, (TellMe) the remaining {gas, fuel}, (WhatIs) the remaining {gas, fuel}]
+	[How much {gas, fuel} is left, How much {gas, fuel} is {left in the tank, still there}, (TellMe) the remaining {gas, fuel}, (WhatIs) the remaining {gas, fuel}]
 
-[What about the weather, Is rain ahead, {Any, Are} weather changes in sight, (CanYou) check the {weather, weather please}]
+	[What about the weather, Is rain ahead, {Any, Are} weather changes in sight, (CanYou) check the {weather, weather please}]
 
-3. Pitstop
+3.  Pitstop
 
-(CanWe) {plan the pitstop, create a plan for the pitstop, create a pitstop plan, come up with a pitstop plan}
+	(CanWe) {plan the pitstop, create a plan for the pitstop, create a pitstop plan, come up with a pitstop plan}
 
-(CanWe) {prepare the pitstop, let the crew prepare the pitstop, setup everything for the pitstop}
+	(CanWe) {prepare the pitstop, let the crew prepare the pitstop, setup everything for the pitstop}
 
-[(CanWe) refuel (Number) litres, We need to refuel (Number) litres]
+	[(CanWe) refuel (Number) litres, We need to refuel (Number) litres]
 
-[(CanWe) {use, switch to} wet tires, {Can we, Please} {use, switch to} dry tires]
+	[(CanWe) {use, switch to} wet tires, {Can we, Please} {use, switch to} dry tires]
 
-[(CanWe) increase {front left, front right, rear left, rear right} by (Digit) point (Digit), (Digit) point (Digit) more pressure for the {front left, front right, rear left, rear right} tire]
+	[(CanWe) increase {front left, front right, rear left, rear right} by (Digit) point (Digit), (Digit) point (Digit) more pressure for the {front left, front right, rear left, rear right} tire]
 
-[(CanWe) decrease {front left, front right, rear left, rear right} by (Digit) point (Digit), (Digit) point (Digit) less pressure for the {front left, front right, rear left, rear right} tire]
+	[(CanWe) decrease {front left, front right, rear left, rear right} by (Digit) point (Digit), (Digit) point (Digit) less pressure for the {front left, front right, rear left, rear right} tire]
 
-[(CanWe) leave the {tire pressure, pressure} unchanged, (CanWe) leave the {tire pressure, pressure} as it is, (CanWe) leave the {tire pressures, pressures} unchanged, (CanWe) {leave, keep} the {tire pressures, pressures} as they are]
+	[(CanWe) leave the {tire pressure, pressure} unchanged, (CanWe) leave the {tire pressure, pressure} as it is, (CanWe) leave the {tire pressures, pressures} unchanged, (CanWe) {leave, keep} the {tire pressures, pressures} as they are]
 
-[(CanWe) {leave, keep} the tires on the car, {Please} do not change the tires, (CanWe) {leave, keep} the tires unchanged]
+	[(CanWe) {leave, keep} the tires on the car, {Please} do not change the tires, (CanWe) {leave, keep} the tires unchanged]
 
-[(CanWe) repair the suspension, {Please} do not repair the suspension]
+	[(CanWe) repair the suspension, {Please} do not repair the suspension]
 
-[(CanWe) repair the bodywork, {Please} do not repair the bodywork]
+	[(CanWe) repair the bodywork, {Please} do not repair the bodywork]
