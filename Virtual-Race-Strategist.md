@@ -70,7 +70,7 @@ The installation procedure for Cato is the same as the [installation procedure f
 
 The same principles as [described for Jona](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#interacting-with-jona) apply here as well, since Cato is based on the same technology as Jona.
 
-#### List of all voice commands
+### List of all voice commands
 
 1. [English version](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Strategist-Commands-(EN))
 
