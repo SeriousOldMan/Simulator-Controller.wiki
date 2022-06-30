@@ -1,5 +1,7 @@
 ## 4.2.2.0-release 07/01/22 (planned)
 
+**Important**: This update includes a major reorganization of the local database, where all the telemetry data and the tyre pressures, and so on, are stored. I tested everything thoroughly, but the devil is in the details. Please make sure to make a backup copy of your [Documents]\Simulator Controller folder and put it on the side for the next few weeks.
+
   1. Bugfixes, as always
   2. Documentation updates, as always
   3. Dropped support for automatic updates prior to version 3.8.0.
@@ -21,6 +23,10 @@
   19. Updated many Assistant commands to uniformly accept "Please", "Can you" and so on.
   20. All new documentation for the Assistant commands. See the [english version](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Engineer-Commands-(EN)) and the [german version](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Engineer-Commands-(DE)) for the Race Engineer as an example.
   21. New car models for "Setup Advisor":
+      - Assetto Corsa
+        - Abarth 500 Assetto Corse
+      - Assetto Corsa Competizione
+        - Chevrolet Camaro GT4.R
   
 Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-422), there is a small cleanup task for you to do and you may have to update your Team Server.
 
