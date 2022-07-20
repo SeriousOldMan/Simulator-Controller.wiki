@@ -177,7 +177,7 @@ A special case when recording the track coordinates is *iRacing*. This simulator
 6. Calculate *dy* as *velocity(x)* * *cos(yaw)*.
 7. Set *x* as *x* + *dx*.
 8. Set *y* as *y* + *dy*.
-9. Wait one sample and go to 2. until the starting position (plus / minus a threshold) has been reached.
+9. Wait one sample and go to 2. unless the starting position (plus / minus a threshold) has been reached.
 
 As you can see, the yaw angle is the most important value in this calculation, therefore drive smoothly.
 
@@ -221,7 +221,7 @@ As you have seen above, you can select one of the available track automations as
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Track%20Automation%201.JPG)
 
-If you are using "Simulator Setup" for your configuration tasks, you can achieve the same by adding the following lines to the ["Configuration Patch.ini"}(https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#patching-the-configuration) file:
+If you are using "Simulator Setup" for your configuration tasks, you can achieve the same by adding the following lines to the ["Configuration Patch.ini"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#patching-the-configuration) file:
 
 	[Controller Functions]
 	Custom.42.Call=<^<!W
