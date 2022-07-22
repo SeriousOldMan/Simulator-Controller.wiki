@@ -112,7 +112,7 @@ As mentioned, each simulator is different. The Spotter will make as much out of 
 | Capability                | Assetto Corsa | Assetto Corsa Competizione | Automobilista 2 | iRacing | RaceRoom Racing Experience | rFactor 2 | Project CARS 2 |
 | ------------------------- | --------------| -------------------------- | --------------- | ------- | -------------------------- | --------- | -------------- |
 | Side Alert                | Yes (1)       | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            |
-| Behind Alert              | Yes           | Yes                        | Yes             | No (2)  | Yes                        | Yes       | Yes            |
+| Behind Alert              | Yes           | Yes                        | Yes             | Yes (2)  | Yes                        | Yes       | Yes            |
 | Yellow Flag               | Yes           | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            |
 | Full Course Yellow        | No            | Yes                        | No              | No      | Yes                        | Yes       | No             |
 | Sector Yellow             | No            | Yes                        | No              | No      | Yes                        | Yes       | No             |
@@ -128,13 +128,13 @@ As mentioned, each simulator is different. The Spotter will make as much out of 
 
 (1) Due to the way the data acquisition for *Assetto Corsa* works, it is possible that alerts for cars on your side will be given for the wrong side from time to time. I am working on a heuristic to prevent that.
 
-(2) The iRacing data interface does not provide any real time position information, only a flag whether there are cars on your side. So there is actually no way to safely decide, whether a car is behind you.
+(2) The iRacing data interface does not provide any real time position information, only a flag whether there are cars on your side. Therefore the decision, whether a car is behind you, is based on the track percentage value of the data interface and is therefore not as precise as in the other simulators.
 
 (3) The position and timing data provided by the UDP interface of Assetto Corsa Competizione is asynchronous by design. Therefore it might be possible, that the information provided by the Spotter does not reflect the current race situation exactly. It might be possible. for example, that you get a notification, that you now can overtake your opponent although you overtook him just a second ago.
 
 ## Track Mapping
 
-Using the positions of the cars on the track, Elisa is able to create a map of any track in any simulator (except *iRacing*, where a different method is applied, since no coordinates are available in the API). A track map consists of two files which are stored in your local database. The first file with the ".map" extension contains the meta data of the track map and all way points (typically between 1000 and 1500 points for a typical race course).
+Using the positions of the cars on the track, Elisa is able to create a map of any track in any simulator (except for *iRacing*, where a [different method](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Spotter#special-notes-about-track-mapping-in-iracing) is applied, since no coordinates are available in the API). A track map consists of two files which are stored in your local database. The first file with the ".map" extension contains the meta data of the track map and all way points (between 1000 and 1500 points for a typical race course).
 
 	[General]
 	Simulator=Assetto Corsa Competizione
@@ -159,11 +159,11 @@ Using the positions of the cars on the track, Elisa is able to create a map of a
 
 The second file, which is generated using the way points from the meta data file, is a simple image file representing the outline of the track (typical a PNG file).
 
-![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Track%20Map.JPG)
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Track%20Map.png)
 
 The track maps are recorded using a 20 Hz resolution, which is comparable to the resolution of high end GPS-based track mapping devices. Therefore the resolution of the generated maps is very good. But since the maps are created, while you are driving on a track, it may be possible that the generated map is not perfect, because you had an offtrack or even an accident. If you face such a situation, simply delete the track in question using the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#managing-the-session-database) tool and the track map will be regenerated during your next visit on this track.
 
-Track maps are used by the "Race Center" which provide a [live view](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server#data-analysis) of the current race situation. And using the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#managing-the-session-database), you can associate actions with specific locations on the track map. This actions can change settings in he current simulator by issueing keyboard commands or they can even lauch a Windows script or application, when you arrive at this location. See the section below for a detailed discussion of track automation.
+Track maps are used by the "Race Center" which provide a [live view](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Server#data-analysis) of the current race situation. And using the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#managing-the-session-database), you can associate actions with specific locations on the track map. This actions can change settings in the current simulator by issuing keyboard commands or they can even lauch a Windows script or application, when you arrive at this location. See the section below for a detailed discussion of track automation.
 
 ### Special notes about track mapping in *iRacing*
 
@@ -177,7 +177,7 @@ A special case when recording the track coordinates is *iRacing*. This simulator
 6. Calculate *dy* as *velocity(x)* * *cos(yaw)*.
 7. Set *x* as *x* + *dx*.
 8. Set *y* as *y* + *dy*.
-9. Wait one sample and go to 2. until the starting position (plus / minus a threshold) has been reached.
+9. Wait one sample and go to 2. unless the starting position (plus / minus a threshold) has been reached.
 
 As you can see, the yaw angle is the most important value in this calculation, therefore drive smoothly.
 
@@ -221,7 +221,7 @@ As you have seen above, you can select one of the available track automations as
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Track%20Automation%201.JPG)
 
-If you are using "Simulator Setup" for your configuration tasks, you can achieve the same by adding the following lines to the ["Configuration Patch.ini"}(https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#patching-the-configuration) file:
+If you are using "Simulator Setup" for your configuration tasks, you can achieve the same by adding the following lines to the ["Configuration Patch.ini"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#patching-the-configuration) file:
 
 	[Controller Functions]
 	Custom.42.Call=<^<!W
