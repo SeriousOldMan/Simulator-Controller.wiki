@@ -192,7 +192,7 @@
   - [Functions Reference](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference)
     - [Configurations](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference#configurations-functionsahk)
     - [Tray Messages](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference#tray-messages-functionsahk)
-    - [Event Messages](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference#event-messages-functionsahk)
+    - [Process Communication](*)
     - [Collection Helper](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference#collection--string-helper-functions-functionsahk)
     - [File Handling](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference#file-handling-functionsahk)
     - [Localization & Translation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference#localization--translation-functionsahk)
