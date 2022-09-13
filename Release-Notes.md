@@ -3,7 +3,7 @@
   1. Minor bugfixes, as always
   2. Documentation updates, as always
   3. "Setup Advisor" now supports setup files for modded cars.
-  4. All applications which use the Google chart library can now be run as administrator, so that the browser settings can be added to the registry. See the [corresponding documentation](*) for more details.
+  4. All applications which use the Google chart library can now be run as administrator, so that the browser settings can be added to the registry. See the [corresponding documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#additional-requirements-for-the-embedded-html-browser) for more details.
   5. "Simulator Setup" now has navigation buttons to jump to the last page and to the first page in one step.
   6. Better last lap detection in races with fixed number of laps.
   7. Race reports will now be created including the last lap for races with fixed number of laps.
