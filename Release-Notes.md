@@ -1,3 +1,22 @@
+## 4.3.3.0-release 09/23/22 (planned)
+
+  1. Minor bugfixes, as always
+  2. Documentation updates, as always
+  3. Fixed a couple of regressions in "Race Center":
+     - Fixed infinite loop in special situations when the track map was updated.
+	 - Fixed tyre compound menu on the "Pitstop" tab resetting constantly to "No tyre change".
+  4. A couple of tweaks for special cases and edge situations by the Spotter:
+     - No more warnings for cars attacking you when they are just beeing passed by you.
+	 - No more reports for lapped cars for overtaking far too early.
+	 - Fixed tactical advise for possible slipstreaming a slightly faster car approaching from behind.
+  5. Fixed volume control for voice output, when SoX is used.
+  6. New settings in the [Session Database](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#managing-the-session-database) allow to configure, whether the Assistants will be active, when a session has been joined after the second lap has been completed. See the [revised documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#racing-with-jona) for more information.
+  7. Increased precision in session end detection in ACC races
+  8. Even more new tyre compound data for *Automobilista 2*, thanks to Chris Matthews. With this, the list of cars should be complete now. 
+  9. New car models for "Setup Advisor":
+      - Assetto Corsa Competizione
+	    - Nissan GT-R Nismo GT3 (2015)
+
 ## 4.3.2.0-release 09/16/22
 
   1. Minor bugfixes, as always
