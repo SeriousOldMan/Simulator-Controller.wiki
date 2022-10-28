@@ -1,4 +1,4 @@
-## 4.4.5.0-release 10/28/22 (planned)
+## 4.4.5.0-release 10/28/22
   1. Minor bugfixes, as always
   2. Documentation updates, as always
   3. Telemetry and pressures synchronization can now be choosen separately in the "Session Database".
@@ -12,6 +12,7 @@
   11. New car models for "Setup Advisor":
       - Assetto Corsa:
 	    - Ferrari 488 GT3
+	    - Ferrari 488 GT3 Evo
 
 ## 4.4.0.0-release 10/21/22
   1. Minor bugfixes, as always
