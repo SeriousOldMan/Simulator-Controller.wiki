@@ -9,6 +9,7 @@
 #### Simulation Support
   1. Better integration with the weather forecast data of *rFactor 2*
   2. Defaults for car-specific ideal tyre pressures in the meta data
+  3. Make selection of repair settings more reliable in ACC
 
 #### Assistants
   1. Overhaul (shortening) of Assistant phrases
@@ -27,7 +28,7 @@
   1. Suppress interaction while reports are being loaded
   2. Optimization of the reports database to increase loading performance
 
-#### Tema Server
+#### Team Server
   1. Incorporate tyre pressure loss as detected by the Race Engineer (see above) into pitstop recommendations
 
 #### Plugins
