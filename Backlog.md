@@ -13,7 +13,6 @@
   1. Overhaul (shortening) of Assistant phrases
   2. Support for Full Course Yellow rules in the Assistants
   3. More (configurable) verbosity for the Spotter, for example earlier announcements of cars approaching from behind (depending on the distance of the car behind)
-  4. Information by the Spotter about track cuts and penalties issued by race control
 
 #### Setup Advisor
   1. General detection of counter steering in the telemetry analyzer
@@ -28,4 +27,3 @@
   3. Integrate WebView2 with Edge to cope with the pending shutdown of IE 11 (https://www.autohotkey.com/boards/viewtopic.php?f=83&t=79868)
   4. Port all AHK applications to AutoHotkey 2.0.2
   5. Resizeable windows or larger window sizes for the "large" applications
-  6. [Important] Migrate from .NET Core 3.1 to .NET 6.0 (https://devblogs.microsoft.com/dotnet/december-2022-updates/)
