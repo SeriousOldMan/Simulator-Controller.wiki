@@ -14,10 +14,7 @@
   2. Support for Full Course Yellow rules in the Assistants
   3. More (configurable) verbosity for the Spotter, for example earlier announcements of cars approaching from behind (depending on the distance of the car behind)
   4. Controller action and voice command to enable/disable data collection
-
-#### Race Center
-  1. Show # of pitstops and the corresponding laps of all cars
-  2. Command to transfer the currently chosen setup to the "Pitstop" tab fields.
+  5. Ability to ask how many cars are left in the race
 
 #### Setup Advisor
   1. General detection of counter steering in the telemetry analyzer
