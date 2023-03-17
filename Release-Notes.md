@@ -1,3 +1,15 @@
+## 4.6.3.1-release 03/17/23
+  1. Minor bugfixes, as always
+  2. Documentation updates, as always
+  3. Improved detection of retired cars in "Race Reports" and "Race Center".
+  4. Improved display of pitstops in "Race Center".
+  5. Fixed a bug in audio routing where a route was forgotten when an Assistant restarted.
+  6. Fixed german grammars for Spotter and Strategist.
+  7. Fixed the Spotter announcing a 0 time penalty in *Assetto Corsa Competizione*.
+  8. New car models for "Setup Advisor":
+      - Assetto Corsa:
+	    - Lamborghini Aventador SV
+
 ## 4.6.3.0-release 03/10/23
   1. Minor bugfixes, as always
   2. Documentation updates, as always
@@ -18,6 +30,8 @@
   17. New car models for "Setup Advisor":
       - Assetto Corsa:
 	    - Audi TT Cup
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-463), when you are using a Stream Deck, or when you want to use the new audio routing capabilities for your streaming setup.
   
 ## 4.6.2.0-release 03/03/23
   1. Minor bugfixes, as always
