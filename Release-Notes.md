@@ -1,4 +1,4 @@
-## 5.0.0.0-beta 03/21/23 (planned)
+## 5.0.0.0-beta 03/21/23
   **IMPORTANT**: This release is based on a complete rewrite of the suite for a new version of the underlying programming language. Although testing has been intense, there still might be a couple of bugs lurking here and there. Therefore be sure to **make a backup copy of the "Simulator Controller" folder in your "Documents" folder**, before using this version. If you encounter problems, be sure to report them including a ZIP of the "[Documents]\Simulator Controller\Logs" folder and go back to the last stable build, which can be downloaded from the GitHub page.
 
   1. Minor bugfixes, as always
@@ -16,7 +16,7 @@
   13. Introduced support for the new Stream Deck Plus Layout.
   14. Copy menu for tyre pressures in "Race Center" now includes the initial setup from race start.
   15. Reduced # of incorrect warnings and announcements for the Race Assistants after a pitstop with driver swap.
-  16. Updated the car meta data fpr *RaceRoom Racing Experience* to the latest version.
+  16. Updated the car meta data for *RaceRoom Racing Experience* to the latest version.
   17. Updated car and track meta data for *Assetto Corsa Competizione* 1.9, incl. new default for target tyre pressures.
   18. [Developer] Renamed configuration map functions to [Multi Map](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Functions-Reference#multi-maps-multimapahk) functions.
   19. [Developer] Introduced a couple of [specialized Array and Map](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#collections-classes) subtypes, which supports failure safe handling of unset elements.
