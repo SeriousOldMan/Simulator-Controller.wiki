@@ -97,7 +97,7 @@ The following settings are only available, if you have selected the correspondin
 1. *Assetto Corsa*
 
 | Category   | Setting                                  | Type    | Default                         | Description  |
-|------------|------------------------------------------|---------|---------------------------------|------------------------------------|--------------|
+|------------|------------------------------------------|---------|---------------------------------|--------------|
 | Pitstop    | Key Delay                                | Integer | 20                              | The time in ms to wait between each virtual key press, when controlling the pitstop dialog of *Assetto Corsa*. Increase this, if your computer can't keep up with the speed of the virtual input. |
 | Pitstop    | # Car Specific Settings                  | Integer | 0                               | Some cars of *Assetto Corsa* provide car specific settings, which can be changed during pitstop. You can specify them using this setting, so that the setting navigation for these cars is correct. Only necessary for cars not already known in the meta data set for *Assetto Corsa* in Simulator Controller. |
 | Pitstop    | Minimum Pressure Front Left              | Integer | 15                              | Minimum pressure for the front left tyre allowed for a given car in *Assetto Corsa*. Only necessary for cars not already known in the meta data set for *Assetto Corsa* in Simulator Controller. |
@@ -108,12 +108,12 @@ The following settings are only available, if you have selected the correspondin
 2. *Assetto Corsa Competizione*
 
 | Category   | Setting                                  | Type    | Default                         | Description  |
-|------------|------------------------------------------|---------|---------------------------------|------------------------------------|--------------|
+|------------|------------------------------------------|---------|---------------------------------|--------------|
 | Pitstop    | Key Delay                                | Integer | 20                              | The time in ms to wait between each virtual key press, when controlling the pitstop dialog of *Assetto Corsa Competizione*. Increase this, if your computer can't keep up with the speed of the virtual input. |
 | Pitstop    | Image Search                             | Boolean | False                           | If *True*, the [image search method](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#important-preparation-for-the-pitstop-mfd-handling) is used, when controlling the Pitstop MFD of *Assetto Corsa Competizione*. If you enable this, because the default option walk disturbs you while driving, you have to provide the search images as described in the [documentation] for the ["ACC" plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-acc). |
 
 3. *Automobilista 2*, *Project Cars 2*, *iRacing* and *RaceRoom Racing Experience*
 
 | Category   | Setting                                  | Type    | Default                         | Description  |
-|------------|------------------------------------------|---------|---------------------------------|------------------------------------|--------------|
+|------------|------------------------------------------|---------|---------------------------------|--------------|
 | Pitstop    | Key Delay                                | Integer | 20                              | The time in ms to wait between each virtual key press, when controlling the pitstop settings of the simulator. Increase this, if your computer can't keep up with the speed of the virtual input. |
