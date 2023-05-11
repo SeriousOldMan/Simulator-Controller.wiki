@@ -179,6 +179,10 @@ First you have to identify the default audio input device, which should be activ
 After defining the default input device, you can configure the voice input devices for all Simulator Controller dialog partners, first and foremost the Race Assistants. A special listener is the *Activation* object, which listens to the activation phrases, as you might expect. Typically you will use here the same input device here, you use to talk to the Assistants. Additionally, if you are using voice commands to trigger actions in Simulator Controller, for example switching between track automations, you can also set the input audio device for the *Controller* object as well.
  
 Similar to the output settings shown above, you only have to enter those audio devices, which differ from the default audio device. Please note, that changing the input audio device is only supported when the additional software [NirCmd](https://www.nirsoft.net/utils/nircmd.html) is installed and configured.
+
+## Keyboard shortcuts & modifiers
+
+Many applications of Simulator Controller provide modifier keys for several functions. You can find a list of all modifiers and their functionalities [here](*).
    
 ## Monitoring health and activities
 
