@@ -144,6 +144,21 @@ Good to know: As said, you can run "Simulator Setup" as often as necessary. Duri
 
 Replace *X* with the number of the page you want to jump to on startup.
 
+### Locating Simulators and Applications
+
+"Simulator Setup" scans various locations to auto detect the installed games and other applications which might be useful. However, sometimes it might be necessary to locate a software manually, especially, if this software has been installed in an uncommon location. You can use the "Locate..." button to manually identify the desired software in this case. For simulation games, this file must be a special one, which identifies the given software. Please consult the following table:
+
+| Simulator                   | File             | Comments                                        |
+|-----------------------------|------------------|-------------------------------------------------|
+| Assetto Corsa               | AssettoCorsa.exe |                                                 |
+| Assetto Corsa  Competizione | acc.exe          |                                                 |
+| rFactor 2                   | rFactor2.exe     |                                                 |
+| RaceRoom Racing Experience  | RRRE.exe         |                                                 |
+| iRacing                     | iRacingUI.exe    | This file is located in a subfolder named "ui". |
+| Automobilista 2             | AMS2.exe         |                                                 |
+| Project Cars 2              | pcars2avx.exe    |                                                 |
+| Rennsport                   | Rennsport.exe    |                                                 |
+
 ### Presets & Special Configurations
 
 "Simulator Setup" provides a selection of presets for otherwise time-consuming configuration steps. These are mostly pre-configured layouts for Button Boxes and Stream Decks. Even if you do not find your particular layout here, it might be even helpful to start with one of these preconfigured layouts instead of starting from scratch. Simply select the one that fits best.
