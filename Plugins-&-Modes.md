@@ -378,7 +378,8 @@ Please see the following table for available information commands.
 | LapsRemaining | Cato will give you the number of laps still to drive. The number of remaining laps is determined by the remaining stint, session or driver time, but of course is also limited by the remaining fuel. |
 | Weather | You will get information about the current and upcoming weather. |
 | Position | Cato will tell you your current position. |
-| LapTimes | You will be given information about your average lap time and those of your direct opponents. |
+| LapTime | You will be given information about your last lap time. |
+| LapTimes | You will be given information about your last lap time and those of your direct opponents. |
 | ActiveCars | Cato will give you information about the number of cars in the session. In a multi-class or multi-category session additional information will be given on the number of cars in your own class as well. |
 | GapToAhead [Standings, Track] | Cato will tell you the gap in seconds to the car one position ahead of you or to the car directly in front of you. If you don't supply *Standings* or *Track*, it will default to *Standings*. Please note, that for compatibility reasons, *GapToFront* is supported as well. |
 | GapToBehind [Standings, Track] | Cato will tell you the gap in seconds to the car one position behind you or to the car directly behind you. If you don't supply *Standings* or *Track*, it will default to *Standings*. |
@@ -444,7 +445,8 @@ Please see the following table for available information commands.
 | ------ | ------ |
 | Time | You will be told the current time of your local computer. |
 | Position | Elisa will tell you your current position. |
-| LapTimes | You will be given information about your average lap time and those of your direct opponents. |
+| LapTime | You will be given information about your last lap time. |
+| LapTimes | You will be given information about your last lap time and those of your direct opponents. |
 | ActiveCars | Elisa will give you information about the number of cars in the session. In a multi-class or multi-category session additional information will be given on the number of cars in your own class as well. |
 | GapToAhead [Standings, Track] | Elisa will tell you the gap in seconds to the car one position ahead of you or to the car directly in front of you. If you don't supply *Standings* or *Track*, it will default to *Standings*. |
 | GapToBehind [Standings, Track] | Elisa will tell you the gap in seconds to the car one position behind you or to the car directly behind you. If you don't supply *Standings* or *Track*, it will default to *Standings*. |
@@ -1221,55 +1223,79 @@ If no argument for *stateFile* is provided, the state info will be put in a file
 The content of the JSON file looks like this (depending on the current situation, of course):
 
 	{
+		"Assistants": {
+			"Mode": "Team",
+			"Race Engineer": {
+				"Muted": false,
+				"State": "Active"
+			},
+			"Race Spotter": {
+				"Muted": false,
+				"State": "Active"
+			},
+			"Race Strategist": {
+				"Muted": false,
+				"State": "Active"
+			},
+			"Session": "Race"
+		},
+		"Automation": {
+			"Automation": "Dry",
+			"Car": "McLaren 720S GT3",
+			"Session": "Race",
+			"Simulator": "Assetto Corsa Competizione",
+			"State": "Active"
+		},
 		"Brakes": {
 			"Temperatures": [
-				"199.6",
-				"197.6",
-				"339.9",
-				"337.0"
+				199.6,
+				197.6,
+				339.9,
+				337.0
 			],
 			"Wear": [
-				"2",
-				"2",
-				"3",
-				"3"
+				2,
+				2,
+				3,
+				3
 			]
 		},
 		"Conditions": {
-			"AirTemperature": "24.9",
+			"AirTemperature": 24.9,
 			"Grip": "Optimum",
-			"TrackTemperature": "31.4",
+			"TrackTemperature": 31.4,
 			"Weather": "Dry",
 			"Weather10Min": "Dry",
 			"Weather30Min": "Dry"
 		},
 		"Duration": {
 			"Format": "Time",
-			"SessionLapsLeft": "24",
+			"SessionLapsLeft": 24,
 			"SessionTimeLeft": "54:53,0",
-			"StintLapsLeft": "9",
+			"StintLapsLeft": 9,
 			"StintTimeLeft": "54:53,0"
 		},
 		"Fuel": {
-			"AvgConsumption": "4.1",
-			"LastConsumption": "4.1",
-			"RemainingFuel": "36.9",
+			"AvgConsumption": 4.1,
+			"LastConsumption": 4.1,
+			"RemainingFuel": 36.9,
 			"RemainingLaps": 9
 		},
 		"Pitstop": {
-			"Fuel": "68.0",
+			"State": "Planned",
+			"Fuel": 68.0,
 			"Lap": null,
 			"Number": 1,
 			"Prepared": 0,
 			"Repairs": "-",
 			"TyreCompound": "Dry (Black)",
 			"TyrePressures": [
-				"25.2",
-				"25.2",
-				"24.4",
-				"24.3"
+				25.2,
+				25.2,
+				24.4,
+				24.3
 			],
-			"TyreSet": "2"
+			"TyreSet": 2
 		},
 		"Session": {
 			"Car": "McLaren 720S GT3",
@@ -1281,18 +1307,18 @@ The content of the JSON file looks like this (depending on the current situation
 			"Ahead": null,
 			"Behind": {
 				"Delta": "-0:02,1",
-				"InPit": 0,
+				"InPit": false,
 				"LapTime": "2:21,3",
-				"Laps": "2",
-				"Nr": "109"
+				"Laps": 2,
+				"Nr": 109
 			},
 			"ClassPosition": 1,
 			"Focus": {
 				"Delta": "-0:15,9",
-				"InPit": 0,
+				"InPit": false,
 				"LapTime": "2:24,3",
-				"Laps": "2",
-				"Nr": "15"
+				"Laps": 2,
+				"Nr": 15
 			},
 			"Leader": null,
 			"OverallPosition": 1,
@@ -1302,29 +1328,49 @@ The content of the JSON file looks like this (depending on the current situation
 			"BestTime": null,
 			"Driver": "Oliver Juwig (OJU)",
 			"Lap": 3,
-			"Laps": "2",
+			"Laps": 2,
 			"LastTime": "2:21,3",
 			"Position": 1
 		},
 		"Strategy": {
-			"Fuel": "12.0",
-			"Lap": "10",
-			"PlannedPitstops": "2",
+			"State": "Active",
+			"Fuel": 12.0,
+			"Lap": 10,
+			"PlannedPitstops": 2,
 			"RemainingPitstops": 2,
-			"TyreCompound": "Dry (Black)"
+			"TyreCompound": "Dry (Black)",
+			"Pitstops": [
+				{
+					"Nr": 1,
+					"Fuel": 12.0,
+					"TyreCompound": "Dry (Black)"
+				},
+				{
+					"Nr": 2,
+					"Fuel": 0.0,
+					"TyreCompound": null
+				}
+			]
+		},
+		"TeamServer": {
+			"Driver": "Oliver Juwig",
+			"Server": "https:\/\/vgr-teamserver.azurewebsites.net",
+			"Session": "24H Spa",
+			"Team": "VGR (EOS)",
+			"Token": "xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb"
 		},
 		"Tyres": {
 			"Pressures": [
-				"26.4",
-				"26.4",
-				"26.7",
-				"26.5"
+				26.4,
+				26.4,
+				26.7,
+				26.5
 			],
 			"Temperatures": [
-				"80.6",
-				"80.6",
-				"91.7",
-				"91.1"
+				80.6,
+				80.6,
+				91.7,
+				91.1
 			],
 			"Wear": [
 				null,
