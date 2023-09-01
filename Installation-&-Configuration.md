@@ -74,7 +74,7 @@ Several components of Simulator Controller are based on low level language runti
   
   [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48)
   
-For your convience, you can find these installers also in the *Utilities\3rd Party\Windows Runtimes* folder.
+For your convience, you can find these installers also in the *Utilities\3rd Party\Windows Runtimes* folder. These runtimes will be automatically installed by the quick setup method of "Simulator Setup".
 
 ## Installing additional components
 
@@ -118,6 +118,12 @@ The initial configuration after the first installation is handled by the tool *S
 
 This tool is self-explanatory to a great extent, so you don't have to read the remaining documentation, before you start your initial installation & configuration process. And you can repeat the installation & configuration process with *Simulator Setup* as many times as you want, since the tool will retain your work between sessions. The current state of the installation & configuration process is stored in the folder *Simulator Controller\Setup* in your *Documents* folder, if you want to make a backup of your currently chosen settings and options.
 
+When you start "Simulator Setup" for the first time, you may create a so called basic configuration, which gives you the opportunity to create a simple, but working configuration with just a few choices. This configuration will support the installed simulators and will activate at least one Race Assistant together with voice control. No configuration support is given for your Button Boxes and Stream Decks, but you can add them anytime later.
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Quick%20Start%204.JPG)
+   
+The details of this basic configuration are discussed in the [quick start guide](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Quick-Start-Guide). However, you don't need to stop at the basic configuration. You can go on and go through all the remaining pages of "Simulator Setup" to create a full-blown configuration at the first run.
+
 If you ever have the need to start with an empty, fresh configuration, you can do this either by deleting the *Simulator Controller\Setup* folder or you can hold the Shift and Control key down, while starting *Simulator Setup*. You will be asked, if you want to ignore all the saved settings and options.
 
 Additionally, since the configuration files will only be created in the last step the process, you can experiment with the settings & options until you are satisfied with your choices. Doing this, you will learn a lot about the functionalities of Simulator Controller. If you decide to generate a new configuration in the last step of the installation & configuration step, backup files of all changed configurartion files (named *.bak) will be created automatically, so you can always rescue your current configuration, if something goes wrong.
@@ -150,7 +156,7 @@ Replace *X* with the number of the page you want to jump to on startup.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Setup%203.JPG)
 
-You will also find a couple of packages in the list of available presets for the so called search images, which are used by Simulator Controller to *understand* the state and available option in the Pitstop MFDs of *Assetto Corsa Competizione* and *RaceRoom Racing Experience*. Detailed instructions for these search images can be found in the documentation for the [*Assetto Corsa Competizione* plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#important-preparation-for-the-pitstop-mfd-handling) and for the [*RaceRoom Racing Experience* plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#important-preparation-for-the-pitstop-mfd-handling-1). The same applies here: If you don't find your specific language and/or screen resolution here, start with one which fits best and apply your changes afterwards.
+You will also find a couple of packages in the list of available presets for the so called search images, which are used by Simulator Controller to *understand* the state and available option in the Pitstop MFD *RaceRoom Racing Experience*. Detailed instructions for these search images can be found in the documentation for the [*RaceRoom Racing Experience* plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#important-preparation-for-the-pitstop-mfd-handling-1). The same applies here: If you don't find your specific language and/or screen resolution here, start with one which fits best and apply your changes afterwards.
 
 And last but not least, some very special configuration options are provided that cannot otherwise be created using the Setup Wizard. Although you can use "Simulator Configuration", the low level configuration tool, to achieve the same results, it requires a lot of knowledge about the inner workings of Simulator Controller.
 
@@ -284,6 +290,8 @@ You must been registered for the Azure Cloud Services (see https://azure.microso
 Please note, that although you must supply a credit card when registering, according to Microsoft you won't be charged a single cent, unless you give explicit consent for a specific resource. Regarding the Speech API resource, up to 500.000 characters of Text-to-Speech conversion are free per month in the regions "US, East", "Asia, South-East" and "Europe, West". I am quite sure, that you will never reach this limit, unless you are doing 24 h races seven times a week for the whole month, so give it a try...
 
 After choosing the speech synthesis method, you can choose the concrete voice to be used for voice synthesis. Be careful, a mismatch between chosen language and the selected voice generator will give you very funny results. Generally, I recommend to use the "Automatic" setting and let Simulator Controller decide which is the best voice for your current selected language. If more than one voice is available for your chosen language, each time one is selected randomly, thereby providing some variety. For voice output you can set the volume, the pitch and the speed (rate) using the three corresponding sliders.
+
+Good to know: You can use the *Play* button to the left of the voice drop down menu to prelisten the selected voice incl. the current settings of the vocalics and the SoX-based sound post-processing.
 
 Very similar, you define which recognition engine should be used. I recommend to start with the so called Desktop engine, which is built into Windows and needs no installation. If you can't provide the required audio quality and have a lot of recognition errors, please install the Windows Server recognition engine as described above and select this engine. After selecting the desired recognizer, you can also choose here the language specific recognition engine. I recommend to leave the setting in "Automatic" here as well. You can use the speech to text capabilities of the Azure Cognitive Services cloud here, very similar to the speech synthetization described above. According to Microsoft, 5 hours of speech to text conversion is free per month. I stronlgy recommend using this service only, when you also have configured *Push to Talk* (see below), otherwise, your microphone will always be open and the 5 hours will depleted quite fast. Please note, that choosing "Automatic" for the specific recognizer engine might not be a great idea here, when several engines with different dialect support are available for a given language. So please choose the engine, which fits your language and culture best.
 
@@ -638,7 +646,11 @@ The configuration file for Stream Deck controller is to some extent similar to t
 	Stream Deck Mini.Button.11.Label=Select\nMode
 	Stream Deck Mini.Button.11.Mode=IconAndLabel
 
-To connect your Stream Deck(s) with Simulator Controller, you must install the special Stream Deck plugin, which is supplied in the *Utilities\Plugins* folder, which is located in the installation directory of Simulator Controller. Copy the complete folder *de.thebigo.simulatorcontroller.sdplugin* to *%appdata%\Elgato\StreamDeck\Plugins* and restart the Stream Deck software. Then create a profile using the special action *Controller Function* supplied by this Stream Deck plugin. It is important that you leave the title of the action blank and set the *Function* to the desired controller function, for example "Buttton.1".
+To connect your Stream Deck(s) with Simulator Controller, you must install the special Stream Deck plugin, which is supplied in the *Utilities\Plugins* folder, which is located in the installation directory of Simulator Controller. Copy the complete folder *de.thebigo.simulatorcontroller.sdplugin* to *%appdata%\Elgato\StreamDeck\Plugins* and restart the Stream Deck software.
+
+Important: If you have used the quick setup method of "Simulator Setup", the plugin might already have been installed.
+
+After you have installed and activated the plugin, create a profile using the special action *Controller Function* supplied by this Stream Deck plugin. It is important that you leave the title of the action blank and set the *Function* to the desired controller function, for example "Buttton.1".
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Stream%20Deck%20Action.JPG)
 

@@ -361,6 +361,15 @@ Similar as for Jona, you can use the following parameters to trigger some of Cat
 	
 All these command actions will be bound to the plugin itself, thereby are available all the time, and only unary functions are supported here. By using these actions, you will be able to use Cato with voice output, but no voice control, thereby getting most of the support from Cato, but you have to use an *oldschool* interface to control the strategist actions. To *answer* "Yes" to one of the questions of Cato, you must supply a controller function, for example a push button function, to the *Accept* parameter and for "No", you must use the *Reject* parameter. A little bit different is the *Call* action. This action will activate Cato and will make it the active listening dialog partner for voice control by the push of a button. This is similar to issuing the "Hey Cato" activation command. Last but not least, you can use *Mute* and *Unmute*, when you temporarely want to deactivate voice ouput for Cato.
 
+These additional commands are available:
+
+| Command | Description |
+| ------ | ------ |
+| StrategyCancel | Cancels the current strategy. Cato will not have any strategy information from now on. |
+| StrategyRecommend | Cato will try to update the currently active strategy according to the current situation. Very useful after an unplanned pitstop or a sudden weather change. |
+| FCYRecommend | This command can be triggered, when the track is under Full Course Yellow with pitstops allowed. Cato  |
+| PitstopRecommend | Cato will try to determine the best possible lap for the next pitstop. Possible undercuts will be taken into account as well as the traffic situation after the pitstop. |
+
 Furthermore, you can request a lot of information from Cato about the current race situation. Thefore, you can supply the *InformationRequest* parameter multiple times.
 
 Example:
@@ -385,11 +394,14 @@ Please see the following table for available information commands.
 | GapToAhead [Standings, Track] | Cato will tell you the gap in seconds to the car one position ahead of you or to the car directly in front of you. If you don't supply *Standings* or *Track*, it will default to *Standings*. Please note, that for compatibility reasons, *GapToFront* is supported as well. |
 | GapToBehind [Standings, Track] | Cato will tell you the gap in seconds to the car one position behind you or to the car directly behind you. If you don't supply *Standings* or *Track*, it will default to *Standings*. |
 | GapToLeader | Cato will tell you the gap in seconds to the leading car. |
+| DriverNameAhead | The Strategist will tell you the driver name of the car ahead of you. |
+| DriverNameBehind | The Strategist will tell you the driver name of the car behind of you. |
+| CarClassAhead | The Strategist will tell you the class of the car ahead of you. |
+| CarClassBehind | The Strategist will tell you the class of the car behind of you. |
+| CarCupAhead | The Strategist will tell you the cup category of the car ahead of you. |
+| CarCupBehind | The Strategist will tell you the cup category of the car behind of you. |
 | StrategyOverview | As the name says, you will get a complete overview of the race strategy, as long as one has been defined in the "Strategy Workbench" and has been exported to be used in this session. |
 | NextPitstop | Cato tells you the lap, where the next pitstop according to the strategy has been planned. |
-| StrategyCancel | Cancels the current strategy. Cato will not have any strategy information from now on. |
-| StrategyRecommend | Cato will try to update the currently active strategy according to the current situation. Very useful after an unplanned pitstop or a sudden weather change. |
-| PitstopRecommend | Cato will try to determine the best possible lap for the next pitstop. Possible undercuts will be taken into account as well as the traffic situation after the pitstop. |
 
 Note: All these commands are also available in most of the simulation plugins, either in the "Pitstop" mode or in the "Assistant" mode, depending on the configuration parameters.
 
@@ -452,6 +464,12 @@ Please see the following table for available information commands.
 | GapToAhead [Standings, Track] | Elisa will tell you the gap in seconds to the car one position ahead of you or to the car directly in front of you. If you don't supply *Standings* or *Track*, it will default to *Standings*. |
 | GapToBehind [Standings, Track] | Elisa will tell you the gap in seconds to the car one position behind you or to the car directly behind you. If you don't supply *Standings* or *Track*, it will default to *Standings*. |
 | GapToLeader | Elisa will tell you the gap in seconds to the leading car. |
+| DriverNameAhead | The Spotter will tell you the driver name of the car ahead of you. |
+| DriverNameBehind | The Spotter will tell you the driver name of the car behind of you. |
+| CarClassAhead | The Spotter will tell you the class of the car ahead of you. |
+| CarClassBehind | The Spotter will tell you the class of the car behind of you. |
+| CarCupAhead | The Spotter will tell you the cup category of the car ahead of you. |
+| CarCupBehind | The Spotter will tell you the cup category of the car behind of you. |
 
 Note: All these commands are also available in most of the simulation plugins, either in the "Pitstop" mode or in the "Assistant" mode, depending on the configuration parameters.
 
@@ -578,7 +596,7 @@ Note: For convinience, all commands available for the *assistantCommands* parame
 
 Simulator Controller must *understand* the current choices and the available settings in the Pitstop MFD, before any changes can be made automatically. There are two different methods available for this task:
 
-  1. The first method does not need any special preparation from your side. It uses a kind of fuzzy option walk, where the cursor in the Pitstop MFD jumpy wildly around and it looks like that the settings are changed randomly. But in the end, everything will be dialed as expected. The *learned* structure will be kept in memory for the next 60 seconds, plenty of time for all changes using your Button Box or by the Race Engineer. After this period, the *learning* walk will happen again, since it might be possible, that you changed something in between without the *knowledge* of Simulator Controller. This method is used by default from now on, but you might take a look at the second method below.
+  1. The first method does not need any special preparation from your side. It uses a kind of fuzzy option walk, where the cursor in the Pitstop MFD jumps wildly around and it looks like that the settings are changed randomly. But in the end, everything will be dialed as expected. The *learned* structure will be kept in memory for the next 60 seconds, plenty of time for all changes using your Button Box or by the Race Engineer. After this period, the *learning* walk will happen again, since it might be possible, that you changed something in between without the *knowledge* of Simulator Controller. This method is used by default from now on, but you might take a look at the second method below.
   
   It is possible in very rare situations or when you have accidently interfered using the keyboard yourself, while the option walk is running, that the search for the current pitstop settings get stucked in an endless loop. Press and hold Control in this case will restart the process.
   
@@ -590,8 +608,6 @@ Simulator Controller must *understand* the current choices and the available set
 
      These pictures are located in the *Resources\Screen Images\ACC folder* in the installation folder of Simulator Controller. They have been taken from a Full HD triple screen setup (5760 * 1080) using the English language setting in *Assetto Corsa Competizione*. If you are running a different resolution or, even more important, are using a different language, the search for these pictures will fail. But there is help, since you can provide your own pictures by placing your own ones with identical names in the *Simulator Controller\Screen Images\ACC* folder in your user *Documents* folder. Use the Snipping Tool of Windows to create all the necessary pictures, it will only take a few minutes. It is important, that you choose identical names as the originals for your versions of the picture files. While testing your images, you will find information about the images found (or not found) in the "Simulator Controller Logs.txt" file located in the *Logs* folder in your user *Documents* folder. If you set the log level to "Information" in the configuration (see [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-general) on how to do this), you will even get more information in the logs.
 	 
-	 There are a couple of presets with predefined pictures for different screen setups and resolutions available in ["Simulator Setup"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#presets--special-configurations), but if they will work in your specific configuration must be tested.
-
      Note: You may use the Windows print screen command to generate a full screen picture of the ACC window and then open this screenshot with "Paint" and grab the pictures using the Snipping Tool. But you will introduce the double amount of compression artefacts into the pictures, since JPG does not use a losslesss compression. This may lead to recognition errors. The preferred method is to switch between the Snipping Tool and ACC back and forth using Alt-Tab and take the pictures single by single.
 
      Hint: The "Select Driver" option might only be available in special multiuser server setups or custom single user races, whereas the "Strategy" option is available in almost every session.
