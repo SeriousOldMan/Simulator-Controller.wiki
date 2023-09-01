@@ -30,7 +30,7 @@
       - New voice command for the [Race Strategist](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Strategist-Commands-(EN)) and [Race Spotter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Spotter-Commands-(EN)): "Can you tell me the cup category of the car ahead / behind?"
 	  - Corresponding information request actions "CarCupAhead" and "CarCupBehind" for ["Race Strategist"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) and ["Race Spotter"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-spotter) plugins.
 	  - New icons for the Stream Deck icon set for above actions.
-  13 *Reactivated* proper handling of improper formed voice commands.
+  13. *Reactivated* proper handling of improper formed voice commands.
   14. Small performance improvement for voice commands, since grammars are now pre-compiled in the background.
   15. The threshold values for the Sorenson-Dice algorithm, which is used to compare spoken commands against the registered command syntax, can now be configured in the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Configuration). This allows you to tune, how exact your commands must follow the predefined syntax and it can also be used in cases, where a wrong command is detected, which can happen when two commands are quite similar.
   16. New test mode in the voice configuration let you now test your changes to pitch, speed or distortion in place.
