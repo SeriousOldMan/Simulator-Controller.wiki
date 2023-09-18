@@ -1,4 +1,4 @@
-## 5.3.1.0-release 09/20/23 (planned)
+## 5.3.1.0-release 09/22/23 (planned)
   1. Minor bugfixes, as always
   2. Documentation updates here and there, as always
   3. Fixed a bug in "Session Database", where the list of settings were not updated correctly, when a new setting was added.
