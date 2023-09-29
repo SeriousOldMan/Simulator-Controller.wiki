@@ -1,4 +1,4 @@
-## 5.3.2.0-release 09/29/23 (planned)
+## 5.3.2.0-release 09/29/23
   1. Minor bugfixes, as always
   2. Documentation updates here and there, as always
   3. A significant performance improvement has been achieved for the ACC Pitstop MFD handling.
@@ -10,6 +10,8 @@
   9. New car models for "Setup Workbench":
      - Assetto Corsa
        - Shelby Cobra 427 S/C
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-532), because you may want to check the definition of tyre set handling for *Assetto Corsa Competizione*.
 
 ## 5.3.1.2-release 09/26/23
   1. Fixed a critical bug which creates an infinite loop during pitstop setup by the Engineer, when wrong tyre sets had been configured in the "Race Settings".
