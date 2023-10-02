@@ -100,7 +100,7 @@ Thanks to the intensive collaboration between OpenAI and Microsoft, many OpenAI 
 
 The alternative, GPT4ALL, can be downloaded from the corresponding [website](https://gpt4all.io/index.html). Install it on your PC and enable the API server in the settings. Additionally you will have to download and install one or more models, which can be done from inside the application window. At the time of this writing, the model *Wizard 1.1* ("wizardlm-13b-v1.1-superhot-8k.ggmlv3.q4_0.bin") is a very good allround model.
 
-Important: If you have issues establishing a connection to the local GPT4All HTTP server, take a look at this [article on GitHub](https://github.com/nomic-ai/gpt4all/issues/934).
+IMPORTANT: At the time of this writing, the REST API of GPT4All is under heavy development and cannot be considered final or even stable. If you have issues establishing a connection to the local GPT4All HTTP server, take a look at this [article on GitHub](https://github.com/nomic-ai/gpt4all/issues/934).
 
 ### Configuration
 
