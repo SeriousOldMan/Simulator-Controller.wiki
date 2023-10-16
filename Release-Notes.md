@@ -1,4 +1,4 @@
-## 5.4.1.1-release 10/16/23
+## 5.4.1.2-release 10/16/23
   1. Fixed a **critical** bug for *Assetto Corsa* which refuses to work after a fresh installation.
 
 ## 5.4.1.1-release 10/15/23
