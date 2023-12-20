@@ -1,3 +1,12 @@
+## 5.5.1.2-release 12/22/23 (planned)
+  1. Minor bugfixes, as always
+  2. Documentation updates here and there, as always
+  3. Fixed incorrect information given by the Strategist, when no valid strategy can be computed in autonomous mode.
+  4. Fixed a couple of permission errors when accessing the installation and update download repository in the Amazon cloud.
+  5. Controller binding artefacts are now handled correctly for controllers that have been removed from the configuration.
+  6. Introduced special handling for errors raised during application startup.
+  7. Fixed handling of unknown tyre compound for any simulator. Unknown tyre compounds are now mapped always to "Dry (Black)".
+
 ## 5.5.1.1-release 12/19/23
   1. Fixed a critical bug in the telemetry providers for rFactor 2.
 
