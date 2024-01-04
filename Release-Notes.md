@@ -16,16 +16,19 @@
   15. The memory of the Driving Coach is not cleared any longer after the end of a session, so that ou can talk about our recent race after crossing the finish line, for example.
   16. New version of the Team Server with some internal changes. If you are running your onw Team Server, you have to redeploy it.
   17. Added support for new AI driver swap in Automobilista 2.
-  18. [Developer only] Information about the active startup profile has been added to the "Session State.json" file.
-  19. [Developer only] Information about the pitstop forecast has been added to the "Session State.json" file.
-  20. [Internal] Migrated to AHK version 2.0.11.
-  21. [Internal] The copyright information has been updated to 2024 in all parts of the software.
-  22. New car models for "Setup Workbench":
+  18. Optimized keyboard navigation in list views.
+  19. All dialog boxes like alerts, file selectors, and so on, now fully shield their underlying windows against user interaction.
+  20. [Developer only] Information about the active startup profile has been added to the "Session State.json" file.
+  21. [Developer only] Information about the pitstop forecast has been added to the "Session State.json" file.
+  22. [Developer Only] The new function *withBlockedWindows* allows you to execute a function with all open windows blocked against interaction.
+  23. [Internal] Migrated to AHK version 2.0.11.
+  24. [Internal] The copyright information has been updated to 2024 in all parts of the software.
+  25. New car models for "Setup Workbench":
       - Assetto Corsa
         - BMW M3 E30 (fixed)
 		- McLaren F1 GTR
 
-Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-552), since a couple of presets were deprecated.
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-552), since a couple of presets were deprecated, but also, if you are running your own Team Server.
 
 ## 5.5.1.2-release 12/22/23
   1. Minor bugfixes, as always
