@@ -2,14 +2,15 @@
   1. Minor bugfixes, as always
   2. Documentation updates here and there, as always
   3. Fixed crash in "Simulator Configuration" when the internal voice synthesizer of Windows is not available.
-  4. Fixed refule rule not initializing correctly from a loaded strategy in "Strategy Workbench".
+  4. Fixed refuel rule not initializing correctly from a loaded strategy in "Strategy Workbench".
   5. Fixed a bug for Race Engineer, who didn't ask to save the pressures at the end of a session with a pitstop without a tyre change.
   6. Support for Custom functions in external command loop of Simulator Controller. See the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#external-commands) for more information.
   7. Optimized the pitstop preview information in "Race Center". No tyre change is now displayed correctly and settings modified by the driver **after** a pitstop has already been prepared, are reflected as well.
   8. Better handling of invalid values in the setup editor of the "Setup Workbench".
   9. The "Pit Strategy" slider can now also be used to optimize the last two stints in longer races in the "Strategy Workbench". Please read the [revised documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#simulation) for more information.
   10. The scroll position of the setup viewer in the "Setup Workbench" is retained when a setting value is changed.
-  11. New car models for "Setup Workbench":
+  11. [Internal] The "Database Synchronizer" is now started deferred, so that occasional file locks occur less often.
+  12. New car models for "Setup Workbench":
       - Assetto Corsa
         - Tatuus FA01 (by @mirko_lesko)
   
