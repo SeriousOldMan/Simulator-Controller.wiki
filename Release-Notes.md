@@ -1,4 +1,4 @@
-## 5.6.2.0-release 03/08/24 (planned)
+## 5.6.2.0-release 03/08/24
   1. Minor bugfixes, as always
   2. Documentation updates here and there, as always
   3. Fixed import of (race) settings in the "Session Database".
@@ -7,7 +7,7 @@
   6. All already completed pitstops will be taken into account when it comes to race rules validation, when a strategy is being re-calculated by the Strategist or in the "Race Center".
   7. The pitstop window and also the "Required" refueling and "Required" tyre change now only relate to the required pitstops.
   8. The reliability of the pitstop information of all opponents has been increased in the "Race Center".
-  9. It is now possible to choose how the spotter refers to a specific vehicle, like "Car number 7 had a problem" or "The car in P 5 had a problem". A new setting had been introduced in the [race settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Settings) in the "Session Database". Default is indication by position.
+  9. It is now possible to choose how the Spotter refers to a specific vehicle, like "Car number 7 had a problem" or "The car in P 5 had a problem". A new setting had been introduced in the [race settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Settings) in the "Session Database". Default is indication by position.
   10. The Spotter now can interrupt itself, when a more urgent information must be communicated, for example when he is informing the driver about the lap time of an opponent and an attack happens from behind.
   11. Parsing of the car name has been improved for *Le Mans Ultimate* - race numbers and cup category will be detected.
   12. If duplicate race numbers are detected in *rFactor 2* or *Le Mans Ultimate*, synthetical race numbers starting from **1** will be used instead. This will fix many internal problems with race standings, race reports, and so on. Please note, that the Assistants will also use these synthetical race numbers when refering to cars, which will make it difficult for you to name a specific car by voice command in this case. But it was a problem anyway with the duplicate numbers before.
