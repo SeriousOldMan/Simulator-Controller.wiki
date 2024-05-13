@@ -395,17 +395,21 @@ Several boosters are available at the moment:
 	 There are two *Activation* methods available, both with their pros and cons. "Always" means, that the LLM is always asked to interpret the given command, whereas "Unrecognized" means, that it is only used, when the pattern-based voice recognition cannot identify the command. The later will result in less calls to the LLM and therefore will probably reduce costs and - even more important - will be better in terms of responsiveness, if you are already quite familar with the command patterns.
 	 
 	 Note: Using the semantic *Understanding* booster may only be usable in conjunction with voice recognition methods, that are cabable to recognize continuous, unstructured text. This is true for Google and Azure voice recognition, but not for the builtin voice recognition of Windows, which only work reliable for pattern-based recognition.
+	 
+	 A context window of at least 2048 tokens is required for this booster, since all predefined command phrases will be supplied to the LLM for matching.
 
   3. Normally an Assistant will tell you that he didn't understand you, when none of the defined commands has matched the spoken command. Using the *Conversation* booster a special mode can be activated, that will redirect all non-recognized commands to an LLM for interpretation and processing. This LLM will have full access to the knowledebase of the Assistant and will therefore be able to run a knowledgeable conversation with you. The following table lists the type of knowledge, that will be available to a specific Assistant:
      
      | Assistant        | Knowledge (1) |
      | ---------------- | ------------- |
 	 | Race Engineer    | Telemetry data incl. tyre pressures, tyre temeperatures, tyre wear, brake temperatures, brake wear, fuel level, fuel consumption, damage, and so on. When a pitstop is planned, the plan is available and the pitstop history is also available. |
-	 | Race Strategist  | Same as Race Engineer plus current standings incl. a history of the last laps and gap and lap time information for the most important opponents. |
-	 | Race Spotter     | Basic telemetry data and no pitstop information. But includes current standings incl. a history of the last laps and gap and lap time information for the most important opponents. |
+	 | Race Strategist  | Same as Race Engineer plus current position incl. a history of the last laps and gap and lap time information for the most important opponents. |
+	 | Race Spotter     | Basic telemetry data and no pitstop information. But includes current position incl. a history of the last laps and gap and lap time information for the most important opponents. |
 	 | Driving Coach    | Beside the [instructions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-driving-coach) that can be configured for the Driving Coach in general, the full set of telemetry data available to the Race Engineer is available to the Driving Coach as well. |
 
      (1) Depending on the availabilty of the data by the current simulator.
+	 
+	 Since the large parts of the knowledgebase will be supplied to the LLM for matching, a context window of at least 4k tokens is required for this booster. Full standings history isn't possible at the moment, since this will flood the input context are of the LLM, at least for the *smaller* models like GPT 3.5, Mistral 7b, and so on. Time will cure this problem, and I will update the capabilities of the integration, when more capable models become available. For the time being, the position data is available for the most recent laps and also the gaps for the most important opponents are passed to the LLM (for Strategist and Spotter).
   
 Important: Using a GPT service like OpenAI may impose some costs, and running an LLM locally on your PC will require a very powerful system, especially when doing this while on the track. Therefore, configuring a conversation booster is fully optional.
 
