@@ -489,6 +489,8 @@ You can enable or disable individual predefined actions using the checkbox on th
 	   }
 
    This format is used by many other GPT service providers as well. Every LLM, that *understands* this type of function description, will be able to trigger conversation actions, when used as a conversation booster. The editor for the conversation actions shown above is for the most part a graphical user interface for this type of function definitions. But it also let you define how to react to a *function call* by the LLM (see next item).
+   
+   Note: The description of a function and each of their parameters is very important, since these are used by the LLM to *understand* when and how to invoke the function. It may require several iterations and different formulations until the LLM reacts as desired. 
 
 2. When the LLM decides to call such a function, it returns a special response which indicates the function(s) to be called together with values for at least all required parameters. You can now decide what to do, when the logical function is called by the LLM. Five different types of actions are available:
 
@@ -499,7 +501,7 @@ You can enable or disable individual predefined actions using the checkbox on th
    | Controller Method | A method of the single instance of the *SimulatorController* class is called in the process "Simulator Controller.exe". The arguments for the logical function are passed to the method in the order of their definition. |
    | Controller Function | A global function is called in the process "Simulator Controller.exe". The arguments for the logical function are passed to the method in the order of their definition. Good candidates are the controller action functions, which are provided by the different plugins. See [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#actions) for a complete overview. |
 
-3. The most versatile *Action Type* is obviously "Assistant Rule", since it allows you to do almost anything, but it requires very good programming skills in the area of logical programming languages like Prolog and forward chaining production rule systems. You may take a look at the rule sets of the Race Assistants to learn the language. They can be found in the *Resources\Rules* folder in the program folder of Simulator Controller. Start with "Race Engineer.rules".
+3. The most versatile *Action Type* is obviously the "Assistant Rule", since it allows you to do almost anything, but it requires very good programming skills in the area of logical programming languages like Prolog and forward chaining production rule systems. Simulator Controller comes with a builtin hybrid rule engine, which has been created exclusivly with the requirements of intelligent agents in mind. The Race Assistants have been implemented using this rule engine, but other applications of Simulator Controller are using it as well. You may take a look at the rule sets of the Race Assistants to learn the language. They can be found in the *Resources\Rules* folder in the program folder of Simulator Controller. Start with "Race Engineer.rules".
 
    When defining your rules, you can use the following predicates to connect to the given Assistant or even the "Simulator Controller.exe" process:
    
