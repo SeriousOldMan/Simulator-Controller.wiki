@@ -497,6 +497,19 @@ The rule engine has some builtin predicates which can be used when formulating r
 		bound?(?x) <= unbound?(?x), !, Fail
 		bound?(?x)
 
+  - call
+  
+	Syntax: call(function, arg1, ..., argN)
+  
+    Using *call*, you can invoke functions in the global name space of the host programming language. Beside all arguments, an implicit first argument is passed to the function. This is an instance of the *ChoicePoint* class of the rule engine. This object also contains the following two properties to make is symetrical to the *Call* action in production rules:
+	
+	  1. Knowledgebase - an instance of class *Knowledgebase* in the host language.
+	  2. RuleEngine - an instance of class *RuleEngine* in the host language.
+	
+	They can be used to access the internal state of the knowledge base and the current state of execution in the rule engine. It is even possible to invoke the rule engine recursively while processing the function.
+	
+	*function* must return true, if the call succeeds and the next subgoal should be processed. If *function* returns *false*, it fails and the next alternative will be processed by the rule engine.
+
   - produce
   
     Syntax: produce()
