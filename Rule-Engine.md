@@ -92,7 +92,7 @@ Literals are represented as a sequence of characters. They can contain almost an
    
    4. Strings
 
-      Strings are all literals, that are not numbers, variables or facts. An interesting aspect here is, that strings in the rules must not be enclosed in quotes, as long as they do not contain characters.
+      Strings are all literals, that are not numbers, variables or facts. An interesting aspect here is, that strings in the rules must not be enclosed in quotes, as long as they do not contain spaces or other characters with a role in the syntax.
 
 #### Expressions
 
@@ -203,7 +203,9 @@ The left-hand side of a production rule is evaluated whenever the knowledge base
 	
   - Prove Quantor
   
-	Snytax: {Prove: unbound?(!Driver.Name)}
+	Snytax: {Prove: goal}
+  
+	Example: {Prove: unbound?(!Driver.Name)}
 	
 	This is a special one. The condition is matched by invoking the given target in the reduction rule engine. Ultimately, this allows to define new types of conditions and even call the host programming language, as you will see below.
 
@@ -213,7 +215,7 @@ Once the condition of a production rule is matched, all actions on the right-han
 
   - Call
   
-    Syntax: (Call: messageShow("Hello ", !Driver.Name))
+    Syntax / Example: (Call: messageShow("Hello ", !Driver.Name))
 	
 	This action calls a function in the global namespace of the host programming language. Beside all arguments, an implicit first argument is passed to the function, an object with two properties:
 	
@@ -224,23 +226,23 @@ Once the condition of a production rule is matched, all actions on the right-han
 	
   - Produce
   
-    Syntax: (Prove: updateAverageLapTime(?Lap, [?lastLapTime, ?previousLapTime, testLapTime]))
+    Syntax / Example: (Prove: updateAverageLapTime(?Lap, [?lastLapTime, ?previousLapTime, testLapTime]))
 	
 	Very similar to the call action above, but this calls a reduction rule. The passed arguments (either variables or direct references to facts) must be bound at the time of the invocation, but you can also supply aaitional unbound variables which then can be computed by the reduction rule.
 	
 	Normally, only the first alternative is calculated (see the documentation for reduction rules below for more information on that). If you need to follow all paths of the reduction, you can use the following action syntax.
 	
-	Syntax: (ProveAll: preparePitstop(?Lap))
+	Syntax / Example: (ProveAll: preparePitstop(?Lap))
   
   - Set
   
-    Syntax: (Set: Session.Laps, ?Lap)
+    Syntax / Example: (Set: Session.Laps, ?Lap)
 	
 	Using this action, you can create a fact in the knowledge base or alter the value of an existing one. If you omit the value, the fact is set to *true*.
   
   - Clear
   
-    Syntax: (Clear: Session.Laps)
+    Syntax / Example: (Clear: Session.Laps)
 	
 	As the name of the action suggests, the fact is clear and effectivly removed from the knowledge base.
 
@@ -392,31 +394,31 @@ The first rule checks, whether the supplied lap number is invalid (less than 1).
 
 The rule engine has some builtin predicates which can be used when formulating rules. But they are also helpful to formulate more complex rules.
 
-    - option
+  - option
   
     Syntax: option(*setting*, *value*)
 	
 	This is not a typical predicate, but can be used to alter the behaviour of the rule execution during runtime. *Setting* can be
 	
-	  - OccurCheck
-	  
-	    If you set this to *true*, each unification checks, whether an unbound variable occurs in a term to which the variable will be bound during unfication. If this is the case, the unification fails, since infinite structures can be created otherwise.
+    - OccurCheck
+  
+	  If you set this to *true*, each unification checks, whether an unbound variable occurs in a term to which the variable will be bound during unfication. If this is the case, the unification fails, since infinite structures can be created otherwise.
 
-        Example:
+	  Example:
+	
+	      occurs(?x, [1, 2, ?x])
 		
-			occurs(?x, [1, 2, ?x])
-			
-			createInfinite(?y) <= occurs(?y, ?y)
-			
-		But checking for this has a high performance penalty and is therefore not enabled by default.
+		  createInfinite(?y) <= occurs(?y, ?y)
+		
+	  But checking for this has a high performance penalty and is therefore not enabled by default.
 
-      - DeterministicFacts
-	  
-	    Facts can be altered during the execution of reduction rules. Using this setting you can control, whether the change should be undone during backtracking (if *false*) or if the change to facts should be retained (if *true*, which is the default).
-		
-      - Trace
-	  
-	    Not really a change in behaviour, but very helpful. Values can be "Full", "Medium", "Light", "Off". If the *Trace* is not "Off", which is the default, a lot of information is written to the log file during rule execution, not only for reduction rules, but also for production rules. This has a high performance penalt, of course.
+    - DeterministicFacts
+  
+	  Facts can be altered during the execution of reduction rules. Using this setting you can control, whether the change should be undone during backtracking (if *false*) or if the change to facts should be retained (if *true*, which is the default).
+	
+    - Trace
+  
+	  Not really a change in behaviour, but very helpful. Values can be "Full", "Medium", "Light", "Off". If the *Trace* is not "Off", which is the default, a lot of information is written to the log file during rule execution, not only for reduction rules, but also for production rules. This has a high performance penalt, of course.
     
 	option always succeeds, even if called with an unknown setting.
 
@@ -426,37 +428,37 @@ The rule engine has some builtin predicates which can be used when formulating r
 	
 	If *value* is numerical, then sqrt unifies *term* with the square root of this number.
 	
-  - + - plus
+  - **\+** - plus
   
     Syntax: +(value1, value2, sum)    or    sum = value1 + value2
 	
-	"+" computes the sum of two values using unification. At least two of the three terms must be bound to numerical values, but in contrast to traditional programming languages, it is not required that these are the *value1* and *value2*.
+	**\+** computes the sum of two values using unification. At least two of the three terms must be bound to numerical values, but in contrast to traditional programming languages, it is not required that these are the *value1* and *value2*.
 	
-  - - - minus
+  - **\-** - minus
   
     Syntax: -(value1, value2, sum)    or    sum = value1 - value2
 	
-	"-" computes the difference of two values using unification. At least two of the three terms must be bound to numerical values, but in contrast to traditional programming languages, it is not required that these are the *value1* and *value2*.
+	**\-** computes the difference of two values using unification. At least two of the three terms must be bound to numerical values, but in contrast to traditional programming languages, it is not required that these are the *value1* and *value2*.
 	
-  - * - multiply
+  - **\*** - multiply
   
     Syntax: -(value1, value2, sum)    or    sum = value1 - value2
 	
-	"*" multiplies two values using unification. At least two of the three terms must be bound to numerical values, but in contrast to traditional programming languages, it is not required that these are the *value1* and *value2*.
+	**\*** multiplies two values using unification. At least two of the three terms must be bound to numerical values, but in contrast to traditional programming languages, it is not required that these are the *value1* and *value2*.
 	
-  - / - divide
+  - **\/** - divide
   
     Syntax: -(value1, value2, sum)    or    sum = value1 - value2
 	
-	"/" divides two values using unification. At least two of the three terms must be bound to numerical values, but in contrast to traditional programming languages, it is not required that these are the *value1* and *value2*.
+	**\/** divides two values using unification. At least two of the three terms must be bound to numerical values, but in contrast to traditional programming languages, it is not required that these are the *value1* and *value2*.
 	
-  - =
+  - **\=**
   
     Syntax: term1 = term2
 	
 	Unifies *term1* with *term2*.
 	
-  - >, <, =<, >=, !=
+  - **\>**, **\<**, **\=\<**, **\>\=**, **\!\=**
   
     Syntax: term1 op term2
 	
