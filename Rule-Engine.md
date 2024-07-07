@@ -38,7 +38,7 @@ In this case, the condition first checks whether **Lap** fact has been changed i
 
 The *updateFuelTarget* reduction rule actually consists of two rules. The first rule looks at the average consumption, the fuel capacity of the car, the number of remaining laps in the session, and so on, to decide whether refueling is necessary. If this is the case (checked by "?neededFuel > ?remainingFuel") the fact **Fuel.Amount.Target** is created in the knowledge base with the calculated refuel amount as value. The second rule is called, when the first does not succceed, which is the case, if the remaining fuel is enough for the remaining session, or if no average consumption is known, and so on. The fact **Fuel.Amount.Target** is removed from the knowledge base, thereby indicating that refueling is not necessary or not possible at the moment.
 
-## Rule Engine Overview
+## Rule Engine
 
 As said in the introduction the rule engine stands on three different pillars, the knowledge base, a set of production rules and a set of reduction rules. Let's take a look at each of these.
 
@@ -60,9 +60,9 @@ A fact always has a value, but a special value is used internally to represent a
 
 WHen you are running one of the applications, which is using the rule engine, you can always take a look at the knowledge base, by choosing "Debug Knowledgebase" from the "Support" menu in the tray icon of that application. This will create a file named like the application process but with an extension ".knowledge", for example "Race Engineer.knowledge". This file contains a textual representation of the knowledge base and will be constantly update. This will slow down everything, of course.
 
-### Syntactical elements
+### Literals, expressions and terms
 
-Both production and reduction rules share common syntactical elements.
+Both production and reduction rules share common basis types and expression.
 
 #### Literals
 
