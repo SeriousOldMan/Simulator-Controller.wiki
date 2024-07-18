@@ -1,6 +1,6 @@
 ## Introduction
 
-Several applications of Simulator Controller, most notably the Virtual Race Assistants, exhibit a kind of *intelligence* in the sense, that they are able to understand a given situation or a set of information provided by the user and then they use a reasoning process to recommend an appropriate action or at least recommend a reasonable action. All applications have access to a custom build Hybrid Rule Engine to implement these capabilities. This rule engine supplies forward chaining capabilities similar to the famous OPS5 as well as a first-order logic programming language very similar to Prolog. Both have acces to a shared knowledge base and can work in conjunction on a given goal.
+Several applications of Simulator Controller, most notably the Virtual Race Assistants, exhibit a kind of *intelligence* in the sense, that they are able to understand a given situation or a set of information provided by the user and then they use a reasoning process to recommend an appropriate action or at least recommend a reasonable action. All applications have access to a custom build Hybrid Rule Engine to implement these capabilities. This rule engine supplies forward chaining capabilities similar to the famous OPS5 as well as a first-order logic programming language very similar to Prolog. Both have acces to a shared knowledge base and can work together on a given goal or task.
 
 The rule engine can handle thousands of rules and execute them efficiently. Forward chaining rules (also named productions) are arranged in a so called [Rete network](https://en.wikipedia.org/wiki/Rete_algorithm) so that only rules are considered for execution, for which the incoming facts in the condition part has been changed since the last execution. Efficient execution of the backward chaining rules (als called reductions) is secured by a compiler which create an execution pseudo code which then can be efficiently execute incl. proper tail-recursion optimization.
 
@@ -385,7 +385,7 @@ Once a question and the corresponding answer has been found in the cache, it is 
 
 Another interesting use is to completely stop the search for a solution and consider the current goal to be unsuccessful.
 
-	historicPressures(?lap, [hot(?hfl, ?hfr, ?hrl, ?hrr), cold(?cfl, ?cfr, ?crl, ?crr)]) <= ?lap < 1, !, Fail
+	historicPressures(?lap, [hot(?hfl, ?hfr, ?hrl, ?hrr), cold(?cfl, ?cfr, ?crl, ?crr)]) <= ?lap < 1, !, fail
 	historicPressures(?lap, [hot(?hfl, ?hfr, ?hrl, ?hrr), cold(?cfl, ?cfr, ?crl, ?crr)]) <= ...
 
 The first rule checks, whether the supplied lap number is invalid (less than 1). If this is the case, the goal completely fails.
@@ -454,13 +454,13 @@ The rule engine has some builtin predicates which can be used when formulating r
 	
   - **\=**
   
-    Syntax: term1 = term2
+    Syntax: =(term1, term2)    or    term1 = term2
 	
 	Unifies *term1* with *term2*.
 	
   - **\>**, **\<**, **\=\<**, **\>\=**, **\!\=**
   
-    Syntax: term1 op term2
+    Syntax: op(term1, term2)    or    term1 op term2
 	
 	Compares two terms according to the operator. Because the rule engine does not support constrain based unification (yet), both terms must be bound to comparable literals at the moment of execution.
 	
@@ -494,7 +494,7 @@ The rule engine has some builtin predicates which can be used when formulating r
 	
 	unbound? can be *called* with a single argument. The *call* succeeds, if the argument is an unbound variable, a fact with no value or an unknown fact. In all other cases, unbound? fails. Creating the reverse predicate is quite simple:
 	
-		bound?(?x) <= unbound?(?x), !, Fail
+		bound?(?x) <= unbound?(?x), !, fail
 		bound?(?x)
 
   - call
