@@ -149,7 +149,7 @@ The left hand side of the rule therefore is an expression which repreusents a co
 
 #### Referencing facts in production rules
 
-Facts are referenced in conditions and actions of a production rule by either the **?***fact* notation or by the **!***fact* notation. There is a subtle difference between using a variable, for example **?Lap** or a direct reference, for example **!Lap**.
+Facts are referenced in conditions and actions of a production rule by either the **?fact** notation or by the **!fact** notation. There is a subtle difference between using a variable, for example **?Lap** or a direct reference, for example **!Lap**.
 
  - Direct reference
  
