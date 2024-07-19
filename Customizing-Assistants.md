@@ -24,7 +24,7 @@ Said this, it is clear, that the interaction with the Assistants, although alrea
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Configuration%20Tab%207%20Speech%20Improvement.JPG)
 
-Please note, that the first three conversation-related boosters all share a GPT service and a single model, whereas you can choose a separate GPT service and model for the Agent booster, which requires strong reasoning skills. This might be helpful to select the best possible model for each task.
+Please note, that the first three conversation-related boosters all share a GPT service and a single model, whereas you can choose a separate GPT service and model for the *Reasoning* booster, which requires strong reasoning skills, but no conversational skills at all. This might be helpful to select the best possible model for each task.
 
 Please take a look at the documentation for the [Driving Coach](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#installation) for a description of the different providers and LLMs which can be configured here.
 
@@ -34,7 +34,7 @@ Disclaimer: Large Language Models, although incredibly impressive, are still und
 
 ## Overview of the different Assistant Boosters
 
-Several boosters are available at the moment. The boosters *Rephrasing* and *Understanding* will not introduce additional capabilities or functionality, but will make the conversation more natural. I recommend to start with these boosters
+Several boosters are available at the moment. The boosters *Rephrasing* and *Understanding* will not introduce additional capabilities or functionality, but will make the conversation more natural. I recommend to start with these boosters.
 
 Good to know: Whenever one or more Assistant Boosters are configured for a Race Assistant, a transcript of every LLM activation is stored in the *Simulator Controller\Logs\Transcripts* folder which is located in your user *Documents* folder.
 
@@ -255,6 +255,18 @@ Here is an example of the knowledge supplied by the Race Engineer to the LLM:
 			"Track": "Barcelona",
 			"TrackLength": "0 Meters",
 			"Type": "Practice"
+			"AvailableTyres": [
+				{
+					"Compound": "Dry (Black)",
+					"Sets": 99,
+					"Weather": [ "Dry", "Drizzle" ]
+				},
+				{
+					"Compound": "Wet (Black)",
+					"Sets": 99,
+					"Weather": [ "LightRain", "MediumRain", "HeavyRain", "Thunderstorm" ]
+				}
+			]
 		},
 		"Stint": {
 			"Driver": "Oliver Doe (JD)",
@@ -330,7 +342,7 @@ The *Reasoning* bosster as well as to some extent the *Conversation* booster rel
 
   - GPT 3.5 and above from *OpenAI*
   - Mistral Small, Mistral Large and Mixtral 8x22b from *Mistral AI*
-  - Claude3 by *Anthropic* (via *OpenRouter*)
+  - Claude3 and above by *Anthropic* (via *OpenRouter*)
   - Command-R+ by *Cohere* (via *OpenRouter*, but not working properly yet)
   - Some Open Source models, such as Open Hermes, also support tools but with a varying degree of reliability
 
