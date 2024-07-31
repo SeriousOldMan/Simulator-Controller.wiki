@@ -13,14 +13,15 @@
 	 - Sessions saved in the *old* format can still be loaded using the "Load Sessions..." command from the "Session" menu. Hold the control key while selecting "Load Session..." to load an *old* session.
 	 - See the [new documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Practice-Center#saving-and-loading-sessions) for more information.
   8. An *Auto Save* setting has been added to the "Practice Center".
-  9. The default location for saving session locally by the "Race Center" has also changed.
+  9. Saving sessions locally has also changed for the "Race Center".
+     - Default location is also the session database.
      - The file format of sessions has also been changed to support this.
 	 - Sessions saved in the *old* format can still be loaded using the "Load Sessions..." command from the "Session" menu. Hold the control key while selecting "Load Session..." to load an *old* session.
      - See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Center#session-data-management) for more information.
   10. Support for practice and race sessions added to "Session Database".
       - Data can be browsed in the "Administration" tab.
 	  - Full support for Export and Import of session data.
-	  - Sessions can be shared within a team using the Team Server. See the [extended documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#database-configuration) for the "Session Database" configuration.
+	  - Sessions can be shared within a team using the Team Server. See the [extended documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#database-configuration) for the "Session Database" configuration. You may want to check your replication settings in the "Session Database".
 	  - A special purpose browser for practice and race sessions will be made available with one of the next releases.
   11. "Session Database" now also supports importing of car setups from exported archives formerly created by the "Session Database".
   12. UI improvements for directory selection dialogs.
