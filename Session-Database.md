@@ -82,11 +82,13 @@ When clicking on "Import...", you can select a folder with recently exported set
 
 #### Track & Automation
 
-This page offers two different editors. The first one allows you to divide the track into different sections, thereby creating a sequence of corners and straights. This information is used by the Driving Coach to understand the track layout.
+This page offers two different editors. The first one allows you to divide the track into different sections, thereby creating a sequence of corners and straights.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Session%20Database%2020.jpg)
 
-To start a new section, simply click on a position on the track and choose in the small dialog that pops up whether the following section is considered a corner or a straight. You can also move section starting points around using the mouse. If you want to delete a section starting point, hold down the control key and click on the corresponding starting point. By the way, the small gray dot marks the start/finish line as recorded by the track mapper.
+To start a new section, simply click on a position on the track and choose whether the following section is considered a corner or a straight. You can also move section starting points around using the mouse. If you want to delete a section starting point, click on it and choose "Delete" from section popup menu. By the way, the small gray dot marks the start/finish line as recorded by the track mapper.
+
+When defining sections and you want to work with telemetry data, it is important to set the section starting point before any section specific driver inputs take place. For example, a corner section should include the complete braking phase and also the initial part of the acceleration phase until the car has settled.
 
 With the second editor you can define automatic actions for specific locations at the track. Since this is a very extensive functionality and observing your car and its position on the track is the duty of the Race Spotter, there is a [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Spotter#track-automations) in the documentation of the Virtual Race Spotter, which shows how to setup and use track automations.
 
@@ -136,9 +138,13 @@ Select the channels you want to display in the telemetry graph and move them up 
 
 If available, a map for the current track can be opened with the "Map..." button. You can click on a location of the track map and the corresponding data points will be highlighted in the telemetry graph. It is also possible to click on a data point in the graph and the corresponding location will be selected in the track map.
 
+Important: This functionality may not be available when using *WebView2* as the HTML viewer.
+
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Telemetry%20Browser%20Track%20Map.jpg)
 
-Important: This functionality may not be available when using *WebView2* as the HTML viewer.
+Also, you can edit the track sections by clicking on the "Edit" button in the right corner of the window. This enables you to edit the sections as described above for the [sections editor](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#track--automation).
+
+Good to know: Beside the dark gray dot which marks the start/finish line, a second gray dot may be present, which marks the currently selected track position. This is very helpful when creating sections based on driver inputs from the telemetry data.
 
 The Telemetry Viewer is available in the following applications to collect lap telemetry data, where additional documentation is available:
 
@@ -292,6 +298,8 @@ Please note, that the initial synchronization might take quite a while (up to a 
 
 Final note: Once you have changed the database location or the synchronization settings, you will be prompted to restart all applications of Simulator Controller.
 
+With the "Consent..." button in the lower left corner of the dialog, you can open the [consent dialog](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#sharing-data-with-the-community), if you want to review and possibly change your community settings.
+
 ##### Data privacy
 
 It is important to understand, that in all cases only data that you created yourself, will be replicated to a central database in a Team Server. This protects the personal rights and copyrights of other drivers. Although you will receive all data from all other team members, this data will never be replicated back to any (other) Team Server. So, if you switch teams, for example, the data replicated from your former team will still be available in your local database, but it will not be synchronized with the central Team Server database of your new team.
@@ -300,10 +308,10 @@ It is important to understand, that in all cases only data that you created your
 
 Beside sharing data with your team mates using the Team Server, you can also share some of your data with the data of all other users in the Simulator Controller community, and in return a consolidated database will be made available to all contributors.
 
-No data about your driving performance, for example lap times, etc. will ever be transferred and only data which you explicitely selected for sharing will be contributed. When your data is transferred, no direct or indirect personal data is involved. It is not possible to draw any conclusions about the individual user or the computers from which the data originated. A randomly generated key is used to identify the local database and the data supplied for further processing. Nevertheless and according to good data privacy standards, you must give your consent to share your data with other users of Simulator Controller by answering "Yes" for the different options in the dialog below. This consents are saved in the "CONSENT" file in the "Simulator Controller\Config" directory which is located in your user *Documents* folder. If you want to change your consents in the future, delete this file and this dialog will appear again.
+Only data which you explicitely selected for sharing will be contributed and when your data is transferred, no direct or indirect personal data is involved. It is not possible to draw any conclusions about the individual user or the computers from which the data originated. A randomly generated key is used to identify the local database and the data supplied for further processing. Nevertheless and according to good data privacy standards, you must give your consent to share your data with other users of Simulator Controller by answering "Yes" for the different options in the dialog below. This consents are saved in the "CONSENT" file in the "Simulator Controller\Config" directory which is located in your user *Documents* folder. You can review and change your consent any time in the future by open the consent dialog from the settings dialog.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Consent.JPG)
 
-Note: You can give separate consents for sharing your tyre pressure setups, your race strategies and your mechanical and aerodynamic car setups. Since car setups and race strategies might be considered kind of a secret, you must declare, whether you want to share the given strategy or setup individually for each item and you must explicitly upload car setup data to be shared to the session database. On the other hand, tyre pressures will be collected automatically by the Race Engineer, but you will be asked whether to include them in the session database (see below).
+Note: You can give separate consents for sharing your tyre pressure setups, your race strategies, your lap telemetry data and your mechanical and aerodynamic car setups. Since car setups, race strategies and also lap telemetry data might be considered kind of a secret, you must declare, whether you want to share the given data item individually for each item and you must explicitly upload car setup data to be shared to the session database. On the other hand, tyre pressures will be collected automatically by the Race Engineer, but you will be asked whether to include them in the session database (see below).
 
-If you have given your consents, the data collected in your local sessions will be transferred to a cloud database once a week. You will get a payback in terms of a consolidated database of all contributors and the Race Engineer will use the data to help you in your setup task in the pit, but also during a race, when radical weather changes are upcoming. This community database will be updated on your local PC frequently, so you will always get the latest and greatest setup data. The update process works completely in the background, so nothing to do on your side.
+If you have given your consents, the data collected in your local sessions will be transferred to a cloud database once a week. You will get a payback in terms of a consolidated database of all contributors and the Race Engineer, for example, will then use the data to help you in your setup task in the pit, but also during a race, when radical weather changes are upcoming. This community database will be updated on your local PC frequently, so you will always get the latest and greatest setup data. The update process works completely in the background, so nothing to do on your side.
