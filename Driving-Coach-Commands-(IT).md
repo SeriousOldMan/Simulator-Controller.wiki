@@ -67,9 +67,37 @@ Information=informazioni sulla sessione, informazioni sul turno, informazioni su
 
 	[No {grazie, non ora, ti richiamerò più tardi}, Non al momento, Negativo]
 
+	[(CanYou) raccontarmi una barzelletta, Hai una barzelletta per me]
+
+	[Stai zitto, Silenzio per favore, Per favore fai silenzio, Devo concentrarmi, {Devo, devo} concentrarmi ora]
+	
+	[Ok puoi parlare, Posso ascoltare {ora, di nuovo}, Puoi parlare {ora, di nuovo}, Tienimi {informato, aggiornato, aggiornato}]
+
 	[Per favore niente più (Announcements), Niente più (Announcements), Niente più (Announcements) per favore]
 
 	[Per favore dammi (Announcements), Puoi darmi (Announcements), Puoi darmi (Announcements) per favore, Dammi (Announcements), Dammi (Announcements) per favore]
+
+2.  Information
+
+	[(TellMe) l'ora, Che ore sono, Qual è {l'ora attuale, l'orario}]
+
+3.  Formazione
+
+	[(CanYou) dammi un {coaching, lezione di coaching}, (CanWe) organizza una sessione di {coaching, formazione, pratica}, (CanYou) {aiutare, aiutami} con {la, mio} {formazione, pratica}, (CanYou) {osservare, guardare} il mio {allenamento, pratica, guida}, (CanYou) {controllare, guardare} la mia {tecnica, stile} di guida, (CanWe) migliorare la mia guida competenze]
+
+	[Grazie {per il tuo aiuto, ho imparato molto, è stato fantastico}, È stato fantastico grazie, Okay per oggi basta]
+
+	[(CanYou) dammi {una panoramica, una panoramica curva per curva, una panoramica per l'intero giro, una panoramica completa, una panoramica completa curva per curva}, {Per favore dai, Dai} un'occhiata al percorso completo, Dove posso migliorare in pista]
+
+	[(CanWe) {concentrarsi, parlare di} {curva, curva numero} (Number), {Per favore dare, Dare} uno {sguardo più attento, guardare} a {curva, curva numero} (Number), Dove posso migliorare {curva, curva numero} (Number), Cosa dovrei considerare per la {curva, curva numero} (Number)]
+
+	[(CanYou) dammi {raccomandazioni, suggerimenti, una guida, istruzioni} {mentre guido, per ogni curva}, {Per favore dimmi, Dimmi} {davanti, per} ogni curva quello che {posso, dovrebbe} cambiare, (CanYou) allenami {in pista, mentre guido}]
+
+	[{Grazie adesso, Adesso} voglio concentrarmi, {Okay lasciami, Lasciami} {applicare, provare} {i tuoi consigli, le tue istruzioni, quello} ora, {Per favore fermati, Fermati} dandomi {raccomandazioni, suggerimenti, istruzioni, consigli per ogni curva, suggerimenti per ogni curva, istruzioni per ogni curva}, {Per favore no, No} altro {istruzioni, istruzioni per favore}]
+
+	[(CanWe) utilizzare il giro {più veloce, ultimo} come {riferimento, giro di riferimento}, {Per favore utilizzare, Utilizzare} il giro {più veloce, ultimo} come {riferimento, giro di riferimento}]
+
+	[{Per favore non, Non} utilizzare un {giro di riferimento, riferimento, giro di riferimento per favore, riferimento per favore}]
 
 #### Conversazione
 

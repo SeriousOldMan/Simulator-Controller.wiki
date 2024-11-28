@@ -188,6 +188,21 @@ Below you find all instruction categories and the supported variables:
 |             | %telemetry%       | This variable is substituted with the content of the knowledge base in a self-explaining JSON format. |
 | Handling    | Scope             | This instruction is used only when handling problems had been detected in the telemetry. See the chapter below about detecting handling problems and discussin them with Aiden. |
 |             | %handling%        | An enumeration of all detected handing problems. See the [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#detecting-and-discussing-handling-problems) below for more information. |
+| Coaching    | Scope             | This is a very long instruction, which is used when the telemetry-based coaching is active. It describes many areas to check in the telemetry data when looking for potential imrpvements. See the [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#coaching-based-on-lap-telemetry-data) below for more information. |
+|             | %telemetry%       | This is a special variable, because it is actually not part of the instruction text, but is appended in *normal* conversation when corner by corner coaching is active. This variable will be replaced condensed telemetry data in JSON format for the last lap and possible recent laps. See the [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#coaching-based-on-lap-telemetry-data) below for more information. |
+| Coaching.Lap | Scope            | This is synthetic question/command, which is sent to the LLM, if the user request a complete telemetry review of the last lap. |
+|             | %telemetry%       | This variable will be replaced with a condensed representation of the telemetry data in JSON format for the last lap and possible recent laps. See the [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#coaching-based-on-lap-telemetry-data) below for more information. |
+| Coaching.Corner | Scope            | This is synthetic question/command, which is sent to the LLM, if the user request a review for a specific corner. |
+|             | %telemetry%       | This variable will be replaced with a condensed representation of the telemetry data in JSON format for the last lap. Only the data for the requested corner and the section after it will be included. See the [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#coaching-based-on-lap-telemetry-data) below for more information. |
+|             | %corner%          | The corner to be reviewed. |
+| Coaching.Corner.Approaching | Scope            | Similar to the "Coaching.Corner" instruction. Used for on-track recommendations for an upcoming corner. |
+|             | %telemetry%       | This variable will be replaced with a condensed representation of the telemetry data in JSON format for the last lap. Only the data for the requested corner and the section after it will be included. See the [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#coaching-based-on-lap-telemetry-data) below for more information. |
+|             | %corner%          | The corner to be reviewed. |
+| Coaching.Corner.Problems | Scope            | This instruction is used in several situations to give the LLM additional knowledge about the possible problems induced by driver input errors at a given corner. This knowledge is derived by the rule engine based on the telemetry data. Particular useful for smaller LLMs which are not that strong in reasoning. If you are using a premium model, the text of this instruction can be deleted to let the LLM decide on its own. |
+|             | %problems%       | Will be replaced with a comma separated list of driver errors like "Too much pushing, Too late braking". See the [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#coaching-based-on-lap-telemetry-data) below for more information. |
+|             | %corner%          | The corner to be reviewed. |
+| Coaching.Reference | Scope            | This is used as an addition for many of the above synthetic questions/commands for telemetry review. It is used, when a reference lap is available, which can be used for comparison against the most recent lap. |
+|             | %telemetry%       | This variable will be replaced with a condensed representation of the telemetry data in JSON format for the reference lap. See the [dedicated chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#coaching-based-on-lap-telemetry-data) below for more information. |
 
 As said, all instructions can be modified in the configuration. You can even clear a complete instruction, if you want (and don't want to dicuss the corresponding information with Aiden). I do not recommend to clear the "Character" instruction, though.
 
@@ -221,7 +236,7 @@ The above list are only few of the rules to follow, though the most important on
 
 ### Detecting and discussing handling problems
 
-The Driving Coach will try to detect possible handling problems using the same mechanism used by the "Setup Workbench". In fact, Aiden uses the same [Issue Analyzer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#real-time-issue-analyzer) as the "Setup Workbench" and will use the same settings and thresholds you have selected for the same car and track last time. Therefore, if you want to discuss your handling issues with Aiden, be sure to have created a valid or even calibrated configuration in the Telemetry Analyzer for the given car and track.
+The Driving Coach will try to detect possible handling problems using the same mechanism that is used by the "Setup Workbench". In fact, Aiden uses the same [Issue Analyzer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#real-time-issue-analyzer) as the "Setup Workbench" and will use the same settings and thresholds you have selected for the same car and track last time. Therefore, if you want to discuss your handling issues with Aiden, be sure to have created a valid or even calibrated configuration in the Telemetry Analyzer for the given car and track.
 
 When at least one handling issue had been detected, the "Handling" instruction will be used to describe the handling issues to the Driving Coach. Each issue will be described on a single line in the instructions. Example:
  
@@ -247,7 +262,7 @@ Normal you will use free conversation to interact with Aiden as shown in the exa
 
 ### Enabling and disabling specific instructions and information processing 
 
-As discussed above Aiden can process information about your current session in a simulation. This includes specific data about your own performance and the preformance of your competitors, as well as information about your recent handling issues. Since the processing of this data may sometimes confuse the AI behind the Driving Coach. Therefore you may disable specific information processing by using a special voice command:
+As discussed above Aiden can process information about your current session in a simulation. This includes specific data about your own performance and the preformance of your competitors, as well as information about your recent handling issues. The processing of this data may sometimes confuse the AI behind the Driving Coach, especially for some of the lower-grade LLMs. Therefore you may disable specific information processing by using a special voice command:
 
 	[Please] do not pay attention *information* anymore [please]
 
@@ -255,16 +270,209 @@ As you might expect, the word "please" is optional. Available options for *infor
 
 	[Please] pay attention to *information* again [please]
 
-### How it works
+## Coaching based on lap telemetry data
+
+The Driving Coach is integrated with the telemetry data system of Simulator Controller. You can use a voice command or the plugin action "TelemetryCoaching" on your controller to activate telemtery collection for the Driving Coach. Example for a voice command: "Can you help me with my practice?"
+
+Aiden will then start collecting telemetry data and will contact you after a few laps that he is ready to discuss your performance with you. You can ask for a review of a complete lap or a specific corner, if required. You can also ask more specifically, for example, if you have weaknesses in your braking and how you should work on them. Here is an example:
+
+**Driver:** What are my most important weaknesses and how should I work on them?
+
+**Aiden**: You have several areas to focus on for improvement. 
+
+In turn 2, your maximum lateral G-force is lower than in other corners with similar curvature, indicating that you might not be utilizing the car's full potential. Consider adjusting your cornering technique to extract more grip.
+
+In turn 3, the number of ABS activations is quite high at 13. This can degrade your braking performance. Try to implement trail braking to reduce the number of activations and improve your braking efficiency.
+
+In turn 7, you have 5 TC activations, which can hinder your acceleration out of the corner. Work on opening the throttle gradually or consider short-shifting to minimize traction control interventions.
+
+For turn 9, while your steering smoothness is good, the braking phase could be optimized. You might want to explore a later braking point to reduce the length of the braking phase and improve your overall time through the corner and the following section.
+
+Focusing on these areas will help you improve your lap times and overall performance.
+
+Beside discussing the telemetry data for the last lap, you can also ask Aiden to give you corner by corner instructions while you are driving. This is discussed [below](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#coaching-on-the-track).
+
+DISCLAIMER: This functionality requires a very capable LLM for decent results. This LLM must be able to follow multiple, complex chain of thoughts at the same time and must be able to perform reasoning based on supplied facts. At the time of this writing, only high end models like GPT 4o, Claude 3 Opus or Mistral Large are in this group. The upcoming o1 model of OpenAI may be even better in this area, but it will be prohibitevly expensive. According to my testing, GPT 4o mini, the most cost-efficient model of OpenAI and also Mistral Small by Mistral AI show good results as well, but sometimes they mix up things, for example, that applying less brake pressure at the start of the braking phase will make your braking phase shorter. This can also happen with the stronger models sometimes, but not that often. You can experiment with the *Creativity* configuration setting of the Driving Coach to find the best compromise here.
+
+### Track layout
+
+Before you can use the telemetry-based coaching, you must have recorded a [track map](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Spotter#track-mapping) for the given track and you must have defined the different sections (corners and straights) of the track. Detailed instructions can be found [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#track--automation).
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/raw/main/Docs/Images/Session%20Database%2020.jpg)
+
+Please note, that you do not have to set sections for each corner, only for those where you are interested in. You also should not define corners where no braking is necessary, since you will not get any valuable insights for those corners from Aiden.
+
+And be aware, that corners directly followed by another corner (a typical situation in chicanes on many tracks) are very challenging for Aiden. You can use that, but take the recommendations of Aiden with a grain of salt here.
+
+### Coaching on the track
+
+Aiden can give you instructions and recommendations for the next corner while you are driving. You can enable this by a voice command, for example: "Can you give me instructions while I am driving?", or you can use the plugin action "TrackCoaching" on you your controller.
+
+If activated, Aiden will use the telemetry data of the recent lap to check for any areas for improvement. Additionally, the lap before the last lap, or the fastest lap of the session so far can be used as a reference for braking points, start of the acceleration phase, and so on. It is also possible to load the [fastest lap stored in the "Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#laps), which will then be used as a reference lap unless you have driven a faster one in the current session. You configure the behaviour that suites you the most, by using the corresponding [race settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#race-settings) in the "Session Database".
+
+Please note, that the recommendations of Aiden might not be trustworthy, if no reference lap is available. Therefore, unless you have loaded a reference lap from the session database, take all recomendations for the first lap after Aiden has told you that telemetry data is available with a grain of salt.
+
+If you approach a corner, Aiden will then evaluate possible areas for improvement and will give you the necessary instructions before you enter the corner. This instructions will be very short and focused and not so detailed with explanations as in the example conversation above, of course. You can configure the typical distance to the corner, where these instructions will be given also in the [race settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#race-settings) in the "Session Database". However, sometimes Aiden will be late, espeutcially when the Spotter interrupted with an important message. Therefore, I recommend to do practice sessions with all other Assistants muted, which can be done with a Startup Profile for example.
+
+How the Driving Coach interprets the telemetry data and what instructions will be given by him is largely determined by the instructions. Especially the "Coaching.Corner.Approaching" instruction has a big influence. Let's have a look at the default instruction:
+
+	Evaluate the data from the last lap below and take a look at corner %corner%. Tell me the two most important areas for improvement for this particular corner. The shorter the time through the corner and the following section, the better. Only mention aspects that I can actually influence, such as braking point and brake pressure, start of acceleration, pedal and steering smoothness, line choice and so on. If the performance of the corner and the following section was already better than in the reference lap, mention only that. Keep your answer extremly short (around 25 to 35 words) without explanations and use the imperative. Think twice, before answering.
+	
+	%telemetry%
+
+Important is here the restriction to a short message (25 to 35 words) and the focus on driver inputs. However, you can change that, if you want different corner hints from the Coach or longer explanations, for example. But bear in mind, that these instructions will be given while you are driving, so keeping them short might be a good idea. If you experiment with the length of the Coach's corner hints by increasing the number of words, for example, be sure to adjust the [race settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#race-settings) "Coach: Time between Instructions" and "Coach: Distance before Corner" in the "Session Database" as well.
+
+### Automatic activation of coaching mode
+
+Normally you will only use the telemetry-based coaching during practice sessions. And maybe you want to have the coach on your side in each practice session. Always having to ask the coach to come along can become boring with time. But it is easy to automate that using the [*Reasoning* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#reasoning-booster).
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Driving%20Coach%20Startup.JPG)
+
+If you want to use this for your own setup, here is the rule text, so you can copy it:
+
+	{All: [?Session.Type = 2], {None: [?Coaching.Started]}} =>
+			(Call: Assistant.Call(startTelemetryCoaching, false)), (Set: Coaching.Started),
+			(Call: Assistant.Speak("Kim here. I'll start my computer. Run some warmup laps and then we will have a look at the telemetry."))
+
+	[?Session.Type != 2] => (Call: Assistant.Call(finishTelemetryCoaching, false)), (Clear: Coaching.Started)
+
+Replace "Kim" with the name of your Driving Coach.
+
+Expert Notes: *startTelemetryCoaching* and *finishTelemetryCoaching* are methods of the *DrivingCoach* class, the session type **2** represents *practice*, **3** stands for *qualifying* and **4** for a *race* session.
+
+## How it works
 
 Beside using an LLM to interact with the driver, the Driving Coach uses the same rule-based AI engine as the other Assistants. Therefore, the Driving Coach has the same understanding of the current race situation as the other Assistants. As you already might have guessed, this knowledge is used to supply the data to the LLM using the [Instructions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#instructions) described above.
 
-Unlike the other assistants, whose knowledge base, i.e. their memory, is deleted at the end of a session, with Aiden this remains until the start of the next session. This makes it possible to analyze and discuss various aspects of the session with Aiden after the end of a session. This retained memory covers everything from the performance information like lap and sector times, as well as position information and also includes handling information, if this was enabled during the session.
- 
+Unlike the other Assistants, whose knowledge base, i.e. their memory, is deleted at the end of a session, Aidens memory will still be around until the start of the next session. This makes it possible to analyze and discuss various aspects of the session with Aiden after the end of a session. This retained memory covers everything from the performance information like lap and sector times, as well as position information and also includes handling information, if this was enabled during the session.
+
+The active coaching based on lap telemetry data deserves a more detailed explanation. The apporach to enable the Driving Coach to understand the telemetry data is a three step process. In the first step a special alorithm using an ML model identifies the most important driver input related variables that affect the time used through a part of the track based on the sections defined in the track map and extracts important high-level information from the raw telemetry data. This information is converted into a JSON format, which looks like this:
+
+	{
+	  "Driver": "Oliver Juwig",
+	  "Lap": 3,
+	  "MaxGear": 6,
+	  "MaxLateralGForce": 2.66,
+	  "MaxRPM": 7708,
+	  "MaxSpeed": "244 km\/h",
+	  "Sections": [
+		{
+		  "Apex": {
+			"Duration": "0.85 Seconds",
+			"Gear": 2,
+			"LateralGForce": 1.16,
+			"Length": "26.9 Meter",
+			"Phase": "Rolling",
+			"RPM": 4391,
+			"Speed": "66 km\/h",
+			"Start": "19457.9 Meter"
+		  },
+		  "Curvature": -2.39,
+		  "Direction": "Right",
+		  "Entry": {
+			"ABSActivations": "Okay",
+			"BrakeCorrections": 0,
+			"BrakePressureRampUp": "35.2 Meter",
+			"BrakeSmoothness": "Okay",
+			"Duration": "2.43 Seconds",
+			"Length": "207.6 Meter",
+			"MaxBrakePressure": "89 Percent",
+			"Phase": "Braking",
+			"Start": "16557.4 Meter"
+		  },
+		  "Exit": {
+			"Duration": "6.21 Seconds",
+			"Gear": 2,
+			"Length": "786.9 Meter",
+			"Phase": "Accelerating",
+			"RPM": 5151,
+			"Speed": "161 km\/h",
+			"Start": "16557.4 Meter",
+			"TCActivations": "24 Percent",
+			"ThrottleCorrections": 0,
+			"ThrottleSmoothness": "Okay"
+		  },
+		  "Length": "1021.4 Meter",
+		  "Nr": 2,
+		  "SteeringCorrections": 7,
+		  "SteeringSmoothness": "77 Percent",
+		  "Time": "9.49 Seconds",
+		  "Type": "Corner"
+		},
+		{
+		  "Apex": {
+			"Duration": "0.82 Seconds",
+			"Gear": 3,
+			"LateralGForce": 0.95,
+			"Length": "11.8 Meter",
+			"Phase": "Rolling",
+			"RPM": 4931,
+			"Speed": "99 km\/h",
+			"Start": "29169.8 Meter"
+		  },
+		  "Curvature": -2.68,
+		  "Direction": "Left",
+		  "Entry": {
+			"ABSActivations": "Okay",
+			"BrakeCorrections": 1,
+			"BrakePressureRampUp": "0.0 Meter",
+			"BrakeSmoothness": "Okay",
+			"Duration": "1.44 Seconds",
+			"Length": "210.4 Meter",
+			"MaxBrakePressure": "82 Percent",
+			"Phase": "Braking",
+			"Start": "26615.9 Meter"
+		  },
+		  "Exit": {
+			"Duration": "2.05 Seconds",
+			"Gear": 3,
+			"Length": "271.8 Meter",
+			"Phase": "Accelerating",
+			"RPM": 5270,
+			"Speed": "132 km\/h",
+			"Start": "26615.9 Meter",
+			"TCActivations": "Okay",
+			"ThrottleCorrections": 0,
+			"ThrottleSmoothness": "Okay"
+		  },
+		  "Length": "494.1 Meter",
+		  "Nr": 2,
+		  "SteeringCorrections": 0,
+		  "SteeringSmoothness": "Okay",
+		  "Time": "4.31 Seconds",
+		  "Type": "Corner"
+		},
+		{
+		  "AvgSpeed": "170 km\/h",
+		  "Length": "196.0 Meter",
+		  "MaxSpeed": "190 km\/h",
+		  "MinSpeed": "134 km\/h",
+		  "Time": "4.10 Seconds",
+		  "Type": "Straight"
+		}
+	  ]
+	}
+
+In the second step a specialized set of rules in the [Rule Engine](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-engine) converts this information into some high-level driver errors "Braking is too hard" (i.e. braking late with too much brake pressure thereby triggering accessive ABS activations). This information together with the above JSON object is then presented to the LLM of Aiden together with very detailed, context specific instructions and explanations. The instructions for the Driving Coach has already been discussed [above](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Driving-Coach#instructions). Especially for the telemetry-based coaching they are very important, because they contain a lot of information about driving technique, which may not be available to a pre-trained LLM in this level of detail. The instructions are based on my own experiences for a smooth, natural and fast driving style. They are not suitable to become an alien, since this type of drivers typically are using special driving techniques that won't work in a real car and espcially not for the average driver, for example. However, you can change the instructions for Aiden, so that it steers you in a direction of any driving style, but this can be very time-consuming process. Welcome in the exciting world of [prompt engineering](https://en.wikipedia.org/wiki/Prompt_engineering).
+
+### About attention deficits, hallucinations and other funny stuff
+
+The Driving Coach does not tell you the truth all the time and occasionally even makes things up. Therefore always double check the recommendations and instructions given by the Coach against your own experiences and expectations. However, the deviations from the "truth" are sometimes very sublte and hard to detect. But what is the reason for this:
+
+  1. A large language model simulates intelligence. Although it is doing this really well, the consant feedback loop of self-aware thinking is missing. An LLM does not really understand the topic it is talking about, it just derives the probability of words in the given context. Since there is also random factor in play, it can happen, that an LLM creates answers that sound totally plausible, but are utterly wrong.
+  
+  2. LLMs, especially non-premium models, can also have something called attention deficit. They are not good in following multiple, mostly indepedent chain of thoughts at the same time. The Driving Coach is provided with a lot of data, when you interact with him. Standings, handling information, session and car state, telemetry information, just to name a few. It is therefore possible that the Coach is not using an important information, although it is available. Sometimes it helps in this case to tell the Coach that he has this informtion and he will work with it then.
+  
+  3. Especially in the case of telemetry-based coaching it is very important that the data quality is as good as it can get. The Coach will be provided with a high level condensed summary of the telemetry data (see above) to work with. To create this summary the telemetry data is split along the defined sections of the given track. If this sections are not well set, for example, if the car is already under full braking before the the corner starting point, the Coach will derive funny things from it. You have been warned...
+  
+In summary work with the Coach as you would work with ChatGPT. Always use your own brain as well. As LLMs get smarter, especially with the upcoming multi-level reasoning models like OpenAIs o1, we will see big improvements here. With its architecture, Simulator Controller is prepared to participate from this development.
+
 ## Troubleshooting
 
 For some tips n tricks for the best voice recognition experience, see the [corresponding chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Engineer#troubleshooting) in the documentation of Jona.
 
-A typical problem, which might happen, is that the Driving Coach does not wait with its answer until you have finished your question. This happens especially, when you are formulating very long questions. In this case, use the *Push-To-Talk* method "Hold & Press", which will prevent this.
+A typical problem which shows up in conversations with Aiden, is, that the Driving Coach does not wait with its answer until you have finished your question. This happens especially, when you are formulating very long questions. In this case, use the *Push-To-Talk* method "Hold & Talk", which will prevent this.
 
-As said above, using the "Azure" voice recognition engine is strongly recommend, because of its superior quality. When using the "Dektop" service, which is builtin to the Windows operating system, you will encounter wrong recognitions here and there, esppecially when formulating long questions. To get the best recognition quality with the "Desktop" recognition engine, you can train your computer for your pronounciation. Follow the instructions found in the [Microsoft documentation](https://support.microsoft.com/en-us/windows/use-voice-recognition-in-windows-83ff75bd-63eb-0b6c-18d4-6fae94050571).
+Another important aspect is the support for different languages, which are in theory supported by Simulator Controller. Although an LLM can support multiple languages at the same time, only premium models and for the most part paid models have been trained with enough international data. Therefore I strongly recommend to use English as your conversation language with Aiden, especially when using a free or even an open souce model.
+
+As said above, using the "Azure" or the "Google" voice recognition engine is strongly recommended, because of its superior quality. When using the "Dektop" service, which is builtin to the Windows operating system, you will encounter wrong recognitions here and there, esppecially when formulating long questions. To get the best recognition quality with the "Desktop" recognition engine, you can train your computer for your pronounciation. Follow the instructions found in the [Microsoft documentation](https://support.microsoft.com/en-us/windows/use-voice-recognition-in-windows-83ff75bd-63eb-0b6c-18d4-6fae94050571).
