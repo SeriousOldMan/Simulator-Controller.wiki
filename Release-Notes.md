@@ -2,9 +2,12 @@
   1. Minor bugfixes, as always
   2. Documentation updates here and there, as always
   3. Fixed a rare bug in the handling of deactivated voice recognition, which caused unnecessary error messages popping up.
-  4. The progress bar will not open up in the "Solo Center", if data is exported in the background, because auto save is enabled.
-  5. Track sections can be automatically created in the Telemetry Viewer based on the currently selected telemetry data. Enter the "Edit" mode in the track map and use the "Scan" button. Since this is a heuristical approach, please check (and edit) the created section starting points afterwards.
-  6. The Driving Coach will also use automatically generated track sections if none are yet configured for the given track.
+  4. Fixed a bug in "Solo Center" which prevented auto saving of session, when auto exporting was enabled.
+  5. The progress bar will not open up in the "Solo Center", if data is exported in the background, because auto save is enabled.
+  6. Track sections will now automatically be detected, if required.
+     - You can use the new "Scan" method while in the "Edit" mode of the track map in the Telemetry Viewer. Track sections will be created based on the currently selected telemetry data. Since this is a heuristical approach, please check (and edit) the created section starting points afterwards. Once you are fine with the track sections, store them permanently using the "Save" button.
+     - The Telemetry Viewer will also create track sections on the fly, if no sections have been created and stored together with the track in the session database so far. Since this is using a quite complex data analysis, it takes a few seconds each time, and it is also not perfect, as just mentioned. Therefore I recommend to do it once and store the track sections into the session database.
+     - The Driving Coach will also use automatically generated track sections if none are yet configured for the given track. Same remarks apply here.
   7. New "On-track Coaching" function in the [startup profile](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles), which automatically starts telemetry based coaching and on-track coaching by the Driving Coach when this startup profile is active.
   8. On-track coaching can now also enabled from the tray menu of the "Simulator Controller" process.
   9. Additional arguments for the controller action functions [*startTelemetryCoaching* and *startTrackCoaching*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#actions), that let you control whether the Driving Coach will confirm the command.
