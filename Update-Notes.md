@@ -35,9 +35,13 @@ Although the code, that handles all the update tasks, is integrated into *Simula
 
 Note: Some of you might want to have more control. No problem. All the files in the *Simulator Controller\Config*, *Simulator Controller\Translations*, *Simulator Controller\Grammars*, *Simulator Controller\Rules* and other folders are human readable and using a text editor and some *Diff* tool, you can do everything the automated procedure does on its own. But be sure to make a backup copy of all the files, just for the peace of mind. Attention: These files use a two-byte character set, so be sure to use an editor that can handle this.
 
-## Release 6.0.3
+## Release 6.1.0
 
-No manual updates necessary.
+This time you have to care for two things:
+
+1. The databse content for *Le Mans Ultimate* has been cleared by this release. The reason for this is that in the past the content for a given car has been stored under the name of a team and not under the name of a car model. Since from now on car models are used as database key. You will find the content that has been collected in the past in the folder [Desktop]\LMU.archive. All files here can be accessed using a normal text editor and you may manually consolidate them under the correct car model name into the new database located in [Documents]\Simulator Controller\Database\User\LMU, once you have driven a few laps with that car already.
+
+2. The definition of the controller action "RepairRequest" for *iRacing* has changed. If you are using this controller action, start "Simulator Setup", goto the configuration page of the simulators, remove the binding for the "RepairRequest" action and recreate it.
 
 ***
 

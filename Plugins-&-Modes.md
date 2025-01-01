@@ -325,11 +325,14 @@ All Race Assistants can be temporarily instructed with a couple of voice command
 It is possible, although not much fun, to use Jona without its natural language interface. Only the pitstop planning and setup capabilities are available in this configuration, but it is still useful. You can use the following parameters to connect these actions to your controller hardware:
 
 	assistantCommands: PitstopPlan *function*, DriverSwapPlan *function*, PitstopPrepare *function*,
+					   FuelRatioOptimize *function*,
 					   Call *callFunction*, Accept *acceptFunction*, Reject *rejectFunction*,
 					   Interrupt *interruptFunction*, Mute *muteFunction*, Unmute *unmuteFunction*,
 					   InformationRequest *requestFunction* *command* [*arguments*], ...
 	
 All these command actions will be bound to the plugin itself, thereby are available all the time, and only unary functions are supported here. By using this actions, you will be able to use Jona with voice output, but no voice control, thereby getting most of the support from Jona, but you have to use an *oldschool* interface to control the engineer actions. To *answer* "Yes" to one of the questions of Jona, you must supply a controller function, for example a push button function, to the *Accept* parameter and for "No", you must use the *Reject* parameter. A little bit different is the *Call* action. This action will activate Jona and will make it the active listening dialog partner for voice control by the push of a button. This is similar to issuing the "Hey Jona" activation command. With *Interrupt* you can interrupt the currently running speech of Jona, and last but not least, you can use *Mute* and *Unmute*, when you temporarely want to deactivate voice ouput for Jona.
+
+Note: The *FuelRatioOptimize* is available only when using *Le Mans Ultimate*.
 
 Furthermore, you can request a lot of information from Jona, mostly about the current state of your car. Thefore, you can supply the *InformationRequest* parameter multiple times.
 
@@ -406,7 +409,7 @@ These additional commands are available:
 | ------ | ------ |
 | StrategyCancel | Cancels the current strategy. Cato will not have any strategy information from now on. |
 | StrategyRecommend | Cato will try to update the currently active strategy according to the current situation. Very useful after an unplanned pitstop or a sudden weather change. |
-| FCYRecommend | This command can be triggered, when the track is under Full Course Yellow with pitstops allowed. Cato  |
+| FCYRecommend | This command can be triggered, when the track is under Full Course Yellow with pitstops allowed. Cato will then check whether a pitstop under full course yellow will have a strategical benefit.  |
 | PitstopRecommend | Cato will try to determine the best possible lap for the next pitstop. Possible undercuts will be taken into account as well as the traffic situation after the pitstop. |
 
 Furthermore, you can request a lot of information from Cato about the current race situation. Thefore, you can supply the *InformationRequest* parameter multiple times.
@@ -618,6 +621,7 @@ See the following table for the supported Assistant commands.
 | Command | Description |
 | ------ | ------ |
 | InformationRequest {command} | With *InformationRequest*, you can request a lot of information from your Race Assistants without using voice commands. Please see the documentation for the [Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) plugin and for the [Race Strategist](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) plugin, for an overview what information can be requested. |
+| FCYRecommend | This command can be triggered, when the track is under Full Course Yellow with pitstops allowed. The Race Strategist will then check whether a pitstop under full course yellow will have a strategical benefit.  |
 | PitstopRecommend | Asks the Virtual Race Strategist for a recommendation for the next pitstop. |
 | StrategyRecommend | Asks the Virtual Race Strategist to [recalculate and adjust the strategy](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#strategy-handling) based on the currently active strategy and the current race situation. Very useful after an unplanned pitstop. |
 | StrategyCancel | Asks the Virtual Race Strategist to drop the currently active strategy. |
@@ -740,6 +744,7 @@ See the following table for the supported Assistant commands.
 | Command | Description |
 | ------ | ------ |
 | InformationRequest {command} | With *InformationRequest*, you can request a lot of information from your Race Assistants without using voice commands. Please see the documentation for the [Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) plugin and for the [Race Strategist](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) plugin, for an overview what information can be requested. |
+| FCYRecommend | This command can be triggered, when the track is under Full Course Yellow with pitstops allowed. The Race Strategist will then check whether a pitstop under full course yellow will have a strategical benefit.  |
 | PitstopRecommend | Asks the Virtual Race Strategist for a recommendation for the next pitstop. |
 | StrategyRecommend | Asks the Virtual Race Strategist to [recalculate and adjust the strategy](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#strategy-handling) based on the currently active strategy and the current race situation. Very useful after an unplanned pitstop. |
 | StrategyCancel | Asks the Virtual Race Strategist to drop the currently active strategy. |
@@ -798,7 +803,7 @@ Note: You can use all these commands in the *pitstopCommands* list as well, whic
 
 ### Configuration
 
-First, you need to define, how to open and close the different Pitstop MFDs (aka Black Boxes) in *iRacing*. Please supply the bindings you have defined in the "Controls" setup in *iRacing*.
+First, you can define+ how to open and close the different Pitstop MFDs (aka Black Boxes) in *iRacing*. This is actually optional, since the menu have not to be open for the control of the pitstop settings. Please supply the bindings you have defined in the "Controls" setup in *iRacing*.
 
 	togglePitstopFuelMFD: *toggleHotkey*; togglePitstopTyreMFD: *toggleHotkey*;
 	pitstopMFDMode: Event | Input | Play | Raw | Default
@@ -823,6 +828,10 @@ See the following table for the supported settings:
 | Refuel | Increment or decrement the refuel amount. Supports the additional increments argument. |
 | NoRefuel | Sets the refuel amount to zero, thereby skipping refueling. |
 | TyreChange | Toggles, whether tyres will be changed at the pitstop. |
+| TyreChangeFrontLeft | Toggles, whether the front left tyre will be changed at the pitstop. |
+| TyreChangeFrontRight | Toggles, whether the front right tyre will be changed at the pitstop. |
+| TyreChangeRearLeft | Toggles, whether the rear left tyre will be changed at the pitstop. |
+| TyreChangeRearRight | Toggles, whether the rear right tyre will be changed at the pitstop. |
 | TyreCompound | Cycles through the available tyre compounds. |
 | TyreAllAround | Change the pressure for all tyres at once. Supports the additional increments argument. |
 | TyreFrontLeft | Change the pressure for the front left tyre. Supports the additional increments argument. |
@@ -847,6 +856,7 @@ See the following table for the supported Assistant commands.
 | Command | Description |
 | ------ | ------ |
 | InformationRequest {command} | With *InformationRequest*, you can request a lot of information from your Race Assistants without using voice commands. Please see the documentation for the [Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) plugin and for the [Race Strategist](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) plugin, for an overview what information can be requested. |
+| FCYRecommend | This command can be triggered, when the track is under Full Course Yellow with pitstops allowed. The Race Strategist will then check whether a pitstop under full course yellow will have a strategical benefit.  |
 | PitstopRecommend | Asks the virtual Eace Strategist for a recommendation for the next pitstop. |
 | StrategyRecommend | Asks the Virtual Race Strategist to [recalculate and adjust the strategy](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#strategy-handling) based on the currently active strategy and the current race situation. Very useful after an unplanned pitstop. |
 | StrategyCancel | Asks the Virtual Race Strategist to drop the currently active strategy. |
@@ -859,6 +869,10 @@ See the following table for the supported Assistant commands.
 See the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) for the "Race Engineer" plugin above for more information on *PitstopPlan*, *DriverSwapPlan*, *PitstopPrepare*, *Accept* and *Reject* and the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) for the "Race Strategist" plugin above for more information on *PitstopRecommend* or *StrategyCancel*.
 
 Note: For convenience, all commands available for the *assistantCommands* parameter, may also be passed to the *pitstopCommands* parameter, thereby including all these commands in the "Pitstop" mode.
+
+### Special notes for *iRacing*
+
+*iRacing* does not provide tyre pressure data in the API while you are out on the track and any calculation of cold pressures for changing tyres will end up in a desaster. Therefore, the handling of tyres during pitstop is disabled by default for the Race Engineer. You can change that using a setting in the "Session Database", but then be sure to check the pressures.
 
 ## Plugin *RF2*
 
@@ -895,9 +909,9 @@ Note: You can use all these commands in the *pitstopCommands* list as well, whic
 
 ### Configuration
 
-First, you need to define, how to open and close the Pitstop MFD (aka HUD) in *rFactor 2*. Please supply the bindings you have defined in the controller setup in *rFactor 2*.
+First, you can define, how to open and close the Pitstop MFD (aka HUD) in *rFactor 2*. This is actually optional, since the menu have not to be open for the control of the pitstop settings. If you want to use the "PitstopRequest" controller action (see below), supply an argument for *pitstopRequest*. Please supply the bindings you have defined in the controller setup in *rFactor 2*.
 
-	openPitstopMFD: *openHotkey*; closePitstopMFD: *closeHotkey*;
+	openPitstopMFD: *openHotkey*; closePitstopMFD: *closeHotkey*; requestPitstop: *requestPitstopHotkey*;
 	pitstopMFDMode: Event | Input | Play | Raw | Default
 
 The parameter *pitstopMFDMode* determines, how the communication to the simulator is handled. You can try different values for this parameter, if the Pitstop MFD does not open. Simulator Controller simulates keyboard input for the simulator and there are different ways to do that. These are named "Event", Input", "Play", "Raw" and "Default". For whatever reason, there is not the one method, which works for every Windows installation. For me, "Event" works best and is therefore the standard, if you don't supply the parameter.
@@ -916,6 +930,8 @@ See the following table for the supported settings:
 | Refuel | Increment or decrement the refuel amount. Supports the additional increments argument. |
 | NoRefuel | Sets the refuel amount to zero, thereby skipping refueling. |
 | TyreCompound | Cycles through the available tyre compounds. |
+| TyreCompoundFront | Cycles through the available tyre compounds for the front axle. |
+| TyreCompoundRear | Cycles through the available tyre compounds for the rear axle. |
 | TyreAllAround | Change the pressure for all tyres at once. Supports the additional increments argument. |
 | TyreFrontLeft | Change the pressure for the front left tyre. Supports the additional increments argument. |
 | TyreFrontRight | Change the pressure for the front right tyre. Supports the additional increments argument. |
@@ -923,6 +939,7 @@ See the following table for the supported settings:
 | TyreRearRight | Change the pressure for the rear right tyre. Supports the additional increments argument. |
 | DriverSelect | Selects the driver for the next stint in a multiplayer team race. |
 | RepairRequest | Cycles through the available repair options. |
+| PitstopRequest | Requests or unrequests a pitstop. |
 
 Beside controlling the pitstop settings from the button box, most of the settings are also available as actions, which can be bound to external event sources. See the list of [actions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#actions) for more information.
 
@@ -940,6 +957,7 @@ See the following table for the supported Assistant commands.
 | Command | Description |
 | ------ | ------ |
 | InformationRequest {command} | With *InformationRequest*, you can request a lot of information from your Race Assistants without using voice commands. Please see the documentation for the [Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) plugin and for the [Race Strategist](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) plugin, for an overview what information can be requested. |
+| FCYRecommend | This command can be triggered, when the track is under Full Course Yellow with pitstops allowed. The Race Strategist will then check whether a pitstop under full course yellow will have a strategical benefit.  |
 | PitstopRecommend | Asks the Virtual Race Strategist for a recommendation for the next pitstop. |
 | StrategyRecommend | Asks the Virtual Race Strategist to [recalculate and adjust the strategy](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#strategy-handling) based on the currently active strategy and the current race situation. Very useful after an unplanned pitstop. |
 | StrategyCancel | Asks the Virtual Race Strategist to drop the currently active strategy. |
@@ -1021,6 +1039,8 @@ See the following table for the supported settings:
 | Refuel | Increment or decrement the refuel amount. Supports the additional increments argument. |
 | NoRefuel | Sets the refuel amount to zero, thereby skipping refueling. |
 | TyreChange | Toggles, whether you want to change the tyres at the next pitstop or not. |
+| TyreChangeFront | Toggles, whether you want to change the front tyres at the next pitstop or not. |
+| TyreChangeRear | Toggles, whether you want to change the rear tyres at the next pitstop or not. |
 | TyreCompound | Cycles through the available tyre compounds. |
 | SuspensionRepair | Toggles the repair of the suspension components. |
 | BodyworkRepair | Toggles the repair of all the bodywork and aerodynamic elements. |
@@ -1041,6 +1061,7 @@ See the following table for the supported Assistant commands.
 | Command | Description |
 | ------ | ------ |
 | InformationRequest {command} | With *InformationRequest*, you can request a lot of information from your Race Assistants without using voice commands. Please see the documentation for the [Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) plugin and for the [Race Strategist](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) plugin, for an overview what information can be requested. |
+| FCYRecommend | This command can be triggered, when the track is under Full Course Yellow with pitstops allowed. The Race Strategist will then check whether a pitstop under full course yellow will have a strategical benefit.  |
 | PitstopRecommend | Asks the Virtual Race Strategist for a recommendation for the next pitstop. |
 | StrategyRecommend | Asks the Virtual Race Strategist to [recalculate and adjust the strategy](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#strategy-handling) based on the currently active strategy and the current race situation. Very useful after an unplanned pitstop. |
 | StrategyCancel | Asks the Virtual Race Strategist to drop the currently active strategy. |
@@ -1148,6 +1169,7 @@ See the following table for the supported Assistant commands.
 | Command | Description |
 | ------ | ------ |
 | InformationRequest {command} | With *InformationRequest*, you can request a lot of information from your Race Assistants without using voice commands. Please see the documentation for the [Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) plugin and for the [Race Strategist](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) plugin, for an overview what information can be requested. |
+| FCYRecommend | This command can be triggered, when the track is under Full Course Yellow with pitstops allowed. The Race Strategist will then check whether a pitstop under full course yellow will have a strategical benefit.  |
 | PitstopRecommend | Asks the Virtual Race Strategist for a recommendation for the next pitstop. |
 | StrategyRecommend | Asks the Virtual Race Strategist to [recalculate and adjust the strategy](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#strategy-handling) based on the currently active strategy and the current race situation. Very useful after an unplanned pitstop. |
 | StrategyCancel | Asks the Virtual Race Strategist to drop the currently active strategy. |
@@ -1249,6 +1271,7 @@ See the following table for the supported assistant commands.
 | Command | Description |
 | ------ | ------ |
 | InformationRequest {command} | With *InformationRequest*, you can request a lot of information from your race assistants without using voice commands. Please see the documentation for the [Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) plugin and for the [Race Strategist](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) plugin, for an overview what information can be requested. |
+| FCYRecommend | This command can be triggered, when the track is under Full Course Yellow with pitstops allowed. The Race Strategist will then check whether a pitstop under full course yellow will have a strategical benefit.  |
 | PitstopRecommend | Asks the virtual race strategist for a recommendation for the next pitstop. This commadn is most useful, when no strategy is currently active. |
 | StrategyRecommend | Asks the Virtual Race Strategist to [recalculate and adjust the strategy](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#strategy-handling) based on the currently active strategy and the current race situation. Very useful after an unplanned pitstop. |
 | StrategyCancel | Asks the virtual race strategist to drop the currently active strategy. |
@@ -1305,9 +1328,9 @@ Note: You can use all these commands in the *pitstopCommands* list as well, whic
 
 ### Configuration
 
-First, you need to define, how to open and close the Pitstop MFD (aka HUD) in *Le Mans Ultimate*. Please supply the bindings you have defined in the controller setup in *Le Mans Ultimate*.
+First, you can define, how to open and close the Pitstop MFD (aka HUD) in *Le Mans Ultimate*. This is actually optional, since the menu have not to be open for the control of the pitstop settings. If you want to use the "PitstopRequest" controller action (see below), supply an argument for *pitstopRequest*. Please supply the bindings you have defined in the controller setup in *Le Mans Ultimate*.
 
-	openPitstopMFD: *openHotkey*; closePitstopMFD: *closeHotkey*;
+	openPitstopMFD: *openHotkey*; closePitstopMFD: *closeHotkey*; requestPitstop: *requestPitstopHotkey*;
 	pitstopMFDMode: Event | Input | Play | Raw | Default
 
 The parameter *pitstopMFDMode* determines, how the communication to the simulator is handled. You can try different values for this parameter, if the Pitstop MFD does not open. Simulator Controller simulates keyboard input for the simulator and there are different ways to do that. These are named "Event", Input", "Play", "Raw" and "Default". For whatever reason, there is not the one method, which works for every Windows installation. For me, "Event" works best and is therefore the standard, if you don't supply the parameter.
@@ -1325,14 +1348,21 @@ See the following table for the supported settings:
 | ------ | ------ |
 | Refuel | Increment or decrement the refuel amount. Supports the additional increments argument. |
 | NoRefuel | Sets the refuel amount to zero, thereby skipping refueling. |
-| TyreCompound | Cycles through the available tyre compounds. |
+| TyreCompound | Cycles through the available tyre compounds for all tyres. |
+| TyreCompoundFrontLeft | Cycles through the available tyre compounds for the front left tyre. |
+| TyreCompoundFrontRight | Cycles through the available tyre compounds for the front right tyre. |
+| TyreCompoundRearLeft | Cycles through the available tyre compounds for the rear left tyre. |
+| TyreCompoundRearRight | Cycles through the available tyre compounds for the rear right tyre. |
 | TyreAllAround | Change the pressure for all tyres at once. Supports the additional increments argument. |
 | TyreFrontLeft | Change the pressure for the front left tyre. Supports the additional increments argument. |
 | TyreFrontRight | Change the pressure for the front right tyre. Supports the additional increments argument. |
 | TyreRearLeft | Change the pressure for the rear left tyre. Supports the additional increments argument. |
 | TyreRearRight | Change the pressure for the rear right tyre. Supports the additional increments argument. |
 | DriverSelect | Selects the driver for the next stint in a multiplayer team race. |
-| RepairRequest | Cycles through the available repair options. |
+| SuspensionRepair | Toggles the repair of the suspension components. |
+| BodyworkRepair | Toggles the repair of all the bodywork. |
+| BrakeChange | Toggles the replacement of the brake pads. |
+| PitstopRequest | Requests or unrequests a pitstop. |
 
 Beside controlling the pitstop settings from the button box, most of the settings are also available as actions, which can be bound to external event sources. See the list of [actions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#actions) for more information.
 
@@ -1350,9 +1380,11 @@ See the following table for the supported Assistant commands.
 | Command | Description |
 | ------ | ------ |
 | InformationRequest {command} | With *InformationRequest*, you can request a lot of information from your Race Assistants without using voice commands. Please see the documentation for the [Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) plugin and for the [Race Strategist](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-strategist) plugin, for an overview what information can be requested. |
+| FCYRecommend | This command can be triggered, when the track is under Full Course Yellow with pitstops allowed. The Race Strategist will then check whether a pitstop under full course yellow will have a strategical benefit.  |
 | PitstopRecommend | Asks the Virtual Race Strategist for a recommendation for the next pitstop. |
 | StrategyRecommend | Asks the Virtual Race Strategist to [recalculate and adjust the strategy](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Virtual-Race-Strategist#strategy-handling) based on the currently active strategy and the current race situation. Very useful after an unplanned pitstop. |
 | StrategyCancel | Asks the Virtual Race Strategist to drop the currently active strategy. |
+| FuelRatioOptimize | Requests a recalcualtion of the fuel ratio by the Virtual Race Engineer. |
 | PitstopPlan | Requests a pitstop plan from the Virtual Race Engineer. |
 | DriverSwapPlan | Requests a pitstop plan for the next driver in a team session from the Virtual Race Engineer. |
 | PitstopPrepare | Requests Jona to transfer the values from the current pitstop plan to the Pitstop MFD. |
@@ -1369,7 +1401,39 @@ For *Le Mans Ultimate*, you need to install a plugin into a special location for
 
 ### Special notes for *Le Mans Ultimate*
 
-The *Le Mans Ultimate* data API (similar to *rFactor 2*) does not provide a car model field and also no dedicated race number for each car. There is only one field that provides a combination of car model, team name, race number and other information. Not all components are there all the time and the format of the field content is not consistent. The "LMU" plugin parses this field and extracts as much information as possible. But it can happen, that several cars with the same race number are on the grid. In this case, the plugin generates synthetical race numbers starting from **1** to keep things working. Also it is possible that the car model is more like the team name and so on. Please blame the developers of *rFactor 2* and *Le Mans Ultimate* for this mess.
+1. The *Le Mans Ultimate* shared memory API (inherited from *rFactor 2*) does not provide a car model field and also no dedicated race number for each car. There is only one field that provides a combination of car model, team name, race number and other information. Not all components are there all the time and the format of the field content is not consistent. The "LMU" plugin parses this field and extracts as much information as possible. But it can happen, that several cars with the same race number are on the grid. In this case, the plugin generates synthetical race numbers starting from **1** to keep things working. Please blame the developers of *rFactor 2* and *Le Mans Ultimate* for this mess.
+
+2. *Le Mans Ultimate* currently does not support drivers swaps, although it has already been announced for an upcoming release. The "DriverSelect" action therefore does nothing.
+
+3. It sometimes happens that driver names contain corrupt characters. Looks like a different interpretation of character codings inherited by the *rFactor 2* data API.
+
+4. As usual, the Race Engineer calculates the energy fill up of an upcoming pitstop based on the fuel consumption of the recent laps.
+
+   - For Hypercars and LMGT3 cars the following applies:
+
+     When the Engineer announces the amount of fuel to be added for the next pitstop, the fuel amount will be divided by the *fuel ratio* as currently set in the pitstop menu of the HUD, before being used as the value for the virtual energy replenishment. So make sure, that your *fuel ratio* setting is as desired at the time, when the pitstop settings are changed.
+
+     Note: The *fuel ratio* implicitely includes the max fuel the car can carry, since the value can be greater than 1. Confusing, isn't it. This has the following implications at the moment:
+   
+       - The fuel ratio normally contain a certain amount of safety fuel, that assure that you will not run out of fuel with 100% energy consumption. But make sure you pit before dropping virtual energy to 0%. You can recalibrate the fuel ratio once you have driven a few laps using the "FuelRatioOptimize" action or the corresponding voice command of the Race Engineer. This will use your current fuel consumption for every 1% virtual energy plus the safety fuel specified in the settings to compute an optimal fuel ratio.
+	 
+	   - When working with the ["Setup Workbench"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench), it is important to set the max fuel the car can carry to fulfill the virtual energy constraints, which will be lower than the fuel capacity of the car on most tracks. Otherwise you will end up with strategies, which might be agianst the rules of the WEC. You can set the fuel capacity in the "Session Database" for a given car / track combination, once you have dialed your numbers (it may have been set there already for you by the Assistants, but be sure to correct the value, once you have found a perfect fuel ratio). Then use the "Initialize from Database" command in the "Session" menu of "Setup Workbench", before you simulate your strategy.
+
+     Another important aspect of the virtual energy system is that the setting in the pitstop menu of *Le Mans Ultimate* does not define how much energy has to be added at the next pitstop, but instead specifies the energy amount that will be available, when you leave the pit. This will be taken automatically into account when the refuel amount is calculated, but this is only correct at the current lap. So don't wait too long before you go to the pit or let the Engineer create a new pitstop plan, just before coming to the pit.
+   
+     When running on a pre-defined strategy, refueling calculation works a bit different. The Strategist and the Engineer will tell you the lap you have to come in. The calculation of the virtual energy will be exact for this particular lap. Of course youcan come in later, if you have still some virtual energy left, but then you may have to correct the virtual energy level by this number of laps, at least if the next stint will be your last one. Said all that, please take a look at the [setting "Engineer: Adjust virtual energy level for pitstop"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Settings) of the "Session Database".
+
+  - LMP2 cars have a *classical* fuel capacity, so virtual energy and fuel ratio does not apply here. Nevertheless, the way the refueling calculation works, is the same as for Hypercars and LMGT3s. This means, that the calculation made by the Engineer is based on the amount of fuel to be added, whereas the pitstop menu specifies the amount of fuel in the tank, when the car leaves the pit. Conversion between these two models are automatic, but you may also want to take a look at the [setting "Engineer: Adjust virtual energy level for pitstop"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Settings) of the "Session Database", as discussed above.
+
+5. Additionally, the Race Engineer can only handle identical tyre compounds for all four tyres and can only change all four tyres together. You may, however adjust this manually once the Engineer has prepared the pitstop. This may change with a future release.
+
+   When the Race Engineer determines the currently mounted tyre compound, he always looks at the front left tyre as a reference.
+
+6. When it comes to tyre compounds, there are also some aspects to consider:
+   - Hypercars can use in general four different compounds, Soft, Medium, Hard and Wet, which are mapped to Dry (S), Dry (M), Dry (H) and Wet. But not all compounds may be available in a given season or on a given track. The Engineer on its own, will never change the compound mixture, when changing tyres. If you are using a pre-defined strategy which is handled by the Strategist, be sure to set the tyre set count for those compounds which are not available for the race to zero. This ensures that those tyre compounds will not be used during the race.
+   - The available tyre compounds for LMP2, GTE and GT3 are currently restricted to Medium and Wet, whic are mapped to Dry (M) and Wet.
+
+Lastly, the API of *Le Mans Ultimate* is partly based on a shared memory interface as *rFactor 2* and partly on a REST/JSON interface provided by the simulation engine. Especially the later requires a lot of text processing and therefore consumes quite some CPU cycles. Please test in practice sessions, whether your PC can handle all that, before using it in an important race.
 
 ## Plugin *Integration*
 
@@ -1537,6 +1601,7 @@ The content of the JSON file looks like this (depending on the current situation
 			"State": "Active",
 			"Fuel": 12.0,
 			"Lap": 10,
+			"Position": 7,
 			"PlannedPitstops": 2,
 			"RemainingPitstops": 2,
 			"TyreCompound": "Dry (Black)",
