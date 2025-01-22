@@ -70,6 +70,13 @@ Loading of settings is supported for:
 	   - Race Duration
 	   - Formation Lap
 	   - Post Race Lap
+	   - Pitstop rules (if active)
+	     - Pitstop Rule
+		 - Pitstop Window (Regular)
+		 - Refuel Rule
+		 - Tyre Change Rule
+		 - Available Tyre Sets
+		 - Stint Limit
 	 - Pitstop & Service
 	   - Pitstop Delta
 	   - Tyre Service Time
