@@ -4,7 +4,7 @@
 
 #### Simulation Support
   1. Better integration with the weather forecast data of *rFactor 2*
-  2. Full support of hybrid cars
+  2. Full support for hybrid and fully electric cars
   3. Support for new and also historic simulators
 
 #### Plugins
@@ -18,12 +18,11 @@
   5. Support for Time+1 session format
   6. Approaching corner braking point countdown
   7. Configurable priority for voice output between Spotter and other Assistants
-  8. Driving Coach uses corner names, if available
 
 #### Session Database
   1. Active validation of value ranges in settings definitions
   2. Integration with an upcoming REST/JSON realtime interface of Second Monitor
-  3. Associate corners in track map with names
+  3. Importer for telemtry data in IBT format
 
 #### Setup Workbench
   1. Collect telemetry data from multiple drivers and generate combined setup recommendations

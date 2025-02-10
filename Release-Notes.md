@@ -1,3 +1,23 @@
+## 6.1.6.0-release 02/14/25 (planned)
+  1. Minor bugfixes, as always
+  2. Documentation updates here and there, as always
+  3. Fixed a rare error where the session mode in a Startup Profile was reset to "Solo".
+  4. Fixed voice recognition test mode, which was broken for some time now.
+  5. The Telemetry Viewer now remebers the chosen layout and restores it the next time.
+  6. Improved detection of exact car location in the pitlane for *Assetto Corsa*, *Automobilista 2*, *Le Mans Ultimate*, *rFactor 2* and *iRacing*.
+  7. The Race Engineer now tries to prevent preparation of a pitstop while the car is in the pitlane, since the driver might actually doing a drive-through with engaged pit limiter. Since the processing is inherently asynchronous, there is still a chance that the pit limiter will be disengaged, if a pitstop is prepared while serving a penalty at the same time, but the chance for such a problem is reduced quite a lot.
+  8. Corners can now be given names in the track map. See the [revised documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#track--automation) for information on how to do this. If you have configured corner names, the Driving Coach may use the name rather than a simple number when referencing a corner.
+     - Corner names will be shown in the title bar or the inspector window of the Telemetry Viewer, if available.
+	 - They will also be included in the tool tips, if the mouse is hoovering above one of the section points in the track map of the "Session Database".
+     - Tool tips are now also available for section points in the track map of the Telemetry Viewer, and of course, the corner names will be shown there as well.
+  9. The Driving Coach will also use corner names, if available, to reference a specific corner.
+     - Corner names must have been defined for the track map (see item 8. above)
+     - The Driving Coach instructions have been updated. If you have tweaked your instructions, you may want to update and include your changes again.
+  10. [Expert] The meta information between <think> and </think> is now removed automatically from the answer, when models like deepseek-r1 are used.
+  11. [Internal] Improved handling of inter process messages in cases where message processing needs longer than usual.
+  
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-616), if you have tweaked your Drving Coach instructions.
+
 ## 6.1.5.0-release 02/07/25
   1. Minor bugfixes, as always
   2. Documentation updates here and there, as always
@@ -437,7 +457,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
      - New controller action ["TrackMapping"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-spotter) for the Race Spotter plugin, which toggles the track mapping on / off.
 	 - New [controller action functions *enableTrackMapping* and *disableTrackMapping*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#actions), which can be used to automate the track mapping.
 	 - The *Conversation* booster for the Race Spotter supports starting and stopping the track mapper by voice command (see below).
-	 - Track mapping can also be enabled ot disabled in the startup profiles.
+	 - Track mapping can also be enabled ot disabled in the Startup Profiles.
 	 - New icon in the Stream Deck icon set for the "TrackMapping" action.
   8. The key combination to request an unblocking of all executables in "Simulator Startup" has changed from Ctrl-Shift to Ctrl-Alt.
   9. A new LLM event has been defined for the [*Reasoning* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-spotter) of the Race Spotter. "blue_flag_alert" will be signalled, once a faster car appears in the mirror, that is at least one lap ahead. Revisit your event configuration, include the new events and define actions (for example flash a red light in your dashboard using SimHub, for example), if necessary.
