@@ -154,7 +154,7 @@ The previous examples are of course very simple. Therefore, before presenting th
 
 This validation script implements pitstop rules used in Formula 1 races at some time. In such a race, you are not allowed to refuel the car and you have to use at least two different dry tyre compounds, unless you have used a wet or an intermediate tyre set during the race.
 
-##### Builtin Predicates
+###### Builtin Predicates
 
 Although the logical predicates in *Prolog* look like function calls, the semantics are very different. First, as you can see in the "Formula 1" example above, an unlimited set of alternatives can be defined for a give predicate. These alternatives are called rules. And variables, which are identified by a leading question mark, can be used bi-directional. This is called unification, where a variable is bound to the value, which must be used to satisfy the logical constraints imposed by a given rule. If you want to learn rule programming, please read the documentation about the [rule engine](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine).
 
@@ -294,7 +294,7 @@ This means that the current scenario is considered valid, if at least two pitsto
 
 In this case, the current scenario is considered valid, when only soft tyre compounds have been used throughout the whole scenario.
 
-##### Builtin Functions
+###### Builtin Functions
 
   1. *totalFuel() => fuelAmount :: \<number\>, numRefuels :: \<integer\>*
   
