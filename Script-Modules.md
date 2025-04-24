@@ -14,8 +14,8 @@ Only one topic is defined, which is named "Simulator". It defines the following 
 
 | Function | Arguments                      | Description |
 |----------|--------------------------------|-------------|
-| read     | simulator, car, track          | Returns the full set of data provided by the *simulator* for the gicen *car* and *track* combination. The data is returned as string coded in "INI" format as [described in the Assistants documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#telemetry-integration). |
-| call     | simulator, command             | Sends the given command to the simulator. See the examples below to see some of the available commands. |
+| Read     | simulator, car, track          | Returns the full set of data provided by the *simulator* for the given *car* and *track* combination. The data is returned as string coded in "INI" format as [described in the Assistants documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#telemetry-integration). |
+| Call     | simulator, command             | Sends the given command to the simulator. See the examples below to see some of the available commands. |
 
 ## Module *Session*
 
@@ -82,14 +82,13 @@ This example demonstrates a conversation action which let you control the fuel r
 
 This example demonstrates many techniques to interface to a simulator. *Le Mans Ultimate* provide an HTTP-based API for which you can get the documentation uing a Swagger page while the simulator is running. With regards to the "Session" module, only the property *Session.Simulator* is used to make sure, that *Le Mans Ultimate* is actually running, before calling the HTTP API. Here is the full code:
 
-	-- Action: set_fuel_ratio
-	-- Activation: "Can you set the fuel ratio to 94 percent."
+	-- Action:      set_fuel_ratio
+	-- Activation:  "Can you set the fuel ratio to 94 percent."
 	-- Description: Call this, if the driver wants to assign a new value to the fuel ratio.
-	-- Parameters:
-	--    1: Name: newRatio
-	--       Type: Number
-	--       Required: Yes
-	--       Description: Represents the new value for fuel ratio. Must be a fractional value between 0 and 1. 
+	-- Parameters:  1: Name: newRatio
+	--                 Type: Number
+	--                 Required: Yes
+	--                 Description: Represents the new value for fuel ratio. Must be a fractional value between 0 and 1. 
 
 	require("Session")
 
@@ -141,3 +140,50 @@ This example demonstrates many techniques to interface to a simulator. *Le Mans 
 	else
 		Assistant.Speak("Are you kidding?")
 	end
+
+### Choosing service for selected tyres / axles
+
+This example demonstrates simulator specific coding of pitstop service requests. It represents an action which can be used to fulfill a driver command to the Engineer like "Do not change the tyres at the front axle." As you can see by the script, support is available for *Le Mans Ultimate*, *rFactor 2* and *iRacing*. A similar action for controlling the change of the rear tyres can be defined accordingly.
+
+	-- Action:      no_front_tyre_change
+	-- Activation:  "Do not change the tyres at the front axle."
+	-- Description: Call this, if the driver do not want to change the front tyres at the next pitstop.
+	-- Parameters:  -
+
+	require("Session")
+	require("Simulator")
+
+	if Session.Simulator == "Le Mans Ultimate" then
+		local JSON = require("lunajson")
+		local pitstop = JSON.decode(extern("httpGet")("http://localhost:6397/rest/garage/PitMenu/receivePitMenu"))
+
+		function lookup(data, name)
+			for ignore, candidate in ipairs(data) do
+				if candidate.name == name then
+					do return candidate end
+				end
+			end
+					
+			return false
+		end
+
+		local tire = lookup(pitstop, "FL TIRE:")
+
+		if tire then
+			tire.currentSetting = 0
+
+			lookup(pitstop, "FR TIRE:").currentSetting = 0
+
+			extern("httpPost")("http://localhost:6397/rest/garage/PitMenu/loadPitMenu", JSON.encode(pitstop))
+		else
+			Assistant.Speak("Cannot do this right now!")
+		end
+	elseif Session.Simulator == "rFactor 2" then
+		Simulator.Call("rFactor 2", "Pitstop=Decrease=Tyre Compound Front:20")
+	elseif Session.Simulator == "iRacing" then
+		Simulator.Call("iRacing", "Pitstop=Decrease=Tyre Change Front Left:20")
+		Simulator.Call("iRacing", "Pitstop=Decrease=Tyre Change Front Right:20")
+	else
+		Assistant.Speak("Are you kidding?")
+	end
+
