@@ -31,6 +31,7 @@
 
 #### Fixes
 
+  - Fixed a critical bug for the Race Strategist and the Race Engineer, that prevented the internal knowledge to be passed to the LLM, which prevented the LLM to answer any questions about the current session. Bug was introduced with the last release.
   - Fixed pitstop refueling for *rFactor 2* in case of non-linear fuel settings.
   - Fixed off by one error in the target lap of strategy controlled pitstops.
   - Fixed loading of lap-based strategies.
@@ -38,7 +39,7 @@
   - Fixed the issue analyzer of "Setup Workbench" for *rFactor 2* and *Le Mans Ultimate*. Previously, only oversteer events had been reported. Detecting oversteer events, especially when counter-steering, is still not very reliable, but this is due to invalid angular velocity data in the API.
   - Fixed "Initialize from Session" command for pitstops in the "Team Center" (had been broken with the last release).
   - Added missing reset of session state variables when a session is cleared in the "Team Center".
-  - Fixed a bug in the NEWS system that caused articles to be shown too often.
+  - Fixed a bug in the News system that caused articles to be shown too often.
 
 #### Changes
 
