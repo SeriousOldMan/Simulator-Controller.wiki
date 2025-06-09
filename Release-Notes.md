@@ -22,8 +22,26 @@
 
 # Upcoming release
 
-Not yet planned...
+## 6.3.6.0
 
+#### Date: 06/13/25 (planned)
+
+#### Fixes
+
+  - Fixed a wrong download mirror reference when checking for available updates.
+  - Fixed cold pressure calculation after a partial tyre change at the last pitstop.
+  - Fixed a timeout when checking for news, which caused a very slow startup of "Simulator Startup".
+  - The system no longer complains with an error dialog, if the hotkey for closing the Pitstop MFD is not defined.
+  - Fixed the import of the initial setup at the start of the session. Was broken with the last release.
+  - Fixed a couple of minor problems with regards to pitstop tyre data display in "Team Center", which were introduced with the new tyre compound handling for individual wheels.
+  - Fixed an unhandled exception in the voice recognition test mode which prevents a normal interaction with the Driving Coach.
+
+#### Changes
+
+  - More internal updates for wheel specific data handling. All applications now differentiate between driven laps for each tyre individually.
+  - The data acquisition for *Le Mans Ultimate* now includes information about brake wear.
+  - Tyre wear and also brake wear are now displayed in the lap reports of "Solo Center" and "Team Center", if that data is available.
+  
 # Release history
 
 ## 6.3.4.0
