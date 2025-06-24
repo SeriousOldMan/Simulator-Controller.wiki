@@ -32,7 +32,26 @@
 
 # Upcoming release
 
-Not yet planned...
+## 6.3.8.0
+
+#### Date: 06/27/25 (planned)
+
+#### Fixes
+
+  - Fixed multiple bugs in traffic simulation for pitstop prediction.
+  - Fixed a critical bug in "Solo Center", which prevented loading of sessions created in *rFactor 2*.
+
+#### Changes
+
+  - Information about the last pitstop of each opponent is now available in the knowledge that is passed to an LLM for the Strategist.
+  - The default for the large language model of OpenAI has changed to "GPT 4.1 mini". You may want to review your model configuration as well, because "GPT 4o mini" will get deprecated soon.
+  - The Engineer now additionally observes virtual energy consumption when running *le Mans Ultimate*, and will warn you, if the available virtual energy will be depleted soon
+    - Information about the available virtual energy and also energy consumption is displayed in the "Fuel" widget in the "System Monitor".
+	- [Developer] The same information is also available in the ["Session State.json"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-integration) file.
+	- A new [event and a new action](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-engineer) have been defined for the *Reasoning* booster of the Race Engineer, which allows a connected LLM to handle low energy conditions. Revisit your event and action configuration, if you have configured a *Reasoning* booster and include the new event and the new action, if necessary.
+  - [Developer] All fuel releated fields have changed their name to be aligned with the new energy related fields. The old fields are still available for compatibility reasons.
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-638), especially if you have configured a *Reasoning* booster for the Race Engineer.
 
 # Release history
 
@@ -1191,7 +1210,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   8. The next feature of the AI-based booster for the Assistants now integrates a general conversation capability. Every voice command, that cannot be matched against the list of predefined, pattern-based commands, will be forwarded to the GPT service for a general conversation. The LLM has full access to the knowledge base of the Assistant, incl. telemetry data, standings and position data, and so on. The exact knowledge will vary with the type of the Assistant (Engineer, Strategist, ...). See the [extended documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#boosting-conversation-with-an-llm) for more information.
   9. Configuration of the Conversation Booster is now also possible using "Simulator Configuration". See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-plugins) for more information.
   10. [*Mistral AI*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#mistral-ai) has been added to the list of supported GPT service providers.
-  11. Added "GPT-4o" to the list of OpenAI models.
+  11. Added "GPT 4o" to the list of OpenAI models.
   12. The pitstop component on the session info page of "System Monitor" now also displays the relative tyre pressure increment values for the next pitstop.
   13. [Internal] Migrated to AHK 2.0.15.
   14. [Developer] Add information about tyre pressure increment values to the ["Session State.json"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-integration) file.
