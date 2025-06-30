@@ -26,7 +26,7 @@ Here you must define the path to the "Whisper Runtime" directory. The "Whisper R
 
 You can start the *Whisper Server* by running "Whisper Server.exe" (with the required options) from the corresponding directory. The server will open a sheel window, where diagnostic information for the server process itself and also for each request is available. If a model is used for the first time, additional information about the download progress will be shown here as well.
 
-![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Whisper%20Model%20Download.JPG)
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Whisper%20Model%20Download.jpg)
 
 ## Connecting to the Whisper Server
 
