@@ -1,5 +1,38 @@
 # Latest stable release
 
+## 6.4.2.0
+
+#### Date: 07/25/25
+
+#### Fixes
+
+  - Fixed handling of optional voice recognition libraries in "Simulator Setup". The recently added languages had been set to required by mistake.
+  - Fixed several UI translation errors.
+  - Fixed Japanase translation codings for the grammar files. This error prevented the Spotter from working.
+  - Fixed display of *Brake Balance* and other *inverse* settings for the Setup Editor in the "Setup Workbench" for *Le Mans Ultimate* and *rFactor 2*.
+  - Fixed setup merge calculation in the setup comparison tool of the "Setup Workbench" for *inverse* settings.
+  - Fixed ABS setting in "Setup Workbench" for many cars in *Le Mans Ultimate*.
+  - Workaround for a critical bug introduced in the API of *Le Mans Ultimate* by version 1.0. This bug causes the tyre compound choice during pitstop preparation to malfunction, if the same tyre compound is chosen for all tyres (which is quite common, of course).
+  
+#### Changes
+
+  - Multiple successive car behind alerts are no longer given by the Spotter.
+  - Further optimization of the session startup process for *Le Mans Ultimate*.
+  - Tweaked the priority of the different Spotter phrases a bit to get more up 2 date proximity alerts.
+  - [Important] Updated the weather information retrieval for *Le Mans Ultimate* to work around a bug in the API of the game. Unfortunately the information now does not reflect the **current** weather precisely anymore.
+  - [Important] The voice recognition system of Simulator Controller is using a special recognizer for the activation phrases. In the past, this recognizer was running the "Windows (Desktop)" recognizer engine as default. This can be changed using the "Activation Recognizer" setting in the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Configuration#development-settings). From now on, the default for this activation recognizer is to use the recognition engine, which has been configured in general. If you want to change it back to the previous setting, add the corresponding value in the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Configuration#development-settings).
+  - New car models for "Setup Workbench":
+    - Le Mans Ultimate
+	  - Aston Martin Valkyrie
+      - Mercedes-AMG LMGT3
+	  - McLaren 720s LMGT3 Evo (fixed)
+
+# Upcoming release
+
+Not yet planned...
+
+# Release history
+
 ## 6.4.1.0
 
 #### Date: 07/18/25
@@ -20,35 +53,7 @@
   - Command reference sheets have been added to the documentation for Chinese and Japanese.
   - A new button in "Simulator Startup" allows you to [open the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#accessing-documentation) for Simulator Controller in a browser or, if the Control key is held down, lets you access all available news articles, even those that already have been marked as read.
   - Added several new articles in the tips & tricks section this week.
-
-# Upcoming release
-
-## 6.4.2.0
-
-#### Date: 07/25/25 (planned)
-
-#### Fixes
-
-  - Fixed handling of optional voice recognition libraries in "Simulator Setup". The recently added languages had been set to required by mistake.
-  - Fixed several UI translation errors.
-  - Fixed Japanase translation codings for the grammar files. This error prevented the Spotter from working.
-  - Fixed display of *Brake Balance* and other *inverse* settings for the Setup Editor in the "Setup Workbench" for *Le Mans Ultimate* and *rFactor 2*.
-  - Fixed ABS setting in "Setup Workbench" for many cars in *Le Mans Ultimate*.
   
-#### Changes
-
-  - Multiple successive car behind alerts are no longer given by the Spotter.
-  - Further optimization of the session startup process for *Le Mans Ultimate*.
-  - Tweaked the priority of the different Spotter phrases a bit to get more up 2 date proximity alerts.
-  - [Important] Updated the weather information retrieval for *Le Mans Ultimate* to work around a bug in the API of the game. Unfortunately the information now does not reflect the **current** weather precisely anymore.
-  - [Important] The voice recognition system of Simulator Controller is using a special recognizer for the activation phrases. In the past, this recognizer was running the "Windows (Desktop)" recognizer engine as default. This can be changed using the "Activation Recognizer" setting in the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Configuration#development-settings). From now on, the default for this activation recognizer is to use the recognition engine, which has been configured in general. If you want to change it back to the previous setting, add the corresponding value in the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Configuration#development-settings).
-  - New car models for "Setup Workbench":
-    - Le Mans Ultimate
-	  - Aston Martin Valkyrie
-      - Mercedes-AMG LMGT3
-
-# Release history
-
 ## 6.4.0.0
 
 #### Date: 07/11/25
