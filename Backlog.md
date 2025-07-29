@@ -5,8 +5,7 @@
   1. Integration of local TTS engines for voice generation
   2. Support automatic language translation when using Whisper voice recognition
   3. New GPT booster that supports automatic translation to a different language for voice generation
-  4. Support a combination of activation phrase and a first command in one voice interaction
-  5. Support for ElevenLabs API
+  4. Support for ElevenLabs API
 
 #### Simulation Support
   1. Better integration with the weather forecast data of *rFactor 2*
@@ -24,6 +23,7 @@
   3. Integrate support for LAMs
   4. Approaching corner braking point countdown
   5. Configurable priority for voice output between Spotter and other Assistants
+  6. Support for unit localization when interacting with an LLM
 
 #### Session Database
   1. Active validation of value ranges in settings definitions
