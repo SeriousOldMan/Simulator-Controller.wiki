@@ -391,7 +391,7 @@ ElevenLabs is also supported. Beside offering many voices on its own, ElevenLabs
 
 You can register an account on [ElevenLabs](https://elevenlabs.io) and create an API key for free. This key has a restricted amount of 10.000 tokens per month, which is more than enough for a normal usage.
 
-**Notes**
+###### Notes
 
 1. Using *Speed* and *Pitch* variations are not (yet) supported for ElevenLabs voices.
 
