@@ -24,7 +24,40 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 
 # Upcoming release
 
-Not yet planned...
+## 6.5.3.0
+
+#### Date: 09/12/25 (planned)
+
+#### Fixes
+
+  - Instructions for an LLM of the Driving Coach will not be used anymore, if the corresponding data is not available at that exact moment.
+  - Fixed a bug, which prevented the pitstop history to be passed to an LLM in the *Conversation* and *Reasoning* boosters.
+  - Fixed handling of brake duct blanking in the "Setup Workbench" for *Le Mans Ultimate*, where the duct blanking was changed in the wrong direction.
+  - Fixed a bug for *iRacing*, which caused wrong positions to be calculated and reported for all cars in some situations.
+  - Fixed a bug for *iRacing*, which prevented pitstop reporting for oppenent cars in some situations.
+  - Fixed several rounding errors in the knowledge passed to an LLM in the *Conversation* and in the *Reasoning* booster.
+  - Fixed a bug in the *Reasoning* booster, which prevented loading of instructions in a rare situation.
+  - Fixed premature end of session in team races after a driver swap for *Le Mans Ultimate*.
+  - Fixed a critical bug, which caused non-processed pitstop settings in *Le Mans Ultimate*, if a UI language was chosen, which was not English.
+  
+#### Changes
+
+  - [Important] The collection of telemetry data can now be enabled in the "Solo Center" without having the Telemetry Viewer open. Additionally, the Telemetry Viewer will no longer be opened by the *Auto Telemetry* setting. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Solo-Center#Telemetry-Viewer) for more information.
+  - A new [setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) in the "Session Database" instructs the Coach during on-track coaching to automatically write the telemetry of the fastest lap of the current session to the session database, if that lap was faster as any lap already stored in the database.
+  - A lot of optimizations and enhancements for the Spotter:
+    - Driver names are now sometimes mentioned in information shout outs by the Strategist and the Spotter. For example, if you ask for the gap to the car ahead, you may occasionally also be told the name of the driver, who is actually driving the car ahead.
+    - Also, the Spotter may mention the name of the driver who caused an accident.
+    - The processing of many Spotter shout outs has been optimized, so that they come more in line with the actual situation on the track. The price for this is, that a configured *Rephrasing* booster is not used in those cases.
+    - The Spotter no longer tells you about a car directly behind you, which you actually have just overtaken.
+    - Lastly, the Spotter can now interrupt itself more often, if something urgent needs to be communicated to the driver.
+	- {Expert] A couple of updates to the *Conversation* and *Reasoning* booster events:
+	  - All events for the *Conversation* and *Reasoning* booster are now fired even if the corresponding voice alert is disabled.
+	  - The "OpponentPitting" event in the *Reasoning* booster is now also signalled for *focused* opponents.
+	  - A new [event "Focus Gap Update"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-spotter) has been defined for the *Reasoning* booster of the Race Spotter, which is signalled, whenever the gap to the currently focused car has changed for a given amount.
+  - The number of driven laps for each tyre are now displayed on the *Session* tab in the "System Monitor".
+    - This information is also passed to an LLM in the *Conversation* and *Reasoning* booster.
+    - [Developer] Also, the number of driven laps for each tyre are available in the ["Session State.json"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-integration) file.
+  - Updated car meta data for *RaceRoom Racing Experience* to the latest version.
 
 # Release history
 
