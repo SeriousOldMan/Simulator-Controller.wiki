@@ -39,6 +39,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - Fixed a bug in the *Reasoning* booster, which prevented loading of instructions in a rare situation.
   - Fixed premature end of session in team races after a driver swap for *Le Mans Ultimate*.
   - Fixed a critical bug, which caused non-processed pitstop settings in *Le Mans Ultimate*, if a UI language was chosen, which was not English.
+  - Fixed a bug, which caused modified LLM instructions to get lost when a GPT Provider is changed for an Assistant booster.
   
 #### Changes
 
@@ -54,9 +55,11 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 	  - All events for the *Conversation* and *Reasoning* booster are now fired even if the corresponding voice alert is disabled.
 	  - The "OpponentPitting" event in the *Reasoning* booster is now also signalled for *focused* opponents.
 	  - A new [event "Focus Gap Update"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-spotter) has been defined for the *Reasoning* booster of the Race Spotter, which is signalled, whenever the gap to the currently focused car has changed for a given amount.
+  - The tyre compound in the pitstop settings is now initialized from the strategy, if available, in the "Team Center", when using the command "Initialize from Session".
   - The number of driven laps for each tyre are now displayed on the *Session* tab in the "System Monitor".
     - This information is also passed to an LLM in the *Conversation* and *Reasoning* booster.
     - [Developer] Also, the number of driven laps for each tyre are available in the ["Session State.json"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-integration) file.
+  - The handling of the Assistant cool down phase has been optimized. You can now hold down Ctrl and LeftShift anytime to interrupt the cool down phase, even if the new session already has been started.
   - Updated car meta data for *RaceRoom Racing Experience* to the latest version.
 
 # Release history
