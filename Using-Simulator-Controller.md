@@ -444,7 +444,7 @@ You can use an asterisk ("*") for the simulation and also for the session type, 
 |-----------------------------|-------------------------------------------------------------------------|
 | [Input]                     | Input configuration, when no simulator is running.                      |
 | [Output.Le Mans Ultimate.*] | Output configuration, which is used when *Le Mans Ultimate* is running. |
-| [Input.*.*]                 | Input configuration for all active simulators.                          |
+| [Input.\*.\*]               | Input configuration for all active simulators.                          |
 | [Output.*.Race]             | Output configuration, which used in race sessions in any simulator.     |
 
 Please note, that specifying a simulator is more specific than specifying a session, so "[Output.Assetto Corsa.*]" takes precedence over "[Output.*.Race]". Specifying both the simulator and the session will be the most specific, of course, whereas using the "*" for both will be the most unspecific.
