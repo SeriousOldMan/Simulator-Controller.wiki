@@ -276,7 +276,7 @@ Please don't forget to press the *Push-To-Talk* button at the end of your speech
 	
 Both, the AI Race Engineer and the AI Race Strategist will start up and will listen to your commands (Jona will be a german personality, while Cato will use English to talk with you). Please note, that if you configured [*Push-To-Talk*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control) in the configuration, you need to hold the respective button, while talking. Since no simulation will be running during your test, the functionality of Jona und Cato will be quite restricted, but you may switch between those Assistants using the activation phrase and you may ask some questions like "Is rain ahead?" or "Wird es regnen?". You may also start the AI Race Spotter here, but this will be of no big use, since the Spotter does not answer many questions.
 
-Good to know: When you start the test mode, the Assistants will use the values from the current configuration, i.e. language, configured voices, and so on. Normally, the configured Assistant Boosters will not be activated, since this won't add any value, when testing the *Push-To-Talk* functionality. If you hold down the Control key when clicking the "Play" button, however, any configured Assistant Boosters will be started up as well.
+Good to know: When you start the test mode, the Assistants will use the values from the current configuration, i.e. language, configured voices, and so on. Normally, the configured Assistant Boosters will not be activated, since this won't add any value, when testing the *Push-To-Talk* functionality. If you hold down the Control key when clicking the "Play" button, however, all configured Assistant Boosters will be started up as well.
 
 *Important*: When using the voice test, depending on the chosen recognizer, it might necessary to use the double-press for activation commands (see [above](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#activation-commands-vs-normal-commands)). If there is only *one* dialog partner configured, this will be activated for listen mode by default. In this situation, no activation command is necesssary.
 
@@ -422,6 +422,8 @@ First you **have to identify** the default audio input device, which should be a
 All other input routes are typically set to the same input device, normally the microphone of your headset. Don't be confused here, because, similar to the output settings shown above, you only have to enter those audio devices, which differ from the default audio device. Please note, that changing the input audio device is only supported when the additional software [NirCmd](https://www.nirsoft.net/utils/nircmd.html) is installed and configured.
 
 A final note here: Make sure, that all your audio devices are named differently, even when they belong to the same type of equipment, for example a headset. Otherwise you will have unwanted effects. Example: Name the speakers of your headset "HeadsetSpeaker" and the microphone of your headset "HeadsetMic" in your Windows sound settings. Doing this you can activate them seperately.
+
+Good to know: Unlike most other configuration settings, changes to the audio routes are reflected in all running programs after a few seconds.
 
 #### Activating audio routes by simulator and active session
 
