@@ -1,5 +1,44 @@
 # Latest stable release
 
+## 6.6.0.0
+
+#### Date: 10/10/25
+
+#### Fixes
+
+  - Fixed some additional problems for team races in *Le Mans Ultimate*.
+  - Fixed many DPI scaling issues when using different scaling factors for different monitors.
+  - Fixed a bug causing the Push-To-Talk method "Press & Talk" to not work properly when speech interruption was enabled at the same time.
+  - Added some missing translations.
+  - Fixed a bug in the wear- or lap-based tyre change decision by the Engineer introduced with the last rrelease, which prevented a change in compound, for example from dry to wet tyres, if the wear was good on the old tyres.
+  
+#### Changes
+
+  - Car numbers should now be displayed correctly in team races for *Le Mans Ultimate*.
+  - Integrated team names in data for *Asseto Corsa Competizione* and *Le Mans Ultimate*. However, no display in the UI yet.
+  - The Engineer now announces a tyre change incl. compound and color.
+  - The calculation of lap count of used tyre sets as shown in the list on the first page of "Solo Center" has been optimized for simulators where no tyre set information is available or when single tyres have been chenged at the last pitstop.
+  - The number of usable laps per tyre compound is now included in the knowledge for the LLM for the Race Engineer and the Race Strategist. Either the active strategy or the active race rules from "Race Settings" are used. If these are not activated, the value of the [setting "Pitstop: Tyre Compound Usage"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) from the "Session Database" is used.
+  - The Race Strategist now tries several times to create a strategy based on active race rules as configured in "Race Settings" before giving up in lap 10.
+  - The value of the stint timer is now included in the LLM knowledge for the Race Strategist.
+  - The *Reasoning* booster for the Race Strategist supports a new [event for strategy simulation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-strategist). Together with the also new counterpart action "Strategy Update", this event, if enabled, will route the request to simulate a strategy and possibly updating the existing strategy to the LLM together with all available data about the session and car state, as well as a complete description of the currently active strategy. The LLM, acting as a LAM (aka large action model) in this case, may come up with a better strategy than the internal rule engine. But please note, that strategy simulation is the most thinkable complex reasoning task and running a strategy simulation therefore requires a very capable reasoning model like GPT-5 or Claude Sonnet 4.5. And even with these models, the request fails in some cases.
+  - The ELMS LMP2 car is now identified as "Oreca 07 ELMS" to distinguish it from the normal "Oreca 07" car in *Le Mans Ultimate*. If you already have recorded some data with this splendid fast car, take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-660).
+  - The editor for Controller Automation is now resizeable.
+  - The editor for LLM instructions is now resizeable.
+  - When using the Push-To-Talk mode "Press & Talk", two different silent sounds will signal start of listening and end of listening. The corresponding sound files are located in *Resources\Sounds* in the installation folder and are named "Talk On.wav" and "Talk Off.wav".
+  - If a LLM is called when processing a *Conversation* booster or *Reasoning* booster, two silent sounds will signal the start and the end of the LLM processing. Especially when using the *higher* LAM events and actions introduced in the last and in this release, which can take some time to process, this is very helpful. The sounds are now called "Conversation Begin.wav", "Conversation End.wav", "Reasoning Begin.wav" and "Reasoning End.wav". As always, you can replace those sounds with your own ones and even mute them altogether.
+  - It is now possible to configure multiple different audio routes depending on the currently running simulator and/or the current session type (race, qualifying and so on). See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#audio-routing) for more information.
+  - Additionally, a *null* audio device is now supported in the audio routings, which effectively mutes the given sound category.
+  - When choosing a tyre compound on a specific wheel for the next pitstop in "Team Center", holding down the [Control key](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Keyboard-Modifiers) will choose the same compound on the other wheels as well.
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-660), if you already have driven the faster Oreca 07 in the ELMS series and you want to remove the wrong data from the Oreca 07 data set.
+
+# Upcoming release
+
+Not yet planned...
+
+# Release history
+
 ## 6.5.6.1
 
 #### Date: 10/03/25
@@ -26,38 +65,6 @@
 	- The current implementation is solely based on tyre wear or driven laps and will be extended using a machine learning model to be more intelligent in the next releases.
   - Extensive internal preparations for GPT-based strategy planning. A first usable version will be released next week with version 6.5.7.
   - Updated car meta data for *RaceRoom Racing Experience* to the latest version.
-
-# Upcoming release
-
-## 6.6.0.0
-
-#### Date: 10/10/25 (planned)
-
-#### Fixes
-
-  - Fixed some additional problems for team races in *Le Mans Ultimate*.
-  - Fixed many DPI scaling issues when using different scaling factors for different monitors.
-  - Fixed a bug causing the Push-To-Talk method "Press & Talk" to not work properly when speech interruption was enabled at the same time.
-  
-#### Changes
-
-  - Car numbers should now be displayed correctly in team races for *Le Mans Ultimate*.
-  - Integrated team names in data for *Asseto Corsa Competizione* and *Le Mans Ultimate*. However, no display in the UI yet.
-  - The Engineer now announces a tyre change incl. compound and color.
-  - The calculation of lap count of used tyre sets as shown in the list on the first page of "Solo Center" has been optimized for simulators where no tyre set information is available or when single tyres have been chenged at the last pitstop.
-  - The number of usable laps per tyre compound is now included in the knowledge for the LLM for the Race Engineer and the Race Strategist. Either the active strategy or the active race rules from "Race Settings" are used. If these are not activated, the value of the [setting "Pitstop: Tyre Compound Usage"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) from the "Session Database" is used.
-  - The value of the stint timer is now included in the LLM knowledge for the Race Strategist.
-  - The *Reasoning* booster for the Race Strategist supports a new [event for strategy simulation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-strategist). Together with the also new counterpart action "Strategy Update", this event, if enabled, will route the request to simulate a strategy and possibly updating the existing strategy to the LLM together with all available data about the session and car state, as well as a complete description of the currently active strategy. The LLM, acting as a LAM (aka large action model) in this case, may come up with a better strategy than the internal rule engine. But please note, that strategy simulation is the most thinkable complex reasoning task and running a strategy simulation therefore requires a very capable reasoning model like GPT-5 or Claude Sonnet 4.5. And even with these models, the request fails in some cases.
-  - The ELMS LMP2 car is now identified as "Oreca 07 ELMS" to distinguish it from the normal "Oreca 07" car in *Le Mans Ultimate*. If you already have recorded some data with this splendid fast car, take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-660).
-  - The editor for Controller Automation is now resizeable.
-  - The editor for LLM instructions is now resizeable.
-  - When using the Push-To-Talk mode "Press & Talk", two different silent sounds will signal start of listening and end of listening. The corresponding sound files are located in *Resources\Sounds* in the installation folder and are named "Talk On.wav" and "Talk Off.wav".
-  - It is now possible to configure multiple different audio routes depending on the currently running simulator and/or the current session type (race, qualifying and so on). See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#audio-routing) for more information.
-  - When choosing a tyre compound on a specific wheel for the next pitstop in "Team Center", holding down the [Control key](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Keyboard-Modifiers) will choose the same compound on the other wheels as well.
-
-Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-660), if you already have driven the faster Oreca 07 in the ELMS series and you want to remove the wrong data from the Oreca 07 data set.
-
-# Release history
 
 ## 6.5.5.0
 

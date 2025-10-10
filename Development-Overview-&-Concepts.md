@@ -201,7 +201,7 @@ Note: You can cancel a build run anytime by pressing the Escape key.
 
 ## Customizing the Configuration Tool
 
-Since Release 2.7, the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration) has been extended with a plugin mechanism as well, to allow developers to create specialized configuration editors, that are integrated in the configuration tool. Each plugin cam define one or more tabs to be integrated into the configuration tool tabbed editor view.
+The [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration) provides a plugin mechanism to allow developers to create specialized configuration editors that are integrated in the configuration tool. Each plugin cam define one or more tabs to be integrated into the configuration tool tabbed editor view.
 
 When the configuration tool starts up, in a first step a single file in the [Sources/Plugins](https://github.com/SeriousOldMan/Simulator-Controller/tree/main/Sources/Plugins) folder will be included using the AutoHotkey #Include directive: [Configuration Plugins.ahk](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Sources/Plugins/Configuration%20Plugins.ahk). This will load all the plugins for the configuration tool that are part of the standard distribution of Simulator Controller. To allow you to create and include your own plugins without needing to modify the above file, a second initially empty *Configuration Plugins.ahk* will be included from the special location *Simulator Controller\Plugins* folder, which is located in your *Documents* folder. This special location has been created by the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration) and will not be overwritten by future distributions of Simulator Controller. So feel free to include your own plugins from this second *Configuration Plugins.ahk* file.
 
@@ -222,15 +222,15 @@ The protocol, a configurator object has to implement, is quite simple:
 	class MyConfigurator extends ConfigurationItem {
 		createGui(editor :: ConfigurationEditor, x :: Integer, y :: Integer, width :: Integer, height :: Integer) { ... }
 
-		loadFromConfiguration(configuration :: ConfigurationMap) { ... }
+		loadFromConfiguration(configuration :: MultiMap) { ... }
 
-		saveToConfiguration(configuration :: ConfigurationMap) { ... }
+		saveToConfiguration(configuration :: MultiMap) { ... }
 	}
 	
 The method *createGui* is called by the *editor* to create the controls for the configuration plugin. All controls must be created using the AutoHotkey *Gui* command in the window defined by *editor.Window* in the boundaries *x* <-> (*x* + *width*) and *y* <-> (*y* + *height*).
 *loadFromConfiguration* (inherited from [ConfigurationItem][https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-configurationitem-configurationahk]) is called during the initialization process. It must load the initial state from the configuration. Please note, that the *createGui* method had not been called yet. The third method of the protocol, *saveToConfiguration*, will be called, whenever the user wants to save the current state of the configuration tool.
 
-Please take a look at the documentation of [ConfigurationEditor](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-configurationeditor-extends-configurationitem-simulator-multimapahk) and [ConfigurationItemList](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-configurationitemlist-extends-configurationitem-simulator-multimapahk) in the classes reference on [Configuration Editor Classes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#configuration-editor-classes) for more information. Especially, if your configuration has multiple items or aspects and you want to present them using a list, the abstract class *ConfigurationItemList* will be very helpful as a building block.
+Please take a look at the documentation of [ConfigurationEditor](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#singleton-configurationeditor-extends-configurationitem-simulator-configurationahk) and [ConfigurationItemList](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#abstract-configurationitemlist-extends-configurationitem-simulator-configurationahk) in the classes reference on [Configuration Editor Classes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Classes-Reference#configuration-editor-classes) for more information. Especially, if your configuration has multiple items or aspects and you want to present them using a list, the abstract class *ConfigurationItemList* will be very helpful as a building block.
 
 ## Localization and Translation
 
