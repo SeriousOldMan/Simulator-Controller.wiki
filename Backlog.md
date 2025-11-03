@@ -5,9 +5,6 @@
   1. Integration of local TTS engines for voice generation
   2. Support automatic language translation when using Whisper voice recognition
   3. New GPT booster that supports automatic translation to a different language for voice generation
-  4. OpenAI compatible TTS service connector
-  5. OpenAI compatible STT service connector
-  6. Integrate support for SAPI voices
 
 #### Simulation Support
   1. Better integration with the weather forecast data of *rFactor 2*

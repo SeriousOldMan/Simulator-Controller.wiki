@@ -229,7 +229,7 @@ In many cases all drivers in a given team want to share the same configuration. 
    - These exports can include settings for the Assistants and other applications of Simulator Controller from the [settings page](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#settings). Hint: Normally you want to use the Control key while exporting the settings from your "Session Database", so that everythig is included.
    - You can also export telemetry data, track maps and other stuff from the [administration page](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#administration) of the "Session Database".
    
-   Put all the export folders into the folder of the team package.
+   Put all the export files into the folder of the team package.
    
 The content of a typical folder of common team settings should look like this:
 
@@ -255,7 +255,7 @@ As said, this way to initiate an activation command is *only* required for the v
 
 ##### Combining activation and command
 
-If the chosen voice recognizer supports arbitrary phrases, which is the case for Azure, Google, ElevenLabs, Whisper and so on, you can combine activation and command into one phrase. To do this, precede the normal command phrase with the name of the Assistant you wand to address.
+If the chosen voice recognizer supports arbitrary phrases, which is the case for Azure, Google, OpenAI (and compatible), ElevenLabs, Whisper and so on, you can combine activation and command into one phrase. To do this, precede the normal command phrase with the name of the Assistant you wand to address.
 
 Example: "Jona, can you plan a pitstop?"
 
