@@ -23,7 +23,19 @@
 
 # Upcoming release
 
-Not yet planned...
+## 6.6.7.0
+
+#### Date: 11/28/25 (planned)
+
+#### Fixes
+
+  - Fixed a crash in the MoTec telemetry importer, if the "Distance" field is *not* included.
+
+#### Changes
+
+  - Using "Hello instead of "Hey" is now supported in Assistant activation phrases in English.
+  - Using "Hallo" instead of "Hi" is now supported in Assistant activation phrases in German.
+  - A generic CSV importer has been added to the "Session Database". It allow you to import telemetry data from any location. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#importing-telemetry-data) from more information.
 
 # Release history
 
