@@ -196,7 +196,6 @@ If you use the "Open..." button in the dialog, which let's you browse the availa
   | SPEED          | Yes           | The speed of the car in km/h. Other units can also be imported, but will be misinterpreted when comparing telemetry data. |
   | TC             | No            | 0 = no TC activation, 1 = TC is active.                          |
   | ABS            | No            | 0 = no ABS activation, 1 = ABS is active.                        |
-  | ABS            | No            | 0 = no ABS activation, 1 = ABS is active.                        |
   | G_LAT          | No            | The lateral accelaration in multiples of G (9.81 m/s*2). For example, a typical accelearation of a GT3 car while cornering is 2 G. |
   | G_LON          | No            | The longitudinal accelaration in multiples of G (9.81 m/s*2).    |
   | POS_X (3)      | Yes           | The horizontal location of the car on the track map in internal coordinates of the current simulator. |
