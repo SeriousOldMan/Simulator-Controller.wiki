@@ -394,7 +394,7 @@ Important: The command "Release" does not mean that you should completely releas
 
 The following video gives you a good demonstration of this:
 
-[![](https://img.youtube.com/vi/itT8sCm_51c/0.jpg)](https://youtu.be/itT8sCm_51c)
+[![](https://img.youtube.com/vi/ADI3DvOu_bw/0.jpg)](https://youtu.be/ADI3DvOu_bw)
 
 ##### Notes
 
@@ -411,10 +411,13 @@ The following video gives you a good demonstration of this:
      Specifies the percentage of the possible brake pressure above which braking is considered to be hard. Default is 90 percent.
    - *Coach: Threshold for release pressure*
    
-     When the brake pressures falls below this percentage of the maximum braking pressure in that braking zone, the Coach inteprets this as releasing the brake. Default is 80 percent. The point, where the Coach tells you to release the brakes is actually a bit earlier, where the brake pressure falls below P(max) - ((P(max) - P(threshold)) / 4).
+     When the brake pressures falls below this percentage of the maximum braking pressure in that braking zone, the Coach inteprets this as releasing the brake. Default is 80 percent. The point, where the Coach tells you to release the brakes is actually a bit earlier, where the brake pressure falls below P(max) - ((P(max) - P(threshold)) / 2).
    - *Coach: Threshold for trail braking*
    
      When the release phase is at least this percentage long of the the overall length of the braking phase, the Coach interprets this as trail braking. Default is 50 percent.
+   - *Coach: Threshold for trail steering*
+   
+     A braking phase is also considered to be proper trail braking, if the brake is still applied if the steering wheel is already turned in by this amount of the maximum steering angle, while the brake is still applied. Default is 70 percent.
 	 
    Please note, that all these settings can be defined per car and even per track.
 5. Lastly, and most important, is it necessary to use very good reference laps for this. Otherwise you will practice your own braking habits over and over again.

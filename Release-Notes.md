@@ -26,13 +26,17 @@
 
   - Fixed the voice command reference sheet for Japanese.
   - Added some missing translations.
+  - Fixed a condition that caused the telemetry data for the first lap to be incomplete, if the collection is started mid-lap.
+  - Fixed a bug for *iRacing* which caused the last trigger of track automations to be ignored.
 
 #### Changes
 
   - The starting fuel capacity for the strategy simulation in "Setup Workbench" is now limited to teh fuel capacity of the car.
   - A very special tweak for *Le Mans Ultimate*: If you are running a team race with Simulator Controller in Solo mode, the Assistants will no longer inform about cars around and other stuff, if you are not driving.
+  - The "Time" channel is now supported in *iRacing* telemetry collection.
   - Updated many voice commands for the Driving Coach in Japanese.
-  - The Driving Coach now more precisely inform about the start of the coaching.
+  - The label in a Button Box visual representation now shows starting coaching modes of the Driving Coach in light gray color.
+  - The Driving Coach informs now more precisely about the start of the coaching.
   - The Driving Coach provides a new coaching mode that helps you to learn braking points and effective braking techniques. When this coaching mode is active, the Coach will tell you how to brake and also will tell you exactly where to brake and where to release the brake again. This coaching mode is based on telemetry data, therefore using a reference lap from a fast and experienced driver is the key for success.
     - See the [added documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#Practicing-braking-points) for more information about this new coching mode.
     - A [new voice command for the Driving Coach](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Driving-Coach-Commands-(EN)) lets you activate brake coaching.
