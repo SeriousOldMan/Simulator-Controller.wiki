@@ -407,7 +407,7 @@ The following video gives you a good demonstration of this:
      
 	 This setting defines how many milliseconds before the actual braking point the Coach will yell out "Brake". Default is 300 milliseconds. The exact value depends on your PC setup, since sound processing will take some time, and also on your reaction time. The default value of 300 ms is a good compromise to start with.
    
-   - *Coach: Threshold for hard brake pressure*
+   - *Threshold for hard brake pressure*
    
      Specifies the percentage of the possible brake pressure above which braking is considered to be hard. Default is 90 percent.
    
@@ -460,10 +460,6 @@ As mentioned [above](https://github.com/SeriousOldMan/Simulator-Controller/wiki/
 ### Special notes for *Assetto Corsa Competizione*
 
 A special learning method is used for *Assetto Corsa Competizione*, because this simulator lack some important data in the API about track position. Therefore it can take up to 4 laps, before data is coming in.
-
-### Special notes for *RaceRoom Racing Experience*
-
-COmplete telemetry data is only provided for valid laps. Make sure to stay within track limits before the Coach has acquire the first set of telemetry data.
 
 ## How it works
 
