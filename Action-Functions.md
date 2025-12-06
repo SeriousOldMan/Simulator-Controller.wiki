@@ -1,11 +1,19 @@
 All the functions listed below can be used in various parts of Simulator Controller to script actions and trigger custom behavior. All these functions will be executed in the main "Simulator Controller" background process, if called. But depending on the function, they can also trigger custom behavior in the different plugins, thereby causing effects also in the Race Assistants or for a simulator, for example.
 
+A call to an action function looks like this: *setMode("Tactile Feedback", "Pedal Vibration")*, which means, that the "Pedal Vibration" mode of the "Tactile Feedback" plugin should be selected as the active layer for your hardware controller. You can provide zero or more arguments to the function call. All arguments will be passed as strings to the function with the exception of *true* and *false*, which will be passed as literal values (1 and 0).
+
+Although you may call any globally defined function, you should use only the following functions for your actions, since they are specially prepared to be called from an external source. Many of these functions are particular useful in combination with a [*Conversation* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#conversation-booster).
+
+Please note, that action functions must be written as a function call with "()" as in "increaseLogLevel()", even if there are no actual arguments.
+
 As said, you can call these action functions in various parts of Simulator Controller. Just to name a few:
 
 1. You can call them as [action for a pressed button on a Button Box or Stream Deck](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller).
 2. They can be also called as action to be executed when reaching a specific position of the track. See [track automations](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Spotter#track-automation) for more information.
 3. You can call them in a [script written in Lua](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) in the "Strategy Workbench", "Setup Workbench" or using the [*Conversation* or *Reasoning* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants).
 4. You can also trigger them as a resulting action in [rule](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine) used in the "Strategy Workbench" or in a [*Conversation* or *Reasoning* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants).
+
+[Expert] Please note, that all these functions are supplied by one of the installed plugins. So, if you do not have the corresponding plugin enabled, the function may not work properly.
 
 ### Trigger actions
 
