@@ -227,10 +227,14 @@ This example demonstrates simulator specific coding of pitstop service requests.
 	else
 		Assistant.Speak("Are you kidding?")
 	end
+	
+***
 
 ### Activating fixed presets for TC, ABS, Brake Balance and so on in *Le Mans Ultimate*
 
-Another example, which shows how to use the data supplied by the game API and sending commands to the game.
+And here comes an example how to use a *Lua* script as an action for a button on your steering wheel. This example shows how to use the data supplied by the game API and sending commands to the game. Define the action in "Simulator Configuration" or "Simulator Setup":
+
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Simulator%20Module%20Example%201.jpg)
 
 	-- Activation:  For example using a Custom conroller action:
 	--              1Joy9 -> execute('C:\Users\juwig\Documents\Simulator Controller\Scripts\BBPresets.script')
