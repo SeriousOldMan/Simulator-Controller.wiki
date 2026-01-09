@@ -4,6 +4,19 @@ This documentation provides reference information for all modules which are avai
 
 After the module references, several examples are provided which demonstrate some of the provided functionality.
 
+## Module *Environment*
+
+This module provides global state for scripts that are running in the same process. This state is persistent as long as the current process is alive.
+
+### Topics
+
+Only one topic is defined, which is named "Enviroment". It defines the following functions:
+
+| Function | Arguments                      | Description |
+|----------|--------------------------------|-------------|
+| Get      | name, [Optional] default       | Returns the global value for the given *name*. If no value is defined, either the value *default* (if provided) or *nil* is returned. |
+| Set      | name, value                    | Sets the global value for the given *name*. *value* may be of type string, number or simple arrays, that consists of values of these types. Please note, that *name* is case-sensitive. |
+
 ## Module *Simulator*
 
 This module defines two functions, which allows you to read data from the simulation and also send some data to the simulator or activate commands for the simulator, if supported.
@@ -14,8 +27,8 @@ Only one topic is defined, which is named "Simulator". It defines the following 
 
 | Function | Arguments                      | Description |
 |----------|--------------------------------|-------------|
-| Read     | simulator, car, track          | Returns the full set of data provided by the *simulator* for the given *car* and *track* combination. The data is returned as string coded in "INI" format as [described in the Assistants documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#telemetry-integration). |
-| Call     | simulator, command             | Sends the given command to the simulator. See the examples below to see some of the available commands. |
+| Read     | simulator, [Optional] car, [Optional] track | Returns the full set of data provided by the *simulator* for the given *car* and *track* combination incl. all post processing for tyre compound names, track names, etc. If *car* and *track* are not provided, the result will be the same, but processing will be slower, because two passes are required. The data is returned as string coded in "INI" format as [described in the Assistants documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#telemetry-integration). |
+| Call     | simulator, [Optional] command  | Sends the given command to the simulator and returns the result (if any). See the examples below to see some of the available commands. |
 
 ## Module *Session*
 
