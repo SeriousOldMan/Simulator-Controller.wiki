@@ -1,5 +1,7 @@
 # Latest stable release
 
+## 6.8.0.0
+
 #### Date: 01/23/26
 
 #### Fixes
