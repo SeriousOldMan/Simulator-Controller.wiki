@@ -1551,7 +1551,7 @@ This plugin, which is normally not automatically included and enabled, can expor
 
 To activate this plugin, add it to the list of active plugins in "Simulator Configuration".
 
-![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Integration%20Plugin%201.png)
+![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Integration%20Plugin%20.png)
 
 As an alternative, if you are using only the "Simulator Setup" wizard for your configuration work, add the following line to the ["Configuration Patch.ini"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#patching-the-configuration) file:
 
