@@ -2,6 +2,534 @@ This archive conatains all Release Notes up to the initial commit on this reposi
 
 ***
 
+## 6.4.3.0
+
+#### Date: 08/01/25
+
+#### Fixes
+
+  - Fixed a critical bug for team races, where all pitstop setups by the "Team Center" after the first one failed.
+  - Increased resilience against incomplete driver data returned by the *Le Mans Ultimate* API.
+  - Fixed handling of fractional numbers with "." or "," in voice commands. This had been broken since a couple releases.
+  - Fixed translation of Driving Coach on-track instructions in Restricted mode for Japanese and Chinese.
+  - Fixed several translations for the announcement of the front right tyre wear by the Race Assistant.
+  
+#### Changes
+
+  - Combining the activation of an Assistant and the first command into one phrase like in "Jona, can you plan a pitstop?" is now supported for all voice recognition engines, which are not built into Windows itself. See the [new documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#combining-activation-and-command) for more information.
+  - Values like fuel amount, tyre pressures, and so on are now passed in localized units to a LLM for coneration purposes.
+  - Additional information about car damage is passed to a LLM for conversation and reasoning.
+  - [Experts] Support for a key logger style detection of keyboard presses for *Push-to-Talk* in those cases where the simulator consumes all key presses unconditionally. See the  [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#voice-settings) for more information.
+  - [Internal] Optimized the loading times of driver names from the session database by implementing caching.
+  - [Internal] Reorganized master download repository (once again).
+  
+## 6.4.2.0
+
+#### Date: 07/25/25
+
+#### Fixes
+
+  - Fixed handling of optional voice recognition libraries in "Simulator Setup". The recently added languages had been set to required by mistake.
+  - Fixed several UI translation errors.
+  - Fixed Japanase translation codings for the grammar files. This error prevented the Spotter from working.
+  - Fixed display of *Brake Balance* and other *inverse* settings for the Setup Editor in the "Setup Workbench" for *Le Mans Ultimate* and *rFactor 2*.
+  - Fixed setup merge calculation in the setup comparison tool of the "Setup Workbench" for *inverse* settings.
+  - Fixed ABS setting in "Setup Workbench" for many cars in *Le Mans Ultimate*.
+  - Workaround for a critical bug introduced in the API of *Le Mans Ultimate* by version 1.0. This bug causes the tyre compound choice during pitstop preparation to malfunction, if the same tyre compound is chosen for all tyres (which is quite common, of course).
+  
+#### Changes
+
+  - Multiple successive car behind alerts are no longer given by the Spotter.
+  - Further optimization of the session startup process for *Le Mans Ultimate*.
+  - Tweaked the priority of the different Spotter phrases a bit to get more up 2 date proximity alerts.
+  - [Important] Updated the weather information retrieval for *Le Mans Ultimate* to work around a bug in the API of the game. Unfortunately the information now does not reflect the **current** weather precisely anymore.
+  - [Important] The voice recognition system of Simulator Controller is using a special recognizer for the activation phrases. In the past, this recognizer was running the "Windows (Desktop)" recognizer engine as default. This can be changed using the "Activation Recognizer" setting in the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#development-settings). From now on, the default for this activation recognizer is to use the recognition engine, which has been configured in general. If you want to change it back to the previous setting, add the corresponding value in the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#development-settings).
+  - New and updated car models for "Setup Workbench":
+    - Le Mans Ultimate
+	  - Aston Martin Valkyrie
+      - Mercedes-AMG LMGT3
+	  - McLaren 720s LMGT3 Evo (fixed)
+
+## 6.4.1.0
+
+#### Date: 07/18/25
+
+#### Fixes
+
+  - The installer for the Chinese voice recognition in "Simulator Setup" has been fixed/updated.
+  - Chinese and Japanese languages are now available as UI language in "Simulator Setup".
+  - A couple of missing translations have been added for all languages.
+  
+#### Changes
+
+  - The startup sequence of a session in *Le Mans Ultimate* has been changed, so that most of the required data is loaded, before the car gets rolling. This will reduce the number of frame rate drops at session begin to a minimum.
+  - And we have another translation. Thanks to the great effort of @PAL2000, we can introduce a full translation for the Japanese language as well.
+    - The user interface of all applications has been fully translated.
+    - Support for voice interaction with the Assistants using Japanese language output and recognition is included.
+    - An installer for Japanese voice recognition libraries is provided, but in general the use of Azure, Google or Whisper is recommended.
+  - Command reference sheets have been added to the documentation for Chinese and Japanese.
+  - A new button in "Simulator Startup" allows you to [open the documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#accessing-documentation) for Simulator Controller in a browser or, if the Control key is held down, lets you access all available news articles, even those that already have been marked as read.
+  - Added several new articles in the tips & tricks section this week.
+  
+## 6.4.0.0
+
+#### Date: 07/11/25
+
+#### Fixes
+
+  - Fixed handling of car model, car class and team name in *Le Mans Ultimate*, when a server for a solo race is configured to handle custom liveries **and** a custom livery is selected. See [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-638) of last release for information how to handle wrong database entries.
+  - Fixed an additional rare bug for *Le Mans Ultimate*, which caused instabilities when reading session data, while the session has not been fully initialized yet.
+  - Fixed a couple of translation errors for the Italian language in "Simulator Setup".
+  - Fixed the availability of voice recognition libraries for Portuguese in "Simulator Setup".
+  
+#### Changes
+
+  - Thanks to the marvelous work of @rysimabd, we have a full translation for the Chinese language.
+    - The user interface of all applications has been fully translated.
+    - Support for voice interaction with the Assistants using Chinese language output and recognition is included.
+    - An installer for Chinese voice recognition libraries is provided, but in general the use of Azure, Google or Whisper is recommended. Especially Whisper works very well.
+  - Additional preparation for driver swaps in LMU. Still not tested yet.
+  - The selected report category is now remembered for both "Team Center" and "Solo Center".
+  - [Important] When starting "Team Center", the connection settings for the Team Server will be taken from the active Startup Profile, even if the "Team Center" has been started manually. The behavior will be the same as before in almost all cases. Only if you have an invalid Team Server connection configuration in the currently active Startup Profile, you will encounter problems.
+  
+## 6.3.9.1
+
+#### Date: 07/06/25
+
+#### Fixes
+
+  - Fixed a rare crash when joining an online lobby in *Le Mans Ultimate* with activated practice session while Simulator Controller is already running.
+
+## 6.3.9.0
+
+#### Date: 07/04/25
+
+#### Fixes
+
+  - (Partly) fixed handling of car model, car class and team name in *Le Mans Ultimate*, when a server for a solo race is configured to handle custom liveries **and** a custom livery is selected. This could lead to wrong entries in the session database. See also the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-639), if you want to remove the wrong entries.
+  
+    There are still cases, where this happens. I am working on it.
+  - Brake pad wear is now reported differently - possibly more correct - for *Le Mans Ultimate*.
+  - Fixed suspension repair request by a controller action for *Le Mans Ultimate*.
+  
+#### Changes
+
+  - Suspension damage information is now available for *Le Mans Ultimate* and the Engineer considers this information when preparing a pitstop.
+  - A new server has been added to Simulator Controller, which allows you to run the fabolous Whisper voice recognition on a second computer, if available. This provides a great alternative to using Azure or Google voice services and if Ollama is used to run a LLM on the same second PC, you will have a full self-contained AI system. For information how to install and setup the Whisper Server take a look at this [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Whisper-Server). Also see this [revised documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#whisper-runtime) for instructions how to connect to the Whisper Server.
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-639), if you have been running a custom livery and have collected wrong data in the session database, when using *Le Mans Ultimiate*.
+
+## 6.3.8.0
+
+#### Date: 06/27/25
+
+#### Fixes
+
+  - Fixed multiple bugs in traffic simulation for pitstop prediction.
+  - Fixed a critical bug in "Solo Center", which prevented loading of sessions created in *rFactor 2*.
+
+#### Changes
+
+  - Information about the last pitstop of each opponent is now available in the knowledge that is passed to a LLM for the Strategist.
+  - The default for the large language model of OpenAI has changed to "GPT 4.1 mini". You may want to review your model configuration as well, because "GPT 4o mini" will get deprecated soon.
+  - The Engineer now observes virtual energy consumption in addition to fuel consumption when running *le Mans Ultimate*, and will warn you, if the available virtual energy will be depleted soon.
+    - Information about the available virtual energy and also energy consumption is displayed in the "Fuel" widget in the "System Monitor".
+	- [Developer] The same information is also available in the ["Session State.json"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-integration) file.
+	- A new [event and a new action](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-engineer) have been defined for the *Reasoning* booster of the Race Engineer, which allows a connected LLM to handle low energy conditions. Revisit your event and action configuration, if you have configured a *Reasoning* booster and include the new event and the new action, if necessary.
+  - [Experts] The controller action function [*execute*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions) can now handle arguments which are then passed to the external application or script.
+  - [Developer] All fuel releated fields in the "Session State.json" file have changed their name to be aligned with the new energy related fields. The old fields are still available for compatibility reasons.
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-638), especially if you have configured a *Reasoning* booster for the Race Engineer.
+
+## 6.3.7.0
+
+#### Date: 06/20/25
+
+#### Fixes
+
+  - Fixed a critical bug with pitstop history building for the Strategist, which could cause wrong strategy decisions.
+  - Fixed some rare problems with outdated or incomplete configuration information when using the voice recognition test mode in "Simulator Setup".
+  - Fixed a bug in the strategy handling for the Strategist, that prevented using a strategy with restricted tyre sets, if the simulator actually provides no information about tyre sets in the API. Mostly affected iRacing.
+
+#### Changes
+
+  - The Race Engineer now can handle brake pad changes during pitstop.
+    - A brake change will be automatically planned in solo races, if a high brake pad wear had been detected and reported before.
+	- The upcoming change of brake pads will be announced by the Engineer, when he informs about the pitstop plan.
+	- The Engineer will also react to [changes made using the in-game Pitstop MFD settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#the-pitstop), once a pitstop has been prepared (in ACC and Le Mans Ultimate).
+	- Several new [settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) let you specify, whether the Engineer will provide brake service at all and how long a brake service will take at a pitstop (default is 50 seconds).
+	- Brake pad changes can be controlled from the "Team Center" when [planning a pitstop](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Center#planning-a-pitstop).
+	- Information about executed brake pad changes has been added to various reports in the "Team Center".
+	- Information about planned brake changes are shown on the pitstop information widget in the "System Monitor".
+	- [Developer] Also, the same information is available in the ["Session State.json"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-integration) file.
+  - The driver for the next stint can now be selected in *Le Mans Ultimate*, as long as the corresponding setting is available in the Pitstop MFD.
+    - This has not been tested, because no LMU servers with team support are yet available.
+    - Supported in the "Team Center" pitstop planning tab. Make sure that the order of the drivers set in the entry list of the "Team Center" is identical to the order of the drivers as they appear in the in-game Pitstop MFD.
+	- Also supported by using the repective controller action of the ["LMU" plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-lmu).
+	- The Engineer recognizes the manual [change of the next driver in the in-game Pitstop MFD settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#the-pitstop), once a pitstop has been prepared.
+  - The selected driver for the next stint will now be shown on the pitstop information widget in the "System Monitor".
+  - [Developer] The same information is also available in the ["Session State.json"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-integration) file.
+  - [Developer] General expressions, that even can produce side effects, are now allowed in the [conditions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#conditions) and also in the [actions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#actions) of production rules.
+  
+## 6.3.6.0
+
+#### Date: 06/13/25
+
+#### Fixes
+
+  - Fixed a wrong download mirror reference when checking for available updates.
+  - Fixed cold pressure calculation after a partial tyre change at the last pitstop.
+  - Fixed a timeout when checking for news, which caused a very slow startup of "Simulator Startup".
+  - The system no longer complains with an error dialog, if the hotkey for closing the Pitstop MFD is not defined.
+  - Fixed the import of the initial setup at the start of the session. Was broken with the last release.
+  - Fixed a couple of minor problems with regards to pitstop tyre data display in "Team Center", which were introduced with the new tyre compound handling for individual wheels.
+  - Fixed an unhandled exception in the voice recognition test mode which prevents a normal interaction with the Driving Coach.
+  - Fixed importing the currently mounted tyre compound into "Solo Center" by using the copy button.
+  - Fixed many glitches and incompatibilities with the new version of the *Le Mans Ultimate* API, which was changed without notice with their last release.
+  - Fixed language selection in the *Plugin Actions & Labels* editor.
+  - Fixed dozens of minor bugs that was documented in the supplied log files via diagnostics upload.
+
+#### Changes
+
+  - More internal updates for wheel specific data handling. All applications now differentiate between driven laps for each tyre individually.
+  - The data acquisition for *Le Mans Ultimate* now includes information about brake wear.
+  - Tyre wear and also brake wear are now displayed in the lap reports of "Solo Center" and "Team Center", if that data is available.
+  - The driver name is now passed for each car to the LLM, so that you can get information about your opponents by name (by @alejandrocq). 
+  - The Engineer now observes the tyre wear and also the wear of the brake pads (if available in the data supplied by the simulator) and warns you, if the available tread or brake pad thickness falls below a given threshold.
+    - A new [setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) in the "Session Database" lets you define the minimum available tyre tread, before a wear warning is issued.
+	- Also, a new [setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) in the "Session Database" lets you define the minimum available brake pad thickness, before a wear warning is issued.
+	- Two new [settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) let you specify, whether the Engineer will ask for confirmation to plan a pitstop, after excessive tyre or brake pad wear had been detected. This is also part of the so called "Autonomous" mode.
+	- Additionally, a couple of new [settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) let you define in the "Session Database", in what sessions these warnings will be given. Reasonable defaults are already chosen, of course.
+	- New [events and actions](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#race-engineer) for the *Reasoning* booster have been defined, which allows a connected LLM to handle the tyre wear and brake wear accordingly. Revisit your event and action configuration, if you have configured a *Reasoning* booster and include the new events and actions, if necessary.
+	
+	Please note, that brake pad changes are not (yet) handled automatically by the Race Engineer.
+  - A new [setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) in the "Session Database" lets you specify the number of laps before the end of the race, for which the Engineer does not consider pitstop services like tyre change, brake pad change and so on anymore.
+  - The [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#the-pitstop) for the Race Engineer capabilities for pitstop planning and preparation has been extended to cover all the latest additions.
+  - Added car meta data for the new Pack 5 cars for *Le Mans Ultimate*.
+  - Pausing the game is now detected for *Le Mans Ultimate*.
+  - Support for setting handlers with negative step values has been added to "Setup Workbench". This is used for the damper settings for the Lamborghini Huracan in *Le Mans Ultimate*.
+  - New car models for "Setup Workbench":
+    - Le Mans Ultimate
+	  - Lamborghini Huracán LMGT3 Evo2
+      - Lexus RC F LMGT3
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-636), if you have configured a *Reasoning* booster for the Race Engineer.
+
+## 6.3.5.0
+
+#### Date: 06/06/25
+
+#### Fixes
+
+  - A bug has been fixed in the strategy-based pitstop handling, which caused the wrong tyre compound to be chosen.
+  - Fixed a bug, that caused an emergency pitstop to be planned for lap, that was actually in the "past".
+  - Fixed the handling of tyre compounds in the strategy validation scripts, which has been broken with the introduction of multiple tyre compounds in one of the last releases.
+  - Fixed several type conversion problems between *Lua* scripts and the host process, which caused especially floating point values to be coerced to integer values.
+  - Fixed a bug that prevented on-track strategy simulation for sessions with undefined tyre sets.
+  - Fixed a bug in "Simulator Setup", which prevented alternative download mirrors to be used for DLCs.
+  - Fixed updating of recent lap telemetry data in "Solo Center". This bug resulted in unavailable tyre pressure and temperatur data for laps shortly after a pitstop.
+
+#### Changes
+
+  - The "Laps" data entries in the session database can now handle wheel specific information about the number of driven laps on the mounted tyre. You will find now four different tyre laps properties in the data reports in the "Strategy Workbench", "Solo Center" and "Team Center" applications, one for each wheel. Data points are still uniform for all four wheels with this release, but this will change with the next release.
+  - Consent can now be given in the [personal profile dialog](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#data-privacy-settings) to share anonymous data from your sessions that will be used to train models for the Assistants AI. The default for this setting is "No", so make sure, that you change it, if you want to contribute.
+  - [Experts] When [defining the meta data for a new car](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#introducing-a-new-car) in the "Setup Workbench", [Lua](https://lua.org/) scripts can now be used to create handlers for complex settings in the setup, which cannot be defined correctly by using one of the predefined handlers.
+
+## 6.3.4.0
+
+#### Date: 05/30/25
+
+#### Fixes
+
+  - Fixed the preparation of the available tyre sets for the LLM by the Race Strategist in case of multiple tyre compounds mounted on the car.
+  - Fixed a crash in "Race Reports", "Solo Center" and "Team Center", if an already retired car is reported by the simulator API.
+  - Fixed the handling of explicit tyre sets by Race Engineer as configured in "Race Settings", which has been broken with the last release.
+  - Fixed handling of database tyre pressures for upcoming pitstop by the Race Engineer, which has been broken with the last release.
+
+#### Changes
+
+  - [Important] The handling of the pitstop settings has changed for *rFactor 2*. It is now required to have the hotkeys for opening and closing the Pitstop MFD to be defined. This is necessary, because settings are not changed correctly, if the Pitstop MFD is not open while the change happens.
+  - A [new setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) in the "Session Database" lets you define the minimum speed for the Race Spotter to be active. This useful, for example, to let the Spotter shut up during FCY phases. Default for "Spotter: Activation Speed" is 60 km/h.
+  - Information about the current tyre wear is now supported for *Le Mans Ultimate*.
+  - Support for executing *Lua* scripts has been added to the ["execute"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions) controller action function. The scripts are executed in the "Simulator Controller" process and have access to the simulator and session state.
+  - Multiple tyre compounds will be shown in the "Race Reports", if they have been used on the car.
+  - "Race Settings" now support multiple tyre compounds for the initial car setup, if supported by the current simulator. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#tab-session) for additional remarks.
+  - The detection of the currently active simulator has been improved for "Race Settings".
+  - Multiple tyre compounds are now also stored in "Laps" entries in the session database. This is a preparation for multiple tyre compound support in strategies.
+
+## 6.3.3.0
+
+#### Date: 05/23/25
+
+#### Fixes
+
+  - Fixed a critical bug for the Race Strategist and the Race Engineer, that prevented the internal knowledge to be passed to the LLM, which prevented the LLM to answer any questions about the current session. Bug was introduced with the last release.
+  - Fixed pitstop refueling for *rFactor 2* in case of non-linear fuel settings.
+  - Fixed off by one error in the target lap of strategy controlled pitstops.
+  - Fixed loading of lap-based strategies.
+  - Fixed several bugs for axle-based tyre compound handling (used in *rFactor 2* and *RaceRoom Racing Experience*), which prevented session data to be shown in the "System Monitor".
+  - Fixed the issue analyzer of "Setup Workbench" for *rFactor 2* and *Le Mans Ultimate*. Previously, only oversteer events had been reported. Detecting oversteer events, especially when counter-steering, is still not very reliable, but this is due to invalid angular velocity data in the API.
+  - Fixed "Initialize from Session" command for pitstops in the "Team Center" (had been broken with the last release).
+  - Added missing reset of session state variables when a session is cleared in the "Team Center".
+  - Fixed a bug in the News system that caused articles to be shown too often.
+
+#### Changes
+
+  - Individual tyre service can be selected during the pitstop preparation in "Team Center". See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Team-Center#planning-a-pitstop) for more information.
+  - The Engineer does not issue multiple pressure loss warnings for the same tyre anymore.
+  - Pressure loss information has been added to the session info widgets in "System Monitor".
+  - The News reader window can now be resized and will remember its last position.
+  - News can be marked as read and will not show again then.
+  - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-633).
+  - [Developer] NuGet packages are now updated automatically in the build pipeline.
+  - [Developer] Pressure loss information has been added to the "Session State.json" file.
+  - [Internal] Updated to newer versions of several imported packages for the internal apps and DLLs.
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-633), if you are using the local LLM Runtime.
+
+## 6.3.2.0
+
+#### Date: 05/16/25
+
+#### Fixes
+
+  - Several fixes for the Spanish grammars for the Assistants thanks to @alejandrocq.
+  - Fixed the data collection and transfer to the session database by the Race Assistants, if the "Solo Center" is **not** active. This bug was introduced with version 6.3.0.
+  - Fixed the race situation dependend strategy simulation in "Team Center".
+  - Fixed the calculation of stint statistics in "Team Center".
+  - Fixed unit conversion for tyre pressure deviation threshold in "Race Settings".
+  - Fixed enabling / disabling of setup editor activation in "Setup Workbench" for cars with custom meta data definitions.
+
+#### Changes
+
+  - A [new setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) in the "Session Database" allows you to define the threshold for reporting and handling of tyre pressure loss events.
+  - The same setting for pressure loss threshold is also available in the ["Race Settings"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#tab-pitstop).
+  - Info widgets with information that is all zero, like tyre wear if the data is not supplied by the simulator, are no longer displayed.
+  - The handling of restricted tyre sets in the strategy simulation has been optimized. It is no longer possible create strategies where a tyre set is used for more laps than usually possible.
+  - Information about available tyre sets is now passed by the Strategist to the LLM, if a strategy is active for the current race.
+  - This release introduces initial functionality which supports the handling of individual tyre compounds and tyre changes for individual wheels, if supported by the current simulator, of course. See the [new documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Tyre-Compounds#handling-of-tyre-compounds-on-inidividual-wheels) for more information.
+  - [Internal] Migrated to AHK 2.1-alpha.18.
+
+## 6.3.1.0
+
+#### Date: 05/09/25
+
+#### Fixes
+
+  - Fixed validation of function call syntax in controller actions.
+  - Fixed the handling of special characters in the API keys for REST/JSON services.
+  - Fixed session length calculation for lap-based sessions with active rules set in "Race Settings".
+  - Fixed an off by one error, when the Strategist informs the Engineer about the upcoming pitstop.
+  - Fixed a bug which allowed for alien tyre compounds for a given car / track combination, if these are defined in the "Rules" of "Race Settings".
+  - Fixed handling of used tyre sets in rule-based strategies defined in the "Race Settings".
+  - Fixed handling of community tyre pressures in the "Session Database".
+
+#### Changes
+
+  - Updated the handling of the master download mirror.
+  - Updated and extended the tyre meta data for *Automobilista 2* (by @alejandrocq).
+  - [Internal] Extensive rework and refactoring in preparation for single tyre handling support.
+
+## 6.3.0.0
+
+#### Date: 05/02/25
+
+#### Fixes
+
+  - Fixed auto selection of controller modes (aka Controller Automation) depending of session type. Was broken with the last release with the rewrite of data interfaces.
+  - Fixed a bug, which caused the Strategist to recommend a tyre change in heavy rain conditions although wet tyres already were mounted.
+  - Removed an orphane entry in the *Temp* directory, if this directory had been moved to a different location.
+  - Fixed a typo in the "Simulator" *Lua* module, which prevented the script from being loaded correctly.
+  - Fixed a freeze of the "News" window in cases where the user has clicked on "Startup" already.
+  - [Important] It has been reported that one of the latest Windows update removed the VC++ runtime, that is used by the plugin for *rFactor 2* and *Le Mans Ultimate*. Please see the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-630) for information how to fix that.
+
+#### Changes
+
+  - The Engineer now better informs about auto adjustments to the refuel amount after a pitstop has been planned and prepared in LMU races.
+  - Two new controller action functions [*enableListening* and *disableListening*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions) allow you to fully mute and unmute voice recognition by a button, for example. This can help, if you are using the same *Push-To-Talk* button with Simulator Controller and Discord or TeamSpeak.
+  - Two new controller action functions [*enableDataCollection* and *disableDataCollection*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions) allow you to disable the transfer of collected data of the Assistants to the session database. This is especially useful to prevent data which originates from sessions with 2x fuel consumption, for example, to pollute the database.
+  - The driver is now always included in the default selection of drivers/cars in reports for "Race Reports", "Team Center" or "Solo Center".
+  - If the "Reload" button is used in "Race Reports", new cars and tracks, which may have been registered since the start of "Race Reports" will be considered as well.
+  - [*Google*](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#google) has been added to the list of supported GPT service providers for the Driving Coach and also the Assistant boosters. This makes it possible to the use the *Gemini* models, of which some are even available for free.
+  - [Internal] A specialized debugging mode for strategy handling by the Race Strategist can now be enabled in the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#development-settings).
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-630), if you are experiencing problems with *rFactor 2* and *le Mans Ultimate*.
+
+## 6.2.9.0
+
+#### Date: 04/25/25
+
+#### Fixes
+
+  - Fixed installation and updating Simulator Controller in the case the Temp folder has been relocated.
+  - Fixed a bug which allowed the Telemetry Viewer to be opened without selecting a track beforehand.
+
+#### Changes
+
+  - Added support for more track grip conditions like "Dusty".
+  - The Race Engineer no longer announces temperature related pressure corrections, if the pitstop had been completely planned externally, for example in the "Team Center".
+  - Actions and Events can now be exported and imported in the Assistant booster editor, so that it is possible now to share them with the community or your team mates.
+  - [Experts] Once again comprehensive extensions of the integrated script engine:
+    - Several modules haven been defined, which can be included in a *Lua* script using the "require" function. They give you access to the state of the session and also to some functions of the simulator in scripts running in an Assistant booster. See the [new documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) for more information.
+	- It is now possible to use *Lua* coroutines even while interface with the host environments or with the Rule Engine.
+  - [Internal] Full rewrite of the simulator data acquisition interface.
+
+As mentioned above, this version contains an all new simulator data interface. It has passed all my tests, but tests may not cover everything. Therefore, if you encounter an unexpected behavior, let me know immediately.
+  
+## 6.2.8.0
+
+#### Date: 04/18/25
+
+#### Fixes
+
+  - Fixed processing of optional arguments in script engine callbacks.
+  - Fixed execution of custom *Conversation* booster actions, which has been broken since the introduction of *Lua* scripting.
+  - Fixed a critical bug in the session database which prevented settings for wildcard configurations to be applied. This bug was introduced with the character filter for car and track names in the last release.
+
+#### Changes
+
+  - Multiple *Push-To-Talk* buttons are now supported, but you must enter them manually. Separate the key codes by a ";" or by a "|".
+  - News & Updates are now shown one at a time on a daily basis and many more articles are available now.
+  - All applications of Simulator Controller now collect critical errors and also some statistical information. This data can be transferred to the developer team based on your consent and will be used to enhance the stability and functionality of Simulator Controller.
+	- If you want to know what data is being collected, you can inspect the files in [Documents]\Simulator Controller\Diagnostics. All files can be opened with a text editor.
+    - You can specify which type of data will be transferred using a [new profile dialog](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#data-privacy-settings) in "Simulator Startup".
+	- Of course it is possible to fully disable the transfer of diagnostic data.
+	- No personal data will ever be transferred. With one exception: Theoretically, your IP address is part of the transferred data, but it will never be used.
+	- **Important:** Transfer of information about critical errors and also statistical usage information is **enabled** by default.
+  - [Experts] Several additions and enhancements for the integrated *Lua* scripting engine:
+    - New [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#script-settings) let you specify the directories where *Lua* searches for modules and libraries.
+    - Arrays can now be passed in both directions between *Lua* scripts and the host language, where each element of that array can be a literal value or an array by itself.
+    - *Lua* scripts have now access to any global object in the host process using the *extern* function. Example: extern("showMessage")("Hello World!"). *extern* can be used to access function objects, but also any other global variable in that process. All global variables, constants and functions of the framework are available using *extern* in any process. See the [Development Guide](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts) for more infomation and reference. 
+
+## 6.2.7.0
+
+#### Date: 04/11/25
+
+#### Fixes
+
+  - Fixed translation of the session type (race, practice, ...) used by the Engineer in cases where the spoken language is different than the language used for the user interface.
+  - Invisible characters had been introduced into the "Drivers" database with the automated update procedure of Release 6.2.6. This caused many problems in the "Session Database" and in the handling of driver specific data in general. Fixed with this version.
+  - Fixed refuel calculation for the last stint in races with a fixed number of laps.
+  - Fixed layout of engine temeperature widget in "System Monitor".
+  - Fixed import of race settings into "Strategy Workbench".
+
+#### Changes
+
+  - Changed some calculations for remaining stint laps and remaining session laps for races with a configured post race lap for the last stint.
+  - Strategies can now handle a specific number of usable laps per tyre compound mixture. For example, if a soft tyre has been chosen for a given stint, this stint will typically be shorter than one, where hard tyres are used.
+    - The usable tyre life can be configured per tyre compound mixture in the [*Rules & Settings* tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Strategy-Workbench#rules--settings) of the "Strategy Workbench.
+	- It can also be configured in the [*Rules* tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#tab-rules), if a race is run on simple rules, rather than a full pre-defined strategy.
+	- The general "Tyre Usage" setting formerly available in the "Strategy Workbench" has been removed.
+	- The strategy simulation will now try to use the best suitable tyre compound mixture for a given stint, even if the "Tyre Compound" *Optimizer* is not used. The decision is based on tyre life and stint length.
+	- A [new setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) in the "Session Database" allows you to define tyre compound mixture specific tyre life as default values. If a specific setting is not available, 50 laps will be assumed as default. See also the [new section about tyre life](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Tyre-Compounds#usable-life-of-a-tyre-compound) in the [Tyre Compounds](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Tyre-Compounds) documentation chapter.
+  - Support for "+ 1 lap" race formats has been added throughout the system.
+    - You can choose two additional session types in the "Strategy Workbench" before simulating a strategy - *Time + 1* lap and *Laps + 1* lap. *Time + 1* is supported by *Automobilista 2* and *Project CARS 2* according to my knowledge, but it was easy to add *Laps + 1* as well.
+	- For *Automobilista 2* and *Project CARS 2*, the information about additional laps is read from the API.
+	- The Engineer adjusts fuel for the additional laps.
+	- The announcement of the last lap of the Spotter also uses the information about an additional lap.
+	- Lastly, detection of the end of the session will also use this informaton.
+  - The "Strategy Workbench" now *remembers* the selected session type.
+  - A filter has been integrated which removes characters from car names and track names, before these are stored in the session database. This can make exsiting database entries inaccessible. Please consult the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-637) on information how to restore your data.
+  - The tyre meta data for *Automobilista 2* has been updated to reflect a recent change by Reiza in the naming of the Soft, Medium and Hard Slick tyre compounds.
+  - [Experts] A new type of *Reasoning* booster named "Rules" has been introduced, which runs without a connected LLM. Only rules are allowed as event source, but all action types, including scripts defined in  [Lua](https://lua.org) are supported. Please read the [extended documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#reasoning-booster) for more information.
+    - A new action function / predicate named *Assistant.Trigger* is available, which allows the event rules to trigger a defined action by name, rather than by using a LLM to select the action by the current situation, since no LLM is active when the "Rules" booster is selected.
+  - [Experts] The "Assistant.Speak" function / predicate used in the Assistant booster actions now uses the *Rephrasing* booster, if it is configured. This introduces immersive variations of the spoken message.
+  - [Experts] Rules defined in the [Hybrid Rule Engine](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine) can now use the *Execute* clause to [call scripts](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#actions) written in the script language [Lua](https://lua.org) introduced with the last release and vice-versa. This allows you to choose the language, which is best suited for a given task.
+  
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-627), if you experience inaccessible car or track data in the session database.
+  
+## 6.2.6.0
+
+#### Date: 04/04/25
+
+#### Fixes
+
+  - Fixed several UTF encoding problems for driver names in the session database.
+  - Fixed several translation errors.
+  - Fixed refresh of setup list in *Le Mans Ultimate*, if a setup has been saved by the "Setup Workbench".
+
+#### Changes
+
+  - Spotter alerts about accidents in a specific distance got a higher priority.
+  - New [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings) has been defined, which allows you to move the *Temp* folder and also the *Programs* folder of the [Documents]\Simulator Controller folder to a different location. This will be helpful, if your [Documents] folder is under control of *One Drive* or a similar replication tool, since there are reports of several issues and conflicts with the operation of Simulator Controller in that case.
+  - The window resizing behavior for "Strategy Workbench" has been optimized a bit to make the list of available tyre compounds more accessible.
+  - This Release introduces support for a new algorithmic scripting language as addition to the support of rule-based programming, which has been around for some time now. The new scripting engine is based on the well-known and wide-spread programming language [Lua](https://lua.org). A long term goal is to use the scripting language for the implementation of all behavioral actions of the Assistants, once they are based on a LAM (aka Large Action Model).
+	- The new scripting language can be used to implement actions in *Conversation* and *Reasoning* boosters for the Assistants. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#managing-actions) for more information.
+    - Scripting can also be used to implement the [scenario validations](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Strategy-Workbench#script-based-validation) in "Strategy Workbench".
+	- Both integrations are already fully functional, but are not yet fully tested for each possible scenario.
+  - [Developer] A new constant *kProgramsDirectory* references the location of the *Programs* folder as defined in the configuration. The already present constant *kTempDirectory* also references the configured location now.
+
+## 6.2.5.0
+
+#### Date: 03/28/25
+
+#### Fixes
+
+  - Fixed a bug which crashed the Driving Coach, when the *Reasoning* booster was enabled, but no action had been defined.
+  - Fixed a bug which restricted the number of output tokes for the Driving Coach LLM and also for the different Assistant boosters to a max value of 999.
+  - Fixed some translations and added a few which were missing.
+  - Fixed a bug which caused a request to a *Conversation* booster to fail in case specific informaton wasmissing in the knowledgebase.
+
+#### Changes
+
+  - Changed the default model for a new OpenAI connection to "GPT 4o mini" - this was long overdue.
+  - Most data items in the "Administration" tab of the "Session Database" can now be double-clicked. This will either bring you to the specific item list or editor. In case of *Laps* data, a double-click will open a special editor, which allows you to inspect and remove unwanted data, for example, because it has been collected in a session with a consumption multiplier or a tyre wear multiplier. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#administration) for more information.
+  - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-583).
+  - [Developer] Renamed the "TelemetryDatabase" class to "LapsDatabase".
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-625), if you are using the local LLM Runtime.
+
+## 6.2.4.0
+
+#### Date: 03/21/25
+
+#### Fixes
+
+  - The Driving Coach do **not** give confirmations anymore for on-track coaching instructions, if confirmations per se are active.
+  - Finally found a way to acquire the real driver names for *Le Mans Ultimate* grids.
+  - Unicode characters are now displayed correctly for *rFactor 2* and *Le Mans Ultimate*.
+  - Fixed many translations for all languages.
+  - Fixed a bug in the News system, which prevented more recent News to be presented.
+  
+#### Changes
+
+  - Driver categories (Silver, Gold, ...) are now supported in all applications for *Le Mans Ultimate*. This information is not (yet) available for non-AI drivers, though, since not (yet) supported by the API.
+  - [New voice command for the Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Engineer-Commands-(EN)) lets you ask for the current engine temperatures.
+  - New information request action "EngineTemperatures" for the ["Race Engineer"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-race-engineer) plugin can be used to achieve the same result.
+  - A new icon in the Stream Deck icon set is provided for the "EngineTemperatures" action.
+  - Additional translations for Portuguese thanks to @Hudson Alves. This time the grammars for the Assistants are included as well - see the [new command reference](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Engineer-Commands-(PT)) for the Race Engineer for an example. Translation can be considered complete now.
+  - Added several more articels to the News system.
+
+## 6.2.3.0
+
+#### Date: 03/14/25
+
+#### Fixes
+  
+  - Fixed a bug in the strategy service rules for tyre change and refueling which caused a flip from "Disallowed" to "Always" in some situations.
+  - Fixed tyre compound mapping for LMP2 and GTE cars for *Le Mans Ultimate*. All tyre compounds are now available by default.
+
+#### Changes
+
+  - The version number in "Simulator Startup" can now be clicked to open the corresponding release notes for the current version.
+  - Renamed several items in the "Session Database" (for example *Race Settings* -> *Settings*, *Tyre Pressures* -> *Pressures*).
+  - The documentation page formerly named "Race Settings" has been renamed to ["Session Settings"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings).
+  - The layouting system of the Telemetry Viewer now supports grouping of channels into separate clusters. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#telemetry-viewer) for more information.
+  - Engine water and oil temperatures have been added to the internal data system and are acquired from all simulators, which support this information.
+    - New issues have been added to the "Setup Workbench" for engine water and oil temperatures.
+    - The [issue analyzer in the "Setup Workbench"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#real-time-issue-analyzer) let you define thresholds for these temperatures which in turn creates issues for the setup development.
+	- The engine temperatures have beend added to various reports in "Solo Center" and "Team Center".
+	- Setup settings for radiator blankets have been added to the "Setup Workbench".
+    - The setup meta data for all cars of *Le Mans Ultimate* and also for all GT3 cars of *rFactor 2* has been updated for the "Setup Workbench". Unfortunately, both simulators do not report water and oil temperatures correctly in the API at the moment, but there is hope at least for *Le Mans Ultimate* for some future update.
+	- Oil and water temperatures are passed to the LLM, if an Assistant is connected to a GPT service.
+	- A new info widget is available in the "System Monitor" which shows the engine temperatures, if available.
+	- [Developer] The same information is available in the "Session State.json" file, if the "Integration" plugin has been enabled.
+  - [Important] The file extension for issues saved by the "Setup Workbench" has been renamed from ".setup" to ".issues". If you have such save issue files, you have to change the extension accordingly to make them readable again.
+  - If telemetry files are imported from MoTeC, the track is now scanned for coordinates so that the telemetry data can be used by the Driving Coach. Therefore, from now on importing of MoTeC files is only possible, if a track map is available for the given track selection.
+  - [Internal] A new FTP site has been setup for the collection, consolidation and distribution of the community database.
+  
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-623), if you have issue files saved by the "Setup Workbench".
+
 ## 6.2.2.0-release 03/07/25
   1. Minor bugfixes, as always
   2. Documentation updates here and there, as always
