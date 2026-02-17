@@ -46,7 +46,7 @@
       - McLaren Honda MP47A, McLaren M23, McLaren Mercedes MP412
       - Mercedes-AMG GT3 Evo, Mercedes-AMG GT3, Mercedes-Benz 190E 2.5-16 Evo II DTM
       - Mercedes-Benz CLK LM, Milano GT36, Nissan GT-R Nismo GT3
-      - Nissan R390 GT1, Nissan R89C, Porsche 911 GT1-98
+      - Nissan R390 GT1, Nissan R89C, Porsche 911 GT8
       - Porsche 911 GT3 R, Porsche 962C, Porsche 992 GT3 R
       - Porsche 996 GT3 RSR, Reynard 2Ki Ford-Cosworth, Reynard 2Ki Honda
       - Reynard 2Ki Mercedes-Benz, Reynard 2Ki Toyota, Reynard 95i Ford-Cosworth
@@ -62,12 +62,13 @@
 
 #### Fixes
 
-  - None this time...
+  - [Internal] Fixed a rare bug in the rule engine, where a full production cycle returned an empty result.
   
 #### Changes
 
   - The handling of the post-session cooldown phase has been optimized. The startup sequence for the next session will now be triggered as soon as all post-session data processing of the Assistants is finished. This especially helps to reduce the effect of the initial stutter in *Le Mans Ultimate* sessions, because these will now happen immediately at the beginning of a session.
-  - Technical information like steer lock and steer ratio has been added by @inthebagbud UK for all *Automobista 2* cars. This information is used by the "Setup Workbench".
+  - Cars that are in the entry list, but do not participate in the session, will now be ignored for *rFactor 2* and *Le Mans Ultimate*.
+  - Technical informations like steer lock and steer ratio have been added by @inthebagbud UK for all *Automobilista 2* cars. This information is used by the "Setup Workbench".
   - [Important] A new version of the local LLM Runtime is available. If you are using the local runtime, please follow the instructions in the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-684).
   - [Experts] A new fact "Session.Settings.Assistant.Language" in the rule engine knowledge base specifies the configured language of the current Race Assistant, so that your own scripts can use this knowledge when using "Assistant.Speak", for example.
   - [Experts] When running a *Lua* script for an Assistant, for example in a *Reasoning* booster, you can now use the special function *Rules.Produce()* to run a full cycle of the Rule Engine.
