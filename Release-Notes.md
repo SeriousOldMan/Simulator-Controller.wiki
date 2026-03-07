@@ -1,5 +1,14 @@
 # Latest stable release
 
+## 6.8.6.1
+
+#### Date: 03/07/26
+
+#### Fixes
+
+  - Fixed a crash in the "Integration" plugin for SimHub.
+  - Fixed several critical bugs in the race reports.
+
 ## 6.8.6.0
 
 #### Date: 03/06/26
@@ -10,6 +19,7 @@
   - Once again a fix for the sector time calculation for *Assetto Corsa*.
   - A filter has been implemented that can handle registered but not participating cars in online races in *Le Mans Ultimate*. Previously it was possible, that gap times were reported for these cars.
   - The Spotter no longer gives wrong warnings for slower or faster cars of another class after a pitstop.
+  - The Strategist no longer gives incorrect weather information in rare conditions during the first lap.
   - Fixed a parameter definition error for the "plan_pitstop" event of the *Reasoning* booster of the Race Engineer.
   - Fixed a parameter definition error for the "report_low_energy" action of the *Reasoning* booster of the Race Engineer.
   
