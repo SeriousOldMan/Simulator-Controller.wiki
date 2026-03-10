@@ -84,11 +84,13 @@ The same principles as [described for Jona](https://github.com/SeriousOldMan/Sim
 
 6. [Portuguese version](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Strategist-Commands-(PT))
 
-7. [Chinese version](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Strategist-Commands-(ZH))
+7. [Polish version](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Strategist-Commands-(PL))
 
-8. [Japanese version](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Strategist-Commands-(JA))
+8. [Chinese version](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Strategist-Commands-(ZH))
 
-I strongly recommed to memorize the phrases in the language you use to interact with Cato. You will always find the current version of the grammar files as actually used by the software in the *Resources\Grammars* folder of the Simulator Controller distribution. Or you can take a look at the files in the [*Resources\Grammars* directory on GitHub](https://github.com/SeriousOldMan/Simulator-Controller/tree/main/Resources/Grammars), for example the German version [Race Strategist.grammars.de](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Resources/Grammars/Race%20Strategist.grammars.de).
+9. [Japanese version](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Strategist-Commands-(JA))
+
+I strongly recommed to memorize the phrases in the language you use to interact with Cato. Beside the information in the above command reference sheets, you will always find the current version of the grammar files as actually used by the software in the *Resources\Grammars* folder of the Simulator Controller distribution. Or you can take a look at the files in the [*Resources\Grammars* directory on GitHub](https://github.com/SeriousOldMan/Simulator-Controller/tree/main/Resources/Grammars), for example the German version [Race Strategist.grammars.de](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Resources/Grammars/Race%20Strategist.grammars.de).
 
 #### Extending conversation and reasoning capabilities using a LLM
 
