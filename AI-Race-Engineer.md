@@ -334,12 +334,15 @@ The following table shows, which simulator supports which damage type:
 | rFactor 2                  | Yes      | No         | No     |
 | Le Mans Ultimate           | Yes      | Yes        | No     |
 | Project Motor Racing (2)   | -        | -          | -      |
+| F1 25 (3)                  | -        | -          | -      |
 
 ##### Notes
 
 (1) Supported but not reported in the data API.
 
 (2) No support for pitstop handling for *Project Motor Racing* at the time of this writing.
+
+(3) No support for pitstop handling for *F1 25* at the time of this writing.
 
 The choice in the "Change Tyres" dropdown menu tells Jona, how to decide, wether a given tyre should be changed at the next pitstop. *Wear*, which is the default, will change a tyre, when the expected tyre wear at the end of the next stint will exceed the maximum tyre as defined by the [setting "Pitstop: Minimum tyre tread depth"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings) in the "Session Database". The choice *Laps* will ask Jona to change tyres depending on the number of driven laps at the end of the next stint as defined for the current compound in the strategy or the race rules (see above) or by the [setting "Pitstop: Tyre Compound Usage"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings).
 
@@ -390,6 +393,7 @@ Please note, that the range of supported pitstop services depends on the specifi
 | rFactor 2                  | Yes    | Axle            | Axle              | Yes            | Yes         | No         |
 | Le Mans Ultimate           | Yes    | Wheel           | Wheel             | Yes            | Yes         | Yes        |
 | Project Motor Racing (5)   | -      | -               | -                 | -              | -           | -          |
+| F1 25 (6)                  | -      | -               | -                 | -              | -           | -          |
 
 ##### Notes
 
@@ -402,6 +406,8 @@ Please note, that the range of supported pitstop services depends on the specifi
 (4) The Engineer will not activate fast repairs, but manual adjustments are possible, of course.
 
 (5) No support for pitstop handling for *Project Motor Racing* at the time of this writing.
+
+(6) No support for pitstop handling for *F1 25* at the time of this writing.
 
 Good to know: If Jona has planned the pitstop based on a request from Cato, the AI Race Engineer, the lap in which you should come to the pit is already known. In this case, the preparation phase does not have to be triggered explicitly, since the preparation for the pitstop takes place automatically when you start the selected lap.
 
@@ -425,12 +431,15 @@ Some final notes: If you ever perform a pitstop, which has not been planned and 
 | rFactor 2                  | Yes  | Yes           | -        | Yes            | Yes     | Yes     |
 | Le Mans Ultimate           | Yes  | Yes           | -        | Yes            | No      | Yes     |
 | Project Motor Racing (2)   | -    | -             | -        | -              | -       | -       |
+| F1 25 (3)                  | -    | -             | -        | -              | -       | -       |
 
 ##### Notes
 
 (1) Change is detected only, if triggered by a controller action using a Button Box or a Stream Deck and alike.
 
 (2) No support for pitstop handling for *Project Motor Racing* at the time of this writing.
+
+(2) No support for pitstop handling for *F1 25* at the time of this writing.
 
 It is no problem to change the settings marked above with "No" in a case of urgency, but be aware that this might lead to wrong subsequent recommendations by Jona, since the knowledge is not in sync with the reality.
 
@@ -466,6 +475,10 @@ Furthermore, it is very important, that you do not use the *Automobilista 2* and
 
 No support for pitstop handling and also for the initial tyre setup at the time of this writing.
 
+#### *F1 25*
+
+No support for pitstop handling at the time of this writing.
+
 ### How it works
 
 Jona uses several statistical models to derive the data, on which the recommendations for the pitstop or other information is based. Therefore it will take some laps, before Jonas conclusion get more and more precise. So be careful, if you let Jona plan a pitstop after you have driven only three or four laps. You might end up with not enough fuel to reach the finish line.
@@ -496,7 +509,7 @@ The following statistical models are currently implemented:
 
      Beside looking at the *normal* tyre pressure development, the artificial intelligence also constantly observes and compares the pressures of all tyres in relation to each other. During the learning laps (see the ["Race Engineer" configuration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-race-engineer) for more information), a reference pressure is derived for each tyre. When the actual tyre pressure deviates more than other tyres from this reference pressure (actual the average of all deviations plus the standard deviation of all deviations is used as a correction factor for the configured threshold), than the artificial intelligence assumes that the tyre is loosing pressure, either by a sudden hit on a curb or slowly as a result of a puncture, and you will be informed about that by the Race Engineer. The pressure loss can alo be taken into account when planing and preparing the next pitstop, but you have to activate this feature in the [race settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#race-settings). Please always double-check the recommendation in this case, because the reported pressure loss could also have been a result of wrong cold pressures right from the start, which might give you even more underflated tyres at the end.
 	 
-  5. Damage related lap time degration
+  5. Damage related lap time degradation
   
      After Jona detects a new damage, the devlopment of your lap times are observed and Jona might suggest an adopted pitstop strategy, depending on remaining stint time and the delta time necessary for a pitstop. The underlying model is quite complex and recognizes and excludes special lap situations like pitstops, accidents, and so on, from the average laptime calculation. All laps of the current stint (except a couple of laps at the beginning) are considered by the algorithm and the average lap time incl. the standard deviation before the accident will be taken as the reference lap time. This means, that the computation will fail, if you had an accident very early in your stint, since you never had the chance to set a good reference lap.
 	 
@@ -513,6 +526,7 @@ The following statistical models are currently implemented:
      | rFactor 2                  | Yes (1)                 | No (1)               | No (1) |
      | Le Mans Ultimate           | Yes                     | Yes                  | No     |
      | Project Motor Racing       | No                      | No                   | No     |
+     | F1 25                      | Yes                     | Yes                  | Yes    |
 	 
 	 Notes:
 	 
@@ -673,7 +687,7 @@ You can take a look at the knowledge base by enabling "Debug" mode in the config
 
 ### Telemetry Integration
 
-A considerable part of the knowledge of Jona comes from the telemetry information of the simulation game. As said, data providers for *Assetto Corsa*, *Assetto Corsa Competizione*, *RaceRoom Racing Experience*, *rFactor 2*, *Le Mans Ultimate*, *iRacing*, *Automobilista 2*, *Project CARS 2* and *Project Motor Racing* are already builtin. The special plugin "Race Engineer" collects the data from the simulation games and hands it over to Jona. Small applications like "ACC SHM Provider.exe" or "RF2 SHM Provider.exe", which are located in the *Binaries* folder, are used to acquire the data. They run periodically and output the following data:
+A considerable part of the knowledge of Jona comes from the telemetry information of the simulation game. As said, data providers for *Assetto Corsa*, *Assetto Corsa Competizione*, *RaceRoom Racing Experience*, *rFactor 2*, *Le Mans Ultimate*, *iRacing*, *Automobilista 2*, *Project CARS 2*, *Project Motor Racing* and *F1 25* are already builtin. The special plugin "Race Engineer" collects the data from the simulation games and hands it over to Jona. Small applications like "ACC SHM Provider.exe" or "RF2 SHM Provider.exe", which are located in the *Binaries* folder, are used to acquire the data. They run periodically and output the following data:
 
 	[Car Data]
 	BodyworkDamage=0, 0, 0, 0, 0
