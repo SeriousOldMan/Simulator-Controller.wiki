@@ -175,25 +175,25 @@ Please note, that the corresponding settings in the ["Session Database"](https:/
 
 As mentioned, each simulator is different. The Spotter will make as much out of the data supplied by the simulation as possible, as long as a specific information is available, even if it is somewhat restricted. The following table shows you which capability of the Spotter is available in the different simulators.
 
-| Capability                      | Assetto Corsa | Assetto Corsa Competizione | Automobilista 2 | iRacing | RaceRoom Racing Experience | rFactor 2 | Project CARS 2 | Le Mans Ultimate | Project Motor Racing (11) |
-| ------------------------------- | --------------| -------------------------- | --------------- | ------- | -------------------------- | --------- | -------------- | ---------------- | ------------------------- |
-| Side Alert                      | Yes (1)       | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       |
-| Behind Alert                    | Yes           | Yes                        | Yes             | Yes (2) | Yes                        | Yes       | Yes            | Yes              | Yes                       |
-| Accidents Ahead (7)             | Yes           | Yes                        | Yes             | Yes (8) | Yes                        | Yes       | Yes            | Yes              | Yes                       |
-| Accidents Behind (7) (10)       | Yes           | Yes                        | Yes             | Yes (8) | Yes                        | Yes       | Yes            | Yes              | Yes                       |
-| Slow Cars (7)                   | Yes           | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       |
-| Yellow Flag                     | Yes           | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       |
-| Full Course Yellow              | No            | No                         | No              | No      | No                         | No        | No             | No               | No                        |
-| Sector Yellow                   | No            | Yes                        | No              | No      | Yes                        | Yes       | No             | Yes              | No                        |
-| Yellow Distance                 | No            | No                         | No              | No      | Yes                        | No        | No             | No               | No                        |
-| Blue Flag                       | Yes           | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       |
-| Track Cuts (Invalid Laps)       | Yes           | Yes                        | Yes             | Yes (9) | Yes                        | Yes       | Yes            | Yes              | No                        |
-| Penalty Information             | No            | Yes                        | No              | No      | Yes                        | Yes (6)   | No             | Yes (6)          | No                        |
-| Pit Window                      | No            | Yes (by time)              | Yes (by lap)    | No      | Yes (by time and lap)      | No        | Yes (by lap)   | No               | No                        |
-| Race Start (Green Flag)         | No            | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | No                        |
-| Delta Information (11) (12)     | Yes           | Yes (3)                    | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       |
-| Tactical Advices (4) (12)       | Yes           | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       |
-| General Session Information (5) | Yes           | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       |
+| Capability                      | Assetto Corsa | Assetto Corsa Competizione | Automobilista 2 | iRacing | RaceRoom Racing Experience | rFactor 2 | Project CARS 2 | Le Mans Ultimate | Project Motor Racing | F1 25     |
+| ------------------------------- | --------------| -------------------------- | --------------- | ------- | -------------------------- | --------- | -------------- | ---------------- | ------------------------- | ------------------------- |
+| Side Alert                      | Yes (1)       | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       | Yes                       |
+| Behind Alert                    | Yes           | Yes                        | Yes             | Yes (2) | Yes                        | Yes       | Yes            | Yes              | Yes                       | Yes                       |
+| Accidents Ahead (7)             | Yes           | Yes                        | Yes             | Yes (8) | Yes                        | Yes       | Yes            | Yes              | Yes                       | Yes                       |
+| Accidents Behind (7) (10)       | Yes           | Yes                        | Yes             | Yes (8) | Yes                        | Yes       | Yes            | Yes              | Yes                       | Yes                       |
+| Slow Cars (7)                   | Yes           | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       | Yes                       |
+| Yellow Flag                     | Yes           | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       | Yes                       |
+| Full Course Yellow              | No            | No                         | No              | No      | No                         | No        | No             | No               | No                        | Yes                        |
+| Sector Yellow                   | No            | Yes                        | No              | No      | Yes                        | Yes       | No             | Yes              | No                        | No                        |
+| Yellow Distance                 | No            | No                         | No              | No      | Yes                        | No        | No             | No               | No                        | No                        |
+| Blue Flag                       | Yes           | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       | Yes                       |
+| Track Cuts (Invalid Laps)       | Yes           | Yes                        | Yes             | Yes (9) | Yes                        | Yes       | Yes            | Yes              | No                        | Yes (14)                 |
+| Penalty Information             | No            | Yes                        | No              | No      | Yes                        | Yes (6)   | No             | Yes (6)          | No                        | Yes (14)                    |
+| Pit Window                      | No            | Yes (by time)              | Yes (by lap)    | No      | Yes (by time and lap)      | No        | Yes (by lap)   | No               | No                        | No                        |
+| Race Start (Green Flag)         | No            | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | No                        | Yes (13)                    |
+| Delta Information (11) (12)     | Yes           | Yes (3)                    | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       | Yes                       |
+| Tactical Advices (4) (12)       | Yes           | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       | Yes                       |
+| General Session Information (5) | Yes           | Yes                        | Yes             | Yes     | Yes                        | Yes       | Yes            | Yes              | Yes                       | Yes                       |
 
 ##### Notes
 
@@ -224,6 +224,10 @@ As mentioned, each simulator is different. The Spotter will make as much out of 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Spotter%20Config.jpg)
 
 Also use a very low setting for "Data: Update Frequency" of around 2 - 3 seconds in the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database). Doing all this, you will create a very verbose Spotter and you can check whether the provided information is accurate. Once you have seen, what information the Spotter provides and how accurate it is for your chosen simulator, you can reduce the frequency of the Spotter callouts again and also choose "Sector" for opponent information, for example. As a side note, the Strategist will update all this information only once per sector, even if available at a higher resolution by the simulator.
+
+(13) Depending on system performance, the session start may be too fast for the AI to catch up and the "Green, Green, Green" shoutout will be skipped.
+
+(14) Not always reported correctly, when UDP packets ar lost du to high frequency events.
 
 ##### Accident detection for *Assetto Corsa Competizione*
 
