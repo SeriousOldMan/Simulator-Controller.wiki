@@ -4,7 +4,7 @@ Before we go into the full details of the complete installation and configuratio
 
 ## Installation
 
-Installation is easy and fully automatic. Simply download and run the installer from the [GitHub project page](https://github.com/SeriousOldMan/Simulator-Controller#download-and-installation) (or simply click [here](https://simulatorcontroller.s3.eu-central-1.amazonaws.com/Simulator+Controller.exe)) and follow the instructions. You will have the option to install the Simulator Controller package in any location on your hard disks and you can decide to fully register Simulator Controller in Windows or to use a portable installation without updating the Registry. You may also create Start Menu and Desktop shortcuts according to your preferences. I strongly recommend to leave automatic updates ticked, unless you have a very unusual installation location.
+Installation is easy and fully automatic. Simply download and run the installer from the [GitHub project page](https://github.com/SeriousOldMan/Simulator-Controller#download-and-installation) (or simply click [here](https://simulatorcontroller.s3.eu-central-1.amazonaws.com/Simulator+Controller.exe)) and follow the instructions. You will have the option to install the Simulator Controller package in any location on your hard disks and you can decide to fully register Simulator Controller in Windows or to use a portable installation without updating the Registry. Beside the program itself, a folder for all the data of Simulator Controller will normally created in your user *Documents* folder, but you can also change this location during installation. You may also create Start Menu and Desktop shortcuts according to your preferences. I strongly recommend to leave automatic updates ticked, unless you have a very unusual installation location.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Installation.JPG)
 
@@ -904,6 +904,6 @@ As you expect, there is a graphical tool to edit this language specific configur
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Action%20Labels%20Icons%20Editor.jpg)
 
-Simulator Controller comes with preconfigured labels for all supported languages, but you may have to create your own icon definitions.
+Simulator Controller comes with preconfigured labels for most supported languages, and the icons may speak for themselves. Howerver you are free to change everything according to your own preferences.
 
 Note: This editor can be opened from the ["Plugins" tab](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-plugins) of the configuration tool.
