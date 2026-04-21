@@ -26,6 +26,7 @@
 
   - Fixed a bug introduced with the last release which prevented uninstalling Simulator Controller, when the data folder was not located in the user *Documents* folder.
   - Fixed a bug which prevented in rare cases that coaching instrutions was passed to SimHub using the "Session State.json" file (by the "Integration" plugin).
+  - Fixed a couple of smaller issues in the Portuguese grammar files for the Assistants.
   
 #### Changes
 
@@ -33,6 +34,8 @@
     - The *Assetto Corsa EVO* API is not yet complete - participant information is missing, no weather information is available, and so on.
     - Tyre compound information for all current cars has been added by @neophyte.
 	- Configuration support is available in "Simulator Setup".
+	- The current implementation is far from being complete, as is the current state of implementation of the API of *Assetto Corsa EVO*.
+  - [Internal] Migrated to AHK 2.1-alpha.27.
 
 # Release history
 
