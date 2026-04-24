@@ -1,5 +1,31 @@
 # Latest stable release
 
+## 6.9.3.0
+
+#### Date: 04/24/26
+
+#### Fixes
+
+  - Fixed calculation of remaining session time in timed sessions for *Assetto Corsa*.
+  - Fixed a bug introduced with the last release which prevented uninstalling Simulator Controller, when the data folder was not located in the user *Documents* folder.
+  - Fixed a bug which prevented in rare cases that coaching instrutions was passed to SimHub using the "Session State.json" file (by the "Integration" plugin).
+  - Fixed a couple of smaller issues in the Portuguese grammar files for the Assistants.
+  
+#### Changes
+
+  - Complete rework of the Portuguese voice command recognition patterns by @Jimmy Sant'ana. If you are using the Portuguese language to interact with the Assistants, make sure that you understand all the changes to the different commands.
+  - Support for the new shared memory API of *Assetto Corsa EVO* version 0.6 has been added, thereby introducing full integration for this great game.
+    - The *Assetto Corsa EVO* API is not yet complete - participant information is missing, no weather information is available, and so on.
+    - Tyre compound information for all current cars has been added by @neophyte.
+	- Configuration support is available in "Simulator Setup".
+	- The current implementation is far from being complete, as is the current state of implementation of the API of *Assetto Corsa EVO*.
+
+# Upcoming release
+
+Not yet planned...
+
+# Release history
+
 ## 6.9.2.0
 
 #### Date: 04/17/26
@@ -16,29 +42,6 @@
   - [Developer] The class tree of "LLMConnector" is no longer *sealed*, i.e. it is now possible to create own connector classes in custom plugins.
   - [Internal] Migrated to AHK 2.1-alpha.24.
   
-# Upcoming release
-
-## 6.9.3.0
-
-#### Date: 04/24/26 (planned)
-
-#### Fixes
-
-  - Fixed a bug introduced with the last release which prevented uninstalling Simulator Controller, when the data folder was not located in the user *Documents* folder.
-  - Fixed a bug which prevented in rare cases that coaching instrutions was passed to SimHub using the "Session State.json" file (by the "Integration" plugin).
-  - Fixed a couple of smaller issues in the Portuguese grammar files for the Assistants.
-  
-#### Changes
-
-  - Complete rework of the Portuguese voice command recognition patterns by @Jimmy Sant'ana. If you are using the Portuguese language to interact with the Assistants, make sure that you understand all the changes to the different commands.
-  - Support for the new shared memory API of *Assetto Corsa EVO* version 0.6 has been added, thereby introducing full integration for this great game.
-    - The *Assetto Corsa EVO* API is not yet complete - participant information is missing, no weather information is available, and so on.
-    - Tyre compound information for all current cars has been added by @neophyte.
-	- Configuration support is available in "Simulator Setup".
-	- The current implementation is far from being complete, as is the current state of implementation of the API of *Assetto Corsa EVO*.
-
-# Release history
-
 ## 6.9.1.0
 
 #### Date: 04/10/26
