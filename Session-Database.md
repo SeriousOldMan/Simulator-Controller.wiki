@@ -186,7 +186,7 @@ If you use the "Open..." button in the dialog, which let's you browse the availa
 - You can load telemetry files from Simulator Controller, for example a file that has been sent to you by a team mate.
 - You can import telemetry data from ["Second Monitor"](https://gitlab.com/winzarten/SecondMonitor), as long as it has been saved as JSON file, which can be activated in the settings of "Second Monitor".
 - Importing IBT files from *iRacing* is also supported, as long as a track map for the currently selected track has already been created. In this case, you will first have to select the IBT file, which is then split up into individual files for each lap contained in the IBT file. After that is done, you can select the laps, which you want to import.
-- And you can import telemetry files from "MoTec". They must be exported as "CSV" files and the "Distance" field must be included. Since "MoTeC" uses the absolute angle for the steering information, it is beneficial to divide this value by the steer lock of the car, to make the information comparable to that of other lap telemetry data. The importer will use the information available in the "Setup Workbench" about the different cars, or you can define the [corresponding setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#settings) in the "Session Database".
+- And you can import telemetry files from "MoTec". They must be exported as "CSV" files and the "Distance" (meters) field must be included. And if you want to use the telemetry data also for handling analysis, include a "YawRate" (radians / sec) field as well. Since "MoTeC" uses the absolute angle for the steering information, it is beneficial to divide this value by the steer lock of the car, to make the information comparable to that of other lap telemetry data. The importer will use the information available in the "Setup Workbench" about the different cars, or you can define the [corresponding setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#settings) in the "Session Database".
 - Finally, telemetry data can be imported from any tool, as long as an export in generic CSV format is supported. The following columns are supported:
 
   | Column (1)     | Required (2)  | Value      |
@@ -204,17 +204,20 @@ If you use the "Open..." button in the dialog, which let's you browse the availa
   | G_LON          | No            | The longitudinal accelaration in multiples of G (9.81 m/s*2).    |
   | POS_X (3)      | Yes           | The horizontal location of the car on the track map in internal coordinates of the current simulator. |
   | POS_Y (3)      | Yes           | The vertical location of the car on the track map in internal coordinates of the current simulator. |
+  | YAWRATE (4)    | No            | The car rotation in radians / sec. |
   
   Notes:
   
   (1) The sequence of the columns in the CSV file is not important.<br>
   (2) CSV files that are missing some of the required columns can be imported as well, but the result may not be usable by other parts of Siimulator Controller, for example the Driving Coach.<br>
   (3) Not used and not required for *iRacing*. Instead a valid track map must exist for *iRacing* and the "DISTANCE" values are mapped to track locations using the information of the track map.
+  (4) Optional and used only when creating handling issues in the "Setup Workbench" based on saved telemetry data.
 
 Good to know:
 
 1. You can check whether the imported telemetry data is fully usable (especially the track coordinates) by opening the track map from the Telemetry Viewer window and click on any location on the track. If the corresponding location in the telemetry graph is selected, the positions are correct. Also check, whether the "Time" shows the correct timing information, since this is required by the Driving Coach.
-2. When importing lap telemetry data directly in the "Laps" tab of "Session Database", everything said above applies as well.
+2. The yaw rate information is only used, when using telemetry data to create handling issues in the "Setup Workbench". Not all importer can extract this information from the available data. Currently, the *iRacing* IBT importer and also the CSV file importer support importing the yaw rate.
+3. When importing lap telemetry data directly in the "Telemetries" tab of "Session Database", everything said above applies as well.
 
 ###### Special notes for *Assetto Corsa Competizione*
 
