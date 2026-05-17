@@ -42,7 +42,7 @@ In this dialog you can initialize the analyzer for your car and your targeted dr
      
 	 Therefore, if you have this value and not the other ones, you can derive them by using the above simple relationship. For example, it can be found in the extended setup screen of *Automobilista 2*.
 
-  2. The second line of entry fields allow you to enter the wheel base and the track width of the car you want to analyze. Although the underlying computation using the Ackermann steering equations require those values to get a precise result, it will be absolutely okay to use the defaults of 270 cm wheelbase and 150 cm track width for GT-like cars. You might not get the exact slip angles, but you can compensate for that using the threshold sliders anyway.
+  2. The second line of entry fields allow you to enter the wheel base and the track width of the car you want to analyze. Although the underlying computation using the [Ackermann steering equations](https://www.racecar-engineering.com/articles/tech-explained-ackermann-steering-geometry/) require those values to get a precise result, it will be absolutely okay to use the defaults of 270 cm wheelbase and 150 cm track width for GT-like cars. You might not get the exact slip angles, but you can compensate for that using the threshold sliders anyway.
 
   3. Since the "Setup Workbench" differentiates between slow and fast corners, you can enter the speed which splits the two categories in the next field.
 
@@ -89,7 +89,7 @@ Final note: I would like to take the opportunity to thank the user "WallyM" of t
 
 #### Analyzing handling issues based on saved lep telemetry files
 
-Instead of analyzing telemetry data live while on the track, you can also analyze data from a recent session as long as the telemetry files are still available, because they either have been saved to the session database or they are still available in the *Simulator Controller\Temp\Sessions* folder in your user *Documents* folder, if you have used the "Solo Center" or the "Team Center". When recording the telemetry with the "Setup Workbench" itself, telemetry data will have been stored in *Simulator Controller\Temp\Setup Workbench\Telemetry* folder in your user *Documents* folder. To analyze telemetry data, click on "Telemetry..." on the first page instead of clicking on "Start". Then locate and load the telemetry file(s) you want to use using the file browser and inspect the detected issues, which had been generated based on the telemetry data.
+Instead of analyzing telemetry data live while on the track, you can also analyze data from a recent session as long as the telemetry files are still available, because they either have been saved to the session database or they are still available in the *Simulator Controller\Temp\Sessions* folder in your user *Documents* folder, if you have used the "Solo Center" or the "Team Center". When recording the telemetry with the "Setup Workbench" itself, telemetry data will have been stored in *Simulator Controller\Temp\Setup Workbench\Telemetry* folder in your user *Documents* folder. To analyze telemetry data, click on "Telemetry..." on the first page instead of clicking on "Start". Then locate and load the telemetry file(s) you want to use using the file browser and inspect the detected issues, which will have been generated based on the telemetry data.
 
 #### Installation of Telemetry Providers
 
