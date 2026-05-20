@@ -29,9 +29,9 @@
 #### Changes
 
   - [Experts] Clarified the behavior of *Assistant.Property* and *Assistant.Call* in the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#managing-actions) for rules and scripts running in an Assistant process.
-  - [Experts] Added support for foreign functions called by the rule engine to return a value, which then is unified with the last argument to the function call. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for more information.
-    - Added new predicates *Assistant.Call=* and *Assistant.Property=* for the rule engine running in an Assistant process as well as the equally named functions for the Lua script engine.
+  - [Experts] Added new predicates *Assistant.Call=* and *Assistant.Property=* for the rule engine running in an Assistant process as well as the equally named functions for the Lua script engine. They allow to acquire the return value of the called method or property.
   - [Developer] Some very useful features have been added to the rule engine.
+    - Added support for foreign functions called by the rule engine to return a value, which then is unified with the last argument to the function call. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for more information.
 	- Added support for using foreign function aliases (with or without return values) in production rule actions. Example:
 	
 			{Is: :foreignCall=(Foo, ?Result)} => (Set: CallResult = ?Result)
