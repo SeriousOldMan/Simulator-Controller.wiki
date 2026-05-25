@@ -179,7 +179,7 @@ The left-hand side of a production rule is evaluated whenever the knowledge base
 
     Notes:
       - The operator **=** compares case-insensitive, wherease the operator **==** is case-sensitive.
-      - The operator **contains** requires a string literal value for the left side of the comparison. This string is then split by "," and then is checked whether the right side value is contained in the resulting list.
+      - The operator **contains** requires a string literal value or a *list* for the left side of the comparison. If a string is supplied, it will be split by "," and then is checked whether the right side value is contained in the resulting list.
 
   - Exists Quantor
 
@@ -232,7 +232,11 @@ Once the condition of a production rule is matched, all actions on the right-han
 	
 	They can be used to access the internal state of the knowledge base and the current state of execution in the rule engine. It is even possible to invoke the rule engine recursively while processing the action.
 	
-  - Prove
+	If the name of the function is enclosed in parenthesis, it refers to a *normal* function in the global namespace of the host language. In this case the first special argument is not passed to that function.
+  
+    Syntax / Example: (Call: %MsgBox%("Hello"))
+	
+  - Prove / ProveAll
   
     Syntax / Example: (Prove: updateAverageLapTime(?Lap, [?lastLapTime, ?previousLapTime, testLapTime]))
 	
@@ -241,6 +245,8 @@ Once the condition of a production rule is matched, all actions on the right-han
 	Normally, only the first alternative is calculated (see the documentation for reduction rules below for more information on that). If you need to follow all paths of the reduction, you can use the following action syntax.
 	
 	Syntax / Example: (ProveAll: preparePitstop(?Lap))
+	
+	Please note, that in this case all actions following the *ProveAll* action will be executed for each alternative result of the reduction. Using this, powerful loops can be executed.
 	
   - Let
   
@@ -547,12 +553,26 @@ The rule engine has some builtin predicates which can be used when formulating r
 	They can be used to access the internal state of the knowledge base and the current state of execution in the rule engine. It is even possible to invoke the rule engine recursively while processing the function.
 	
 	*function* must return *true*, if the call succeeds and the next subgoal should be processed. If *function* returns *false*, it fails and the next alternative will be processed by the rule engine.
-
+	
+	If the name of the function is enclosed in parenthesis, it refers to a *normal* function in the global namespace of the host language. In this case the first special argument is not passed to that function.
+  
+	Syntax: call(%function%, arg1, ..., argN) or :%function%(arg1, ..., argN)
+  
   - call=
   
 	Syntax: call=(function, arg1, ..., argN, result) or :function=(arg1, ..., argN, result)
 	
 	Similar to *call*, but the last argument will be unified with the result value of the function call. In this case, the predicate always succeeds, even if the result value is *false*, unless the function call throws an error. In that case, the predicate fails and the next alternative will be processed by the rule engine.
+	
+	Several formats are supported for the *result*:
+	
+	- An instance of a subclass of *Term* of the rule engine class library
+	- A string that can be parsed into an instance of a subclass of *Term*. Example: "father(Mary, Paul)"
+	- A simple literal value (number, string or boolean)
+	
+	If the name of the function is enclosed in parenthesis, it refers to a *normal* function in the global namespace of the host language. In this case the first special argument is not passed to that function.
+  
+	Syntax: call=(%function%, arg1, ..., argN, result) or :%function%=(arg1, ..., argN, result)
 
   - produce
   
