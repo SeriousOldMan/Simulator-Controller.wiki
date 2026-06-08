@@ -49,7 +49,7 @@
   - The Engineer can now decide based on tyre wear data or a specified number of usable laps, which will be the best tyre compound mixture when changing tyres for the next stint.
     - A new setting "Pitstop: Choose Compound Mixture" in the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#pitstop-settings) allows you to enable this decision for the Engineer (it is disabled by default).
     - [Important] The definition of the [setting "Pitstop: Minimum tyre tread depth"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#pitstop-settings) in the "Session Database" has changed. It can now be either a single percentage value (as before) or a descriptor for all available tyre compounds. See the [explanation of tyre compound life](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Tyre-Compounds#usable-life-of-a-tyre-compound) for more information.
-	- The decision for a specific tyre compound mixture will either be taken based on the configure number of laps usable for a compound mixture (setting "Pitstop: Tyre Compound Usage" in the "Session Database") or by the tyre wear (see above), if this information is available in the simulator API. You can choose between the different methods using the setting "Pitstop: Change Tyres" in the "Session Database".
+	- The decision for a specific tyre compound mixture will either be taken based on the configured number of laps usable for a compound mixture (setting ["Pitstop: Tyre Compound Usage"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#pitstop-settings) in the "Session Database") or by the tyre wear (see above), if this information is available in the simulator API. You can choose between the different methods using the setting ["Pitstop: Change Tyres"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#pitstop-settings) in the "Session Database".
 	- More details can be found in the [extended documentation for the Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#how-it-works) and for [tyre compound handling](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Tyre-Compounds#usable-life-of-a-tyre-compound) in general.
   - New car models for "Setup Workbench":
     - Le Mans Ultimate
@@ -100,7 +100,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - [Experts] Added new predicates *Assistant.Call=* and *Assistant.Property=* for the rule engine running in an Assistant process as well as the equally named functions for the Lua script engine. They allow to acquire the return value of the called method or property.
   - [Developer] Some very useful features have been added to the rule engine.
     - Added support for foreign functions called by the rule engine to return a value, which then is unified with the last argument to the function call. See the [updated documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for more information.
-	- Added support for using foreign function aliases (with or without return values) in production rule actions. Example:
+	- Added support for using foreign function aliases (with or without return values) in production rule conditions and actions. Example:
 	
 			{Is: :foreignCall=(Foo, ?Result)} => (Set: CallResult = ?Result)
     - General terms (compounds, lists and so on) are now supported in *Let* actions in production rules. Example:
