@@ -83,9 +83,9 @@ In general, it is not possible to detect a bootom out event directly with the da
 
 In the upper group of fields, you can specifiy the acceleration thresholds for the different severity levels of a bottom out event. But only events with the specified minimum length will be considered and all events that are closer together than the specified gap will be combined into one event.
 
-The settings in the lower group can be used to fine-tune the detection. Especially the *Deflection* and *Acceleration* windows can have a great influence. Smaller values will increase the sensitivity of the detection, but will also increease the possibility for false positives - and the other way around. However, changing these values ​​is usually unnecessary and should therefore really be the very last approach.
+The settings in the lower group can be used to fine-tune the detection. Especially the *Deflection* and *Acceleration* windows can have a big influence. Smaller values will increase the sensitivity of the detection, but will also increease the possibility for false positives - and the other way around. However, changing these values ​​is usually unnecessary and should therefore really be the very last approach.
 
-Suspension analysis may not be available for all simulators, depending on the data and the resulution supplied by the API. At the time of this writing, *Project Motor Racing* is definitely not supported.
+Suspension analysis may not be available for all simulators, depending on the data and the resolution supplied by the API. At the time of this writing, *Project Motor Racing* is definitely not supported.
 
 Good to know: Suspension issues can also be analyzed, when [loading a pre-recorded telemetry file](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#analyzing-handling-issues-based-on-saved-lep-telemetry-files) into the issue analyzer. But due to differences in sample rates, the severity and frequency of the detected issues may be slightly different compared to a real-time analysis.
 
@@ -123,7 +123,7 @@ Please be aware that not every handling issue is related to problems with the ca
 
 Final note: I would like to take the opportunity to thank the user "WallyM" of the *Assetto Corsa Competizione* forum, who provided parts of the algorithms used in the handling part of the analyzer.
 
-#### Analyzing handling issues based on saved lep telemetry files
+#### Analyzing handling issues based on saved lap telemetry files
 
 Instead of analyzing telemetry data live while on the track, you can also analyze data from a recent session as long as the telemetry files are still available, because they either have been saved to the session database or they are still available in the *Simulator Controller\Temp\Sessions* folder in your user *Documents* folder, if you have used the "Solo Center" or the "Team Center". When recording the telemetry with the "Setup Workbench" itself, telemetry data will have been stored in *Simulator Controller\Temp\Setup Workbench\Telemetry* folder in your user *Documents* folder. To analyze telemetry data, click on "Telemetry..." on the first page instead of clicking on "Start". Then locate and load the telemetry file(s) you want to use using the file browser and inspect the detected issues, which will have been generated based on the telemetry data.
 
