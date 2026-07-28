@@ -1,5 +1,60 @@
 # Latest stable release
 
+## 7.1.3.0
+
+#### Date: 07/24/26
+
+#### Fixes
+
+  - Fixed a startup crash in "Strategy Workbench", when community tyre wear data is used.
+  - Fixed a bug for the Driving Coach, who did not use the correct settings for the handing issue analyzer in some rare cases.
+  
+#### Changes
+
+  - The real time [issue analyzer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#real-time-issue-analyzer) in "Setup Workbench" can now detect suspension related issues like bottoming out.
+    - Not yet supported for *Project Motor Racing* and *RaceRoom Racing Experience*.
+	- Not yet fully tested and calibrated for all simulators.
+	- The next release will include options to finetune the bottom out detection based on car and track.
+  - The same suspension related issues will also be recognized by the Driving Coach, when *handling* information is enabled during conversation. You may have to include the new *suspension* instructions, though. See the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-713)
+  - The filter in the telemetry based issue analyzer of "Setup Workbench" can now also decide between light, medium and heavy issues.
+  - [Important] The default value for the setting ["Data: Update Frequency"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#data-settings) has been reduced from 10 to 4 seconds. Reducing the data update frequency will increase the responsiveness of the Assistants. The change reflects the fact, that most users of Simulator Controller are now on the latest generation of gaming PCs. But if you are not that lucky and encounter problems, for example stutter or stalled Assistants, increase the value again in the "Session Database".
+  - [Developer] A few extensions to the internal rule engine:
+    - Objects (and properties) in the global namespace of the host programming language can be referenced using a literal. Example:
+	
+			#RaceEngineer.Instance.LastPitstop
+		
+    - A similar, even more flexible functionality is available as predicates *extern*, which only accesses the object (useful for functional properties), and *extern=*, which also unifies the value with a supplied term. See [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for more information.
+
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-713) for a required update to the Driving Coach configuration.
+
+# Upcoming release
+
+## 7.1.4.0
+
+#### Date: 07/31/26 (planned)
+
+#### Fixes
+
+  - Fixed the optional acoustic feedback for handling problems in the issue analyzer of "Setup Workbench" for *Project Motor Racing* and *F1 25/26*.
+  - Fixed a bug that prevented the usage of the handling thresholds applied in the issue analyzer of "Setup Workbench" when the Drivng Coach is asked about handling problems for the same car / track combination.
+  - Fixed a bug introduced with the last release, which could prevent the transfer of issues detected by the telemetry-based issue analyzer to the working area of "Setup Workbench".
+  
+#### Changes
+
+  - Changed settings are no longer saved in the issue analyzer in "Setup Workbench" when the dialog is cancelled.
+  - The automatic detection of suspension bottom out events introduced with the last release has been finalized for all simulators, except *Project Motor Racing* (which does not supply nessecary data in the API).
+  - The mathematical model, which is used to detect bottom out events, is now fully customizeable in the issue analyzer of "Setup Workbench". See the [added documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#Suspension) for more information.
+  - The recommendations for bottom out issues have been changed and optimized in "Setup Workbench".
+    - The weighting of the spring stiffness has changed.
+	- Bumpstop rates will be taken into account, if available.
+	- Changes to heave suspension settings will be applied more aggressively.
+  - The internal telemetry file format has been extended with information about suspension travel. The [importer for CSV files](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#importing-telemetry-data) support the new information.
+  - The resolution of telemetry data have been increased 10-fold from roughly 200 ms per sample down to 20 ms (50 Hz). This allows very detailed analysis of *fast* channels like suspension movement. But this comes for a price, of course. The file size also increased 10-fold and the processing time, for example by the Driving Coach, increased by several seconds for each lap.
+  - The builtin telemetry viewer now offers five additional channels: Yaw rate and suspension deflection seperately for each wheel.
+  - The offline issue analysis, which uses telemetry files, can alos detect suspension issues with all files generated with this release or later. However, because the sampling frequency for telemetry data is way lower than that used by the live issue analyzer, some or even all bottom out events may be missed by the detection method.
+
+# Release history
+
 ## 7.1.2.0
 
 #### Date: 07/17/26
@@ -27,36 +82,6 @@
     - Instances of LLM Runtime will be killed automatically when the owning process of Simulator Controller terminates.
 
 Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-712), if you are using the local LLM Runtime.
-
-# Upcoming release
-
-## 7.1.3.0
-
-#### Date: 07/24/26 (planned)
-
-#### Fixes
-
-  - Fixed a startup crash in "Strategy Workbench", when community tyre wear data is used.
-  
-#### Changes
-
-  - The real time [issue analyzer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#real-time-issue-analyzer) in "Setup Workbench" can now detect suspension related issues like bottoming out.
-    - Not yet supported for *Project Motor Racing* and *RaceRoom Racing Experience*.
-	- Not yet fully tested and calibrated for all simulators.
-	- The next release will include options to finetune the bottom out detection based on car and track.
-  - The same suspension related issues will also be recognized by the Driving Coach, when *handling* information is enabled during conversation. You may have to include the new *suspension* instructions, though. See the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-713)
-  - The filter in the telemetry based issue analyzer of "Setup Workbench" can now also decide between light, medium and heavy issues.
-  - [Important] The default value for the setting ["Data: Update Frequency"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#data-settings) has been reduced from 10 to 4 seconds. Reducing the data update frequency will increase the responsiveness of the Assistants. The change reflects the fact, that most users of Simulator Controller are now on the latest generation of gaming PCs. But if you are not that lucky and encounter problems, for example stutter or stalled Assistants, increase the value again in the "Session Database".
-  - [Developer] A few extensions to the internal rule engine:
-    - Objects (and properties) in the global namespace of the host programming language can be referenced using a literal. Example:
-	
-			#RaceEngineer.Singleton.LastPitstop
-		
-    - A similar, even more flexible functionality is available as predicates *extern*, which only accesses the object (useful for functional properties), and *extern=*, which also unifies the value with a supplied term. See [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine#builtin-predicates) for more information.
-
-Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-713) for a required update to the Driving Coach configuration.
-
-# Release history
 
 ## 7.1.1.0
 
