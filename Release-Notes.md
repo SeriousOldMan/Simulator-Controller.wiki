@@ -38,13 +38,13 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
   - Fixed the optional acoustic feedback for handling problems in the issue analyzer of "Setup Workbench" for *Project Motor Racing* and *F1 25/26*.
   - Fixed a bug that prevented the usage of the handling thresholds applied in the issue analyzer of "Setup Workbench" when the Drivng Coach is asked about handling problems for the same car / track combination.
   - Fixed a bug introduced with the last release, which could prevent the transfer of issues detected by the telemetry-based issue analyzer to the working area of "Setup Workbench".
-  - Fixed a bug in the configuration tools, which prevented reverted LLM instructions to be saved. The non-original instructions kept being active.
+  - Fixed a bug in the configuration tools, which prevented LLM instructions to be saved, which had been reverted to original. The previous instructions kept being active.
   - Fixed a bug in "Simulator Setup", which caused the "Basic" configuration page to stay visible during initial configuration, whatever other page has been selected.
   
 #### Changes
 
-  - Changed settings are no longer saved in the issue analyzer in "Setup Workbench" when the dialog is cancelled.
-  - The automatic detection of suspension bottom out events introduced with the last release has been finalized for all simulators, except *Project Motor Racing* (which does not supply nessecary data in the API).
+  - Changed settings are no longer saved in the issue analyzer in "Setup Workbench" when the dialog is cancelled and the analysis run is not started.
+  - The automatic detection of suspension bottom out events introduced with the last release has been finalized for all simulators, except *Project Motor Racing* (which does not supply nessecary data in the API). *Automobilista 2* still has some problems, because the reported suspension data does not represent valid deflection values. Still working on it.
   - The mathematical model, which is used to detect bottom out events, is now fully customizeable in the issue analyzer of "Setup Workbench". See the [added documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#Suspension) for more information.
   - The recommendations for bottom out issues have been changed and optimized in "Setup Workbench".
     - The weighting of the spring stiffness has changed.
