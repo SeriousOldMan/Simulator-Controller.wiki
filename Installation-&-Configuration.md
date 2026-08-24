@@ -431,7 +431,7 @@ For recognition, do not change any of the default values for the *Service URL* a
 
 Important: *SoX* needs to be installed for the Yandex voice recognition to work and only audio input shorter than 30 seconds may be processed reliably.
 
-###### Notes
+####### Notes
 
 1. Using *Speed* and *Pitch* variations are not (yet) supported for ElevenLabs voices.
 
@@ -441,9 +441,7 @@ Important: *SoX* needs to be installed for the Yandex voice recognition to work 
 
 ###### Piper
 
-[Piper](https://github.com/OHF-Voice/piper1-gpl/tree/main) is a speech synthesis engine, which is in widespread use for home automation can be used to generate speech using a web server in your local network (incl. localhost of course).
-
-You can find extensive documentation for Piper [here](https://thedocs.io/piper1-gpl/) and all voices for the different language are hosted on the [Hugging Face website](https://huggingface.co/rhasspy/piper-voices/tree/main).
+[Piper](https://github.com/OHF-Voice/piper1-gpl/tree/main) is a speech generation engine, which is in widespread use for home automation can be used to generate speech using a web server in your local network (incl. localhost of course).
 
 Important: Piper must be run as a web server and obviously it must be running during configuration and while Simulator Controller is running.
 
