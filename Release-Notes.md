@@ -1,35 +1,18 @@
 # Latest stable release
 
-## 7.2.1.0
-
-#### Date: 08/21/26
-
-#### Fixes
-
-  - Added missing translations for all languages.
-  - Fixed several minor bugs in the telemetry handling especially in "Setup Workbench".
-  - Fixed cerating the analysis by the new Setup Engineer in the "Setup Workbench" for telemetry not loaded from the session database.
-  - Fixed the location handling of the diary folder location in "Setup Workbench".
-  - Automatic scrolling of the telemetries list of the Setup Engineer that prevented selection of laps lower in the list does not happen anymore.
-  - "Simulator Setup" no longer crashes when the startup video file cannot play with sound.
-  
-#### Changes
-
-  - Several visual enhancements in "Simulator Setup" and "Simulator Configuration".
-  - [Internal] Sounds that do not require an audio route will now also be played by SoX, if installed.
-  - [Developer] The plugin registration method has been extended, so that it is now possible to *overwrite* plugins with own, custom implementations.
-
-# Upcoming release
-
 ## 7.2.2.0
 
-#### Date: 08/28/26 (planned)
+#### Date: 08/28/26
 
 #### Fixes
 
   - Fixed a very complex bug, which prevented lap or wear based tyre change decision, if tyres could be changed individually for each wheel, but a single tyre compound must be used for all wheels. This is especially the case for *iRacing*.
   - Fixed a redraw problem on the *Data* tab in "Solo Center".
   - Fixed selection of pitstop repair requests using controller actions for *Le Mans Ultimate*.
+  - Fixed several car names for *Le Mans Ultimate*, which are reported with incomplete names by the game and therefore had missing information like tyre data:
+    - Chevrolet Corvette Z06 LMGT3.R (the car's name is reported without the trailing "R")
+    - Aston Martin Vantage AMR LMGT3 (the car's name is reported without the trailing "3")
+    - Lamborghini Huracan LMGT3 Evo2 (the car's name is reported without the trailing "2")
   
 #### Changes
 
@@ -43,8 +26,11 @@
   - Sliders for Volume, Pitch and Speed will now be disabled in voice configuration, if the corresponding option is not supported by the chosen speech synthesis method.
   - The car meta data for the latest version of *RaceRoom Racing Experience* has been included.
   - A new article has been written for the *News* system.
-  - New car models for "Setup Workbench" (by @inthebagbud UK):
-    - Automobilista 2
+  - Added car meta data for the Ferrari 206 LMGT3 EVO, which was *forgotten* to be included and therefore had no tyre information.
+  - New car models for "Setup Workbench" :
+    - Le Mans Ultimate
+	  - Ferrari 296 LMGT3 Evo (has been forgotten on release, sorry)
+    - Automobilista 2 (by @inthebagbud UK)
 	  - Formula V10 Gen2 (has been removed)
       - Formula V10 Gen2 (B)
       - Formula V10 Gen2 (M)
@@ -65,7 +51,32 @@
       - Spyker C8 Spyder GT2-R
       - TVR Tuscan T400R GT2
 
+Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-722). A few fixes have been applied for cars in *Le Mans Ultimate* and your data may have been moved to an archive.
+
+# Upcoming release
+
+Not yet planned...
+
 # Release history
+
+## 7.2.1.0
+
+#### Date: 08/21/26
+
+#### Fixes
+
+  - Added missing translations for all languages.
+  - Fixed several minor bugs in the telemetry handling especially in "Setup Workbench".
+  - Fixed cerating the analysis by the new Setup Engineer in the "Setup Workbench" for telemetry not loaded from the session database.
+  - Fixed the location handling of the diary folder location in "Setup Workbench".
+  - Automatic scrolling of the telemetries list of the Setup Engineer that prevented selection of laps lower in the list does not happen anymore.
+  - "Simulator Setup" no longer crashes when the startup video file cannot play with sound.
+  
+#### Changes
+
+  - Several visual enhancements in "Simulator Setup" and "Simulator Configuration".
+  - [Internal] Sounds that do not require an audio route will now also be played by SoX, if installed.
+  - [Developer] The plugin registration method has been extended, so that it is now possible to *overwrite* plugins with own, custom implementations.
 
 ## 7.2.0.0
 
