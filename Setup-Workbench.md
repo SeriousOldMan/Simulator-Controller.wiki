@@ -537,23 +537,20 @@ The most important part is the "[Setup.Settings.Handler]" section. Here you spec
 	*baseValue* defaults to **0.0**, *increment* to **1.0**, *places* to **0**, *minValue* and *maxValue* to reasonably large values.
 
   
-  - **FloatHandler(increment, places, minValue, maxValue, base, step)**
+  - **FloatHandler(increment, places, minValue, maxValue, base, multiplier)**
     
-	This handler must be used, when the values in the setup file are stored as floating point numbers, which is the case for *Assetto Corsa EVO*, for example. *increment* defines the step between each display value, while *multiplier* can be used to change the relationship of the internal value to the display value:
-	
-		display_value = internal_value * multiplier
-		
-	*places* defines, how many places after the decimal point are considered and displayed.
+	This handler must be used, when the values in the setup file are stored as floating point numbers, which is the case for *Assetto Corsa EVO*, for example. *increment* defines the step between each display value and *places* defines, how many places after the decimal point are considered and displayed. *minValue* and *maxValue* specifies the lower and upper bound of the allowed display values.
 	
 	Example:
 	
-		FloatHandler(0.25, 1, 2, -3.5, 1.0)
+		FloatHandler(0.25, 2, -3.5, 1.0)
 	
-	will create a range from -3.5 to 1.0 with an increment of 0.25. The values are display with two digits after the decimal point, for example -1.75. The value is stored as is in the setup file, becuase the *multiplier* has been specified as **1**. If the value range in the setup file is -350 to 100 for example, the multiplier must be specified as **0.01**.
+	will create a range from -3.5 to 1.0 with an increment of 0.25. The values are display with two digits after the decimal point, for example -1.75. The value is stored as is in the setup file. But sometimes, the range of internal values used in the setup file is different from that of the displayed values. In this case you can use the last two optional parameters:
 	
-	*base* is optional and defaults to **0** and **step** defines the increment of the internal value for each full integer of the display value. Default here is **1**.
+	- *base* specifies the internal values which corresponds to **0** of the display values.
+	- *multiplier* defines the increment of the internal value for each increment of the display value by **1**.
 	
-	Example: You have a range of display values from **1** to **10**. They should map internally to **60000** to **700000**. *base* must be **58000**, because the lowest display value is **1**, not **0**. *step* must be **0.0005**, because **1** / **0.0005** is **2000**, the required increment.
+	Example: You have a discrete range of integer display values from **1** to **10** (clicks on a damper, for example). They should map internally to **60000** to **70000**. *base* must be **58000**, because the lowest display value is **1**, not **0**. *multiplier* must be **0.0005**, because **1** / **0.0005** is **2000**, the required increment of the internal value for each step of the display value.
 
   - **EnumerationHandler(baseValue, step, value1, value2, ...)**
   
