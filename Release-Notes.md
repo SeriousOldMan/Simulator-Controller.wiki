@@ -1,5 +1,45 @@
 # Latest stable release
 
+## 7.2.5.0
+
+#### Date: 09/18/26
+
+#### Fixes
+
+  - Fixed a bug for the Driving Coach, that prevented to store the correct lap time, when auto-saving a reference lap.
+  - Fixed a bug in the "Setup Workbench", that prevented to show up cars that have not been driven yet.
+  - Fixed the Setup Engineer in "Setup Workbench" sometimes not showing driver names and lap times in the list of available telemetry data.
+  - Fixed handling for over long car names in *Assetto Corsa EVO*. This relates to the cars:
+    - BMW M3 E30 Sport Evo (Evolution III)
+    - Lancia Delta HF integrale Evoluzione II
+    - Toyota Sprinter Trueno 1600GT-Apex (AE89)
+  - [Experts] Fixed a bug in the *RawHandler* used in car setup definition files and clarified the documentation.
+  
+#### Changes
+
+  - Updated car database and also the the tyre information for *RaceRoom Racing Experience* by @inthebagbud UK.
+  - Introduced extended car name handling for *Assetto Corsa EVO*, so the cars like "KTM X-Bow GT4", which is named without the hyphen internally by *Assetto Corsa EVO*, are named correctly.
+  - Added a new field to the Setup Editor of "Setup Workbench", which allows you to restrict the number of setting increments when applying recommendations to a setup file.
+  - [Internal] Migrated to AHK 2.1-alpha.31.
+  - New and updated car models for "Setup Workbench":
+    - Le Mans Ultimate
+	  - BMW M4 LMGT3 (update with differential preload setting)
+    - Assetto Corsa EVO
+	  - BMW M3 E30 Sport Evo (Evolution III)
+	  - Lotus Exige V6 Cup
+	  - Mazda MX-5 ND Cup
+	  - Audi R8 LMS GT4 Evo
+	  - Porsche 718 Cayman GT4 Clubsport
+	  - KTM X Bow GT4
+    - Assetto Corsa EVO (by @\|FuZzYyY\|)
+	  - Ford Escort RS Cosworth
+
+# Upcoming release
+
+Not yet planned...
+
+# Release history
+
 ## 7.2.4.0
 
 #### Date: 09/11/26
@@ -30,42 +70,6 @@
 	  - Mercedes-AMG GT2
 	  - KTM X-Bow GT2
 	  - Porsche 911 GT2 RS Clubsport EVO
-
-# Upcoming release
-
-## 7.2.5.0
-
-#### Date: 09/18/26 (planned)
-
-#### Fixes
-
-  - Fixed a bug for the Driving Coach, that prevented to store the correct lap time, when auto-saving a reference lap.
-  - Fixed a bug in the "Setup Workbench", that prevented to show up cars that have not been driven yet.
-  - Fixed handling for over long car names in *Assetto Corsa EVO*. This relates to the cars:
-    - BMW M3 E30 Sport Evo (Evolution III)
-    - Lancia Delta HF integrale Evoluzione II
-    - Toyota Sprinter Trueno 1600GT-Apex (AE89)
-  - [Experts] Fixed a bug in the *RawHandler* used in car setup definition files and clarified the documentation.
-  
-#### Changes
-
-  - Updated car database for *RaceRoom Racing Experience* by @inthebagbud UK.
-  - Introduced extended car name handling for *Assetto Corsa EVO*, so the cars like "KTM X-Bow GT4", which is named without the hyphen internally by *Assetto Corsa EVO*, are named correctly.
-  - [Internal] Migrated to AHK 2.1-alpha.31.
-  - New and updated car models for "Setup Workbench":
-    - Le Mans Ultimate
-	  - BMW M4 LMGT3 (update with differential preload setting)
-    - Assetto Corsa EVO
-	  - BMW M3 E30 Sport Evo (Evolution III)
-	  - Lotus Exige V6 Cup
-	  - Mazda MX-5 ND Cup
-	  - Audi R8 LMS GT4 Evo
-	  - Porsche 718 Cayman GT4 Clubsport
-	  - KTM X Bow GT4
-    - Assetto Corsa EVO (by @\|FuZzYyY\|)
-	  - Ford Escort RS Cosworth
-
-# Release history
 
 ## 7.2.3.0
 
