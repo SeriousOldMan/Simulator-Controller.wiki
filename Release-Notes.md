@@ -34,7 +34,23 @@
 
 # Upcoming release
 
-Not yet planned...
+## 7.2.7.0
+
+#### Date: 10/02/26 (planned)
+
+#### Fixes
+
+  - Fixed a very complex problem, that prevented refuel calculation for LMP2 cars in *Le Mans Ultimate*. The bug only showed, when using *Le Mans Ultimate* with certain translations like Chinese.
+  - Fixed several problems, that prevented modified setup files for *Assetto Corsa EVO* to be detected correctly by the game.
+  
+#### Changes
+
+  - [Internal] Improved internal memory management of the Driving Coach.
+  - New and updated car models for "Setup Workbench":
+    - Assetto Corsa EVO
+	  - Porsche 911 GT3 Cup (992) (removed the Caster setting)
+	  - Porsche 911 GT3 RS (992)
+	  - Caterham Academy
   
 # Release history
 
