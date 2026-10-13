@@ -39,7 +39,7 @@
   - Fixed a bug that caused the driver name to be shown as the internal ID, when recorded telemetry data was saved from the "Setup Workbench".
   - Once again fixed a bug in the new offline installer.
   - Fixed a bug when applying setup recommendations in the "Setup Workbench" with a connected OpenAI model with a version greater or equal to GPT-5.
-  - Fixed the Driving Coach to praise a good lap multiple times on tracks with very long laps like Le Mans.
+  - Fixed the Driving Coach *not* to praise a good lap multiple times on tracks with very long laps like Le Mans.
   
 #### Changes
 
@@ -51,7 +51,7 @@
 	- See the [new documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Setup-Workbench#diary-browser) for more information.
   - An all new USB device manager has been implemented with great support by @Timmermann. This new manager now can handle more than 16 USB devices, thereby solving all issues with unrecognized steering wheels reported by some users.
   - [Internal] Increased compatibility of function/tool calling for OpenAI models with a version greater or equal to GPT-5.
-  - [Internal] Migrated to AHK 2.1-alpha.34.
+  - [Internal] Migrated to AHK 2.1-alpha.35.
   - [Developer] A Markdown processor and HTML generator has been integrated.
 
 # Release history
