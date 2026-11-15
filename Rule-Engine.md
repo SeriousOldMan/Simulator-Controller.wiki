@@ -149,7 +149,7 @@ The "|" seperates the first element (or elements, if separated by a ",") of the 
 > The following two expressions are equivalent.
 >
 >	[1, 2, 3]
->	[1, 2, 3 | []]
+>	<br>[1, 2, 3 | []]
 
 ##### Compounds
 
