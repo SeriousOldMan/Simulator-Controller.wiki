@@ -173,7 +173,9 @@ Depending on the given car and track combination, and also depending on the pers
 
 where the number specifies the number of laps for which the corresponding tyre compound mixture can be used.
 	
-Important: If a strategy is active or if race rules have been activated in "Race Settings", the values defined there will be used. But any applicable "Pitstop: Tyre Compound Usage" setting will have been used to initialize those values in the first place.
+> ###### Important
+>
+> If a strategy is active or if race rules have been activated in "Race Settings", the values defined there will be used. But any applicable "Pitstop: Tyre Compound Usage" setting will have been used to initialize those values in the first place.
 
 Another way to handle tyre life, which is available in simulators which provide the current tyre wear in the API, is to provide a threshold for the maximum tyre wear (or the minimum available tyre tread depth, whatever you prefer). You can specifiy the default values for the minimum available tyre tread depth in the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database) using the ["Pitstop: Minimum tyre tread depth"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#pitstop-settings) setting. The format is similar:
 
@@ -228,4 +230,6 @@ At the time of this writing, tyre changes are planned by the Engineer always for
 
 Additionally, the information about tyre wear and the number of laps driven on a specific tyre will also be collected and processed for each tyre individually. You can use this information in the "Strategy Workbench", for example, or you can create reports in "Solo Center" or "Team Center" using the information about the number of driven laps.
 
-Important: Whenever a single tyre compound is assumed for the whole car, for example, for a strategy simulation, the current compound of the front left tyre is used.
+> ###### Important
+>
+> Whenever a single tyre compound is assumed for the whole car, for example, for a strategy simulation, the current compound of the front left tyre is used.

@@ -54,7 +54,9 @@ As said, by default the first name that has been found will be used for all thes
 
 Simulator Controller can provide diagnostics data to the development team to increase the stability and also the functionality in future releases. Additionally you can share anonymous data from your session for training purposes of GPT models of the Assistants AI. And you can share some data from your sessions (for example, reference telemetry data, tyre pressure information for different weather conditions, and so on) with the community for which you will receive similar data in return. Of course, also fully anonymous. See [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#sharing-data-with-the-community) for more information. But sharing data and diagnostics information is voluntary. You can manage all this in the lower section of the profile dialog.
 
-**Important:** Transfer of information about critical errors and also statistical usage information is enabled by default.
+> ###### Important
+>
+> Transfer of information about critical errors and also statistical usage information is enabled by default.
 
 ###### Notes
 
@@ -150,7 +152,9 @@ Simulataor Controller is a modular software and consists of many functions, whic
 
 Beside manually enabling and disabling functions when enterring a session, you can also manage your preferences using the so called startup profiles as described in the following section.
 
-Important: These menus are not working correctly, if scaling has been actived for the current monitor.
+> ###### Important
+>
+> These menus are not working correctly, if scaling has been actived for the current monitor. Don't ask me why...
 
 ### Startup Profiles
 
@@ -301,7 +305,9 @@ Translators can be configured directly for the corresponding [plugins of the Ass
 
 The list of supported translator languages can be extended. Please see [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts#machine-translation) for more information.
 
-Important: Voice recognition for translated languages will only work reliable when a neural network based voice recognition method is used, for example from Azure or Google or when using Whisper. Also read the section about the *Activation* listener below.
+> ###### Important
+>
+> Voice recognition for translated languages will only work reliable when a neural network based voice recognition method is used, for example from Azure or Google or when using Whisper. Also read the section about the *Activation* listener below.
 
 #### Talking with your *crew*
 
@@ -374,7 +380,9 @@ Beside the *builtin* voice recognition capabilities, you can still use specializ
 
 If it looks like, that voice commands are not recognized correctly, you can activate a troubleshooting mode, where a small window pops up and shows what has been understood, whenever a voice command has been given. To enable this mode, go to the tray in the lower righ corner of the Windows task bar and find the "Voice Server" process (indicated by a small icon with a green microphone). Right-click on the icon to open the process menu and select "Debug Recognitions" from the "Support" submenu.
 
-Important: These menus are not working correctly, if scaling has been actived for the current monitor. Don't ask me why...
+> ###### Important
+>
+> These menus may not be working correctly, if scaling has been actived for the current monitor. Don't ask me why...
 
 #### Non-standard voice configurations
 
@@ -556,7 +564,9 @@ You can use an asterisk ("*") for the simulation and also for the session type, 
 
 Please note, that specifying a simulator is more specific than specifying a session, so "[Output.Assetto Corsa.\*]" takes precedence over "[Output.\*.Race]". Specifying both the simulator and the session will be the most specific, of course, whereas using the "\*" for both will be the most unspecific.
 
-Important: Using audio routes is only possible, if *NirCmd* has been installed.
+> ###### Important
+>
+> Using audio routes is only possible, if *NirCmd* has been installed.
 
 ### Keyboard shortcuts & modifiers
 
