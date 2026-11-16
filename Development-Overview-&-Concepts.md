@@ -246,7 +246,9 @@ To support translation, all Simulator Controller applications use external, text
 
 For most files used in the translation process, Simulator Controller provides a kind of inheritance mechanism, which allow you to modify all or only small parts of a given translation, or to create a completely new translation not already supported by the standard distribution. To support this, the applications of Simulator Controller searches different directories and the loads the files found in these directories in specific order, so that user specific definitions can *overwrite* definitions in the standard distribution.
 
-IMPORTANT: If you want to work on translation files, be sure to use a Unicode-capable text editor, like notepad++, and be sure to save all files containing language specific texts in the "UTF-16" format with little endian byte order. You can use *\n* to represent a new line in a given text and you must use *\\* to create a backslash, of course.
+> ###### Important
+>
+> If you want to work on translation files, be sure to use a Unicode-capable text editor, like notepad++, and be sure to save all files containing language specific texts in the "UTF-16" format with little endian byte order. You can use *\n* to represent a new line in a given text and you must use *\\* to create a backslash, of course.
 
 All translation files are located somewhere inside the *Resources* directory in the distribution package. The specific locations are mentioned for each of the different files in the sections below. You can make copies of the these files and compare it always to the original file whenever you have installed a new release, so that you will be informed about any additions or changes in the original file. Once you are done with the translation, you can send me the translated files, and I will make a quality check and integrate everything into the standard distribution.
 
@@ -277,11 +279,13 @@ After that you can have any number of sections with translations which look like
 
 The section "[General]" is only used to structure the content and is ignored while reading the translation file. As you can see, the original text is always in English, since the untranslated base version of Simulator Controller uses the English language.
 
-IMPORTANT: Leading and trainling spaces in the original texts are important and must be included in the translated text accordingly. Examples:
-
-	 at line => in der Zeile 
-	": =>": 
-	           Running =>           Starte 
+> ###### Important
+>
+> Leading and trainling spaces in the original texts are important and must be included in the translated text accordingly. Examples:
+>
+>	 at line => in der Zeile 
+>	": =>": 
+>	           Running =>           Starte 
 
 When you want substitute your own translations, you don't have to copy the whole original file of a given language translation, you only have to provide those translations, you want to change. Example:
 

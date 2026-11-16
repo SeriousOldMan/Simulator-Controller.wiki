@@ -239,7 +239,9 @@ Connection between the "Motion Feedback" plugin and *SimFeedback* has some stabi
 
 This plugin allows you to choose between different calibration curves for your high end pedals directly from the Button Box. The current implementation supports the Heusinkveld pedal family, but the vendor specific part of the plugin is quite small. Therefore is an adoption to a different pedal product possible without much effort. The "Pedal Calibration" plugin It uses [SmartControl](https://heusinkveld.com/download-smartcontrol-configuration-tool/?q=%2Fdownload-smartcontrol-configuration-tool%2F&v=3a52f3c22ed6) to control the pedal calibration.
 
-IMPORTANT: Currently, only version 1.0 of *SmartControl* is supported, since version 1.3.3+ has still a lot of bugs right now.
+> ###### Important
+>
+> Currently, only version 1.0 of *SmartControl* is supported, since version 1.3.3+ has still a lot of bugs right now.
 
 ### Mode *Pedal Calibration*
 
@@ -268,7 +270,9 @@ All the arguments for the plugin parameters of the "Pedal Calibration" plugin mu
 
 The optional parameter *controlApplication* let you provide the name of the configured application object for *SmartControl*, as long as it is not named "Pedal Calibration". With the *pedalCalibrations* parameter, you can provide all calibration selections, you want to have on your Button Box. *pedal* can be either "Clutch", "Brake" or "Trottle" and *calibration* must be one of "Linear", "Sense+1", "Sense+2", "Sense-1", "Sense-2", "S-Shape", "S_on_Side", "Slow_Start", "Slow_End" or "Custom" for the Heusinkveld Pedals. "Example: "pedalCalibrations: Clutch.Linear Button.1, Brake.Linear Button.2, ..."
 
-Important: Please be aware, that curve names  containing spaces must be enclosed in double quotes, since spaces are allowed in *SmartControl* curve names, but not in plugin arguments.
+> ###### Important
+>
+> Please be aware, that curve names  containing spaces must be enclosed in double quotes, since spaces are allowed in *SmartControl* curve names, but not in plugin arguments.
 
 ## Plugin *Driving Coach*
 
@@ -936,7 +940,9 @@ See the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wi
 
 This plugin handles the *rFactor 2* simulation game. An application with the name "rFactor 2" needs to be configured in the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration). Please set "startRF2" as a special function hook in this configuration. The plugin supports a "Pitstop" mode to control the pitstop settings and an integration with Jona is available through the "Race Engineer" plugin, an integration with Cato through the plugin "Race Strategist", and an integration with Elisa through the plugin "Race Spotter".
 
-Important: You must install a plugin into *rFactor 2* plugins directory ([rF2]\Bin64\Plugins\) for the telemetry interface and the pitstop mode to work. You can find the plugin in the *Utilities\3rd Part\rf2_sm_tools_3.7.14.2.zip*. Take a look [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#installation-of-telemetry-providers) for installation instructions.
+> ###### Important
+>
+> You must install a plugin into *rFactor 2* plugins directory ([rF2]\Bin64\Plugins\) for the telemetry interface and the pitstop mode to work. You can find the plugin in the *Utilities\3rd Part\rf2_sm_tools_3.7.14.2.zip*. Take a look [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#installation-of-telemetry-providers) for installation instructions.
 
 ### Mode *Chat*
 
@@ -1158,7 +1164,9 @@ See the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wi
 
 This plugin handles the *Automobilista 2* simulation game. An application with the name "Automobilista 2" needs to be configured in the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration). Please set "startAMS2" as a special function hook in this configuration and "ahk_exe AMS2AVX.exe" as the window title.
 
-Important: So that the telemetry data can be accessed, the shared memory interface must be activated in the settings of *Automobilista 2* in the "PCars 2" mode.
+> ###### Important
+>
+> So that the telemetry data can be accessed, the shared memory interface must be activated in the settings of *Automobilista 2* in the "PCars 2" mode.
 
 The plugin supports a "Pitstop" mode to control the pitstop settings and an integration with Jona is available through the "Race Engineer" plugin, and an integration with Cato through the plugin "Race Strategist", and an integration with Elisa through the plugin "Race Spotter".
 
@@ -1269,7 +1277,9 @@ Not complying with this requirements will give you funny results at least.
 
 This plugin handles the *Project CARS 2* simulation game. An application with the name "Project CARS 2" needs to be configured in the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration). Please set "startPCARS2" as a special function hook in this configuration and "ahk_exe PCARS2AVX.exe" as the window title.
 
-Important: So that the telemetry data can be accessed, the shared memory interface must be activated in the settings of *Project CARS 2* in the "PCars 2" mode.
+> ###### Important
+>
+> So that the telemetry data can be accessed, the shared memory interface must be activated in the settings of *Project CARS 2* in the "PCars 2" mode.
 
 The plugin supports a "Pitstop" mode to control the pitstop settings and an integration with Jona is available through the "Race Engineer" plugin, and an integration with Cato through the plugin "Race Strategist", and an integration with Elisa through the plugin "Race Spotter".
 
@@ -1373,7 +1383,9 @@ It is very important, that you do not use the *Project CARS 2* ICM on your own, 
 
 This plugin handles the *Le Mans Ultimate* simulation game. An application with the name "Le Mans Ultimate" needs to be configured in the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration). Please set "startLMU" as a special function hook in this configuration. The plugin supports a "Pitstop" mode to control the pitstop settings and an integration with Jona is available through the "Race Engineer" plugin, an integration with Cato through the plugin "Race Strategist", and an integration with Elisa through the plugin "Race Spotter".
 
-Important: You must install a plugin into *Le Mans Ultimate* plugins directory ([LMU]\Plugins\) for the telemetry interface and the pitstop mode to work. You can find the plugin in the *Utilities\3rd Part\rf2_sm_tools_3.7.14.2.zip*. Take a look [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#installation-of-telemetry-providers) for installation instructions.
+> ###### Important
+>
+> You must install a plugin into the *Le Mans Ultimate* plugins directory ([LMU]\Plugins\) for the telemetry interface and the pitstop mode to work. You can find the plugin in the *Utilities\3rd Part\rf2_sm_tools_3.7.14.2.zip*. Take a look [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#installation-of-telemetry-providers) for installation instructions.
 
 ### Mode *Chat*
 
@@ -1586,7 +1598,9 @@ See the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wi
    - Select the first page and enter "Project Motor Racing" into the list of all available simulators.
    - Save the configuration.
    
-IMPORTANT: It may be necessary, that these steps need to be repeated, whenever a new configuration is created with "Simulator Setup".
+   > ###### Important
+   >
+   > It may be necessary, that these steps need to be repeated, whenever a new configuration is created with "Simulator Setup".
 
 3. The current implementation of the UDP API still has many deficits regarding important information at the time of writing.
 
@@ -1678,7 +1692,9 @@ See the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wi
    - Select the first page and enter "F1 25" into the list of all available simulators.
    - Save the configuration.
    
-   IMPORTANT: It may be necessary, that these steps need to be repeated, whenever a new configuration is created with "Simulator Setup".
+   > ###### Important
+   >
+   > It may be necessary, that these steps need to be repeated, whenever a new configuration is created with "Simulator Setup".
 
 6. The current implementation of the *F1 25* API shows the following problems:
 

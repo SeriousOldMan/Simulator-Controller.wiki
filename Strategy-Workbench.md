@@ -4,7 +4,9 @@ The "Strategy Workbench" is a very valuable tool, which can be used either stand
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Strategy%20Workbench.JPG)
 
-Important: "Strategy Workbench" displays various graphs using the Google chart library in an embedded web browser. This web browser, which is part of Windows, must be configured for a given application using a setting in the Windows Registry. In most cases, this setting can be configured automatically by the given application, but in rare cases, admin privileges are required to insert the corresponding key in the registry. If you encounter an error, that the Google library can not be loaded, you must run "Strategy Workbench" once using administrator privileges.
+> ###### Important
+>
+> "Strategy Workbench" displays various graphs using the Google chart library in an embedded web browser. This web browser, which is part of Windows, must be configured for a given application using a setting in the Windows Registry. In most cases, this setting can be configured automatically by the given application, but in rare cases, admin privileges are required to insert the corresponding key in the registry. If you encounter an error, that the Google library can not be loaded, you must run "Strategy Workbench" once using administrator privileges.
 
 ## Overview
 
@@ -379,7 +381,9 @@ In very rare cases it might be beneficial to define one or more fixed pitstops b
 
 Enter the number of the pitstop that should be fixed. You can also specify, that this pitstop should carried out at a specific lap and you can define rules for refueling and/or tyre change.
 
-Important: The strategy simulation tries to compensate for the intervention as best as possible. But there are limits. For example, it is not checked whether the available fuel in the stint before a fixed pitstop is sufficient to extent this stint up to the fixed lap. Also, any additional restrictions like stint timers, tyre life, pitstop rules, and so on, might be ignored as well. Therefore it is possible that the simulation will come up with an invalid strategy, which, even worse, might not be detected correctly.
+> ###### Important
+>
+> The strategy simulation tries to compensate for the intervention as best as possible. But there are limits. For example, it is not checked whether the available fuel in the stint before a fixed pitstop is sufficient to extent this stint up to the fixed lap. Also, any additional restrictions like stint timers, tyre life, pitstop rules, and so on, might be ignored as well. Therefore it is possible that the simulation will come up with an invalid strategy, which, even worse, might not be detected correctly.
 
 > ###### Good to know
 >
@@ -459,9 +463,11 @@ For every slider not at the zero position, different variations of the underlyin
 
 You can use the commands in the *Simulation* menu to start a simulation (similar to use the "Simulate!" button), and to copy the current results over to the *Strategy* tab. If you hold the Control key while pressing the "Simulate!" button or choosing the corresponding menu item, the selected scenario will be copied to the *Strategy* tab after the simulation.
 
-Important: You all know the phrase "Shit in - shit out". Therefore please check that the telemetry data, that is used for the strategy simulation, is correct. There is a filter that learns, what are correct entries and what are not, but this filter uses a standard variation algorithm and therefore needs a lot of valid data vs. a small amount of invalid data. Especially in the beginning, if you only have data from a few laps, double check the results of the simulation and - if you think, they are off, for example for the fuel consumption - use only the data, you entered in the *Initial Conditions* field group for the simulation. By the way, you can delete corrupt data, if necessary. You can either use the [*Laps* editor](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#browsing-laps-data) in the "Administration" tab of the "Session Database". Or you can use the a text editor to work directly with the database files. The telemetry data is stored lap by lap in the files "Electronics.CSV" and "Tyres.CSV" which follow standard CSV format conventions. These files are located in the folder *Simulator Controller\Database\User\\[simulator]\\[car]\\[track]* (with [simulator], [car] and [track] substituted with the corresponding values) in your user *Documents* folder. You can open this file with your favorite editor and delete the suspicious lines. A third approach is to use the "Cleanup..." command from the data selection popup. It will remove all entries from the telemetry database, whose values are way off the average value. Only the values for the currently selected driver (or in case "All" are selected, your own driver) will be considered during the cleanup process, and if you have configured a data replication to the Team Server, the entries will be deleted there as well.
-
-Attention: Depending on the given data constellation, the command "Cleanup..." can remove quite a lot of data. So be careful and have a backup at hand, if the result is not as desired.
+> ###### Important
+>
+> You all know the phrase "Shit in - shit out". Therefore please check that the telemetry data, that is used for the strategy simulation, is correct. There is a filter that learns, what are correct entries and what are not, but this filter uses a standard variation algorithm and therefore needs a lot of valid data vs. a small amount of invalid data. Especially in the beginning, if you only have data from a few laps, double check the results of the simulation and - if you think, they are off, for example for the fuel consumption - use only the data, you entered in the *Initial Conditions* field group for the simulation. By the way, you can delete corrupt data, if necessary. You can either use the [*Laps* editor](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database#browsing-laps-data) in the "Administration" tab of the "Session Database". Or you can use the a text editor to work directly with the database files. The telemetry data is stored lap by lap in the files "Electronics.CSV" and "Tyres.CSV" which follow standard CSV format conventions. These files are located in the folder *Simulator Controller\Database\User\\[simulator]\\[car]\\[track]* (with [simulator], [car] and [track] substituted with the corresponding values) in your user *Documents* folder. You can open this file with your favorite editor and delete the suspicious lines. A third approach is to use the "Cleanup..." command from the data selection popup. It will remove all entries from the telemetry database, whose values are way off the average value. Only the values for the currently selected driver (or in case "All" are selected, your own driver) will be considered during the cleanup process, and if you have configured a data replication to the Team Server, the entries will be deleted there as well.
+>
+> Attention: Depending on the given data constellation, the command "Cleanup..." can remove quite a lot of data. So be careful and have a backup at hand, if the result is not as desired.
 
 ### Strategy
 

@@ -4,7 +4,10 @@ The Race Assistants collect data from your practice and race sessions (qualifyin
 
 > ###### Good to know
 >
-> - "Session Database" displays some graphs using the Google chart library in an embedded web browser. This web browser, which is part of Windows, must be configured for a given application using a setting in the Windows Registry. In most cases, this setting can be configured automatically by the given application, but in rare cases, admin privileges are required to insert the corresponding key in the registry. If you encounter an error, that the Google library can not be loaded, you must run "Session Database" once using administrator privileges.
+> "Session Database" displays some graphs using the Google chart library in an embedded web browser. This web browser, which is part of Windows, must be configured for a given application using a setting in the Windows Registry. In most cases, this setting can be configured automatically by the given application, but in rare cases, admin privileges are required to insert the corresponding key in the registry. If you encounter an error, that the Google library can not be loaded, you must run "Session Database" once using administrator privileges.
+
+> ###### Good to know
+>
 > - The database is stored in the *Simulator Controller\Database* folder, which is located in your users *Documents* folder. Your own data files will be located in the *User* subfolder, whereas the consolidated data will end up in the *Community* subfolder.
 > - As long as we can't get the actual car setup information from the different simulation games via APIs, you **really** have to follow the guidelines mentioned [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#race-settings), so that the Assistants have a correct understanding of your initial car and tyre setup. This is important to get a correct setup for an upcoming pitstop by the Race Engineer, but it is even more important when building the databse, so that you do not end up with compromised data. Depending on your configuration, the Engineer will ask you at the end of the session, if you were happy with your setup and if you want to include the setup information in the database. Please only answer "Yes" here, if you are sure, that the setup information has been transferred correctly to Jona, as described above. Please note, that you still may have had a too low or too high hot tyre pressure during your session, because your initial setup was wrong in the first place. This is no problem, since the Engineer will store the corrected values in the database, as long as your initial setup values are known.
 
@@ -30,11 +33,11 @@ Last, but not least, you can write some notes in the field in the upper right co
 
 With the dropdown menu above the list of available data you can choose whether only your own setups (=> "User") will be included in the database search or that also the data of other users of Simulator Controller might be considered (=> "User & Community"). Please see the information at the end of this chapter, how to share data with the community.
 
-Important:
-
-  1. If you change the scope using the dropdown menu mentioned above, this will affect only the behavior and scope during the current run of the "Session Database" tool. If you want to alter the scope permanently, so that it will also influence the retrieved values by other applications such as the Race Assistants, hold the Control key down while choosing a different scope from the dropdown menu.
-  2. Simulator Controller knows nothing about the available cars and tracks of any simulator. This info will only get available when you have run a session with a specific car on a specific track. It is not necessary to save any setup information by the Assistants, simply running one lap is enough.
-  3. If you hold down the Control key when clicking on a specific database topic, for example "Sessions", will open the documentation for this topic. Alternatively you can use the small button with a "Book" icon in the upper right area of the main window to open the documentation of the currently selected topic.
+> ###### Important
+>
+> - If you change the scope using the dropdown menu mentioned above, this will affect only the behavior and scope during the current run of the "Session Database" tool. If you want to alter the scope permanently, so that it will also influence the retrieved values by other applications such as the Race Assistants, hold the Control key down while choosing a different scope from the dropdown menu.
+> - Simulator Controller knows nothing about the available cars and tracks of any simulator. This info will only get available when you have run a session with a specific car on a specific track. It is not necessary to save any setup information by the Assistants, simply running one lap is enough.
+> - If you hold down the Control key when clicking on a specific database topic, for example "Sessions", will open the documentation for this topic. Alternatively you can use the small button with a "Book" icon in the upper right area of the main window to open the documentation of the currently selected topic.
 
 Following you will find an overview about the different database topics:
 
@@ -171,7 +174,9 @@ If you you want to combine your channels into separate groups in the telemetry g
 
 If available, a map for the current track can be opened with the "Map..." button. You can click on a location of the track map and the corresponding data points will be highlighted in the telemetry graph. It is also possible to click on a data point in the graph and the corresponding location will be selected in the track map. When clicking on a point in the graph, an additional window will be opened as long as track sections have been defined for the given track, which displays a performance summary of the given section.
 
-Important: This functionality may not be available when using *WebView2* as the HTML viewer.
+> ###### Important
+>
+> This functionality may not be available when using *WebView2* as the HTML viewer.
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Telemetry%20Browser%20Track%20Map.jpg)
 

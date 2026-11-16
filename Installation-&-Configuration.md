@@ -292,7 +292,9 @@ The more comprehensive configuration tool is located in the *Binaries* folder an
 
 The tool is divided in tabs for each aspect of the configuration process. You will find an explanation of each tab and its content below. Before you start experimenting with the configuration tool, be sure to make a backup copy of the current configuration file *Simulator Configuration.ini* in the *Config* folder, just to be safe. Generally, all your changes to the configuration files will be saved to the *Simulator Controller\Config* *Simulator Controller\Translations* folders in your user *Documents* folder.
 
-Important: Once again, when you change your configuration with "Simulator Configuration", these changes will be unknown to "Simulator Setup" and might therefore be overwritten, whenever you run "Simulator Setup" again, especially when "Simulator Setup" is working on the same configuration item. No problem when you have a deeper knowledge of the inner workings of Simulator Controller, since you will use "Simulator Configuration" for all your configuration tasks, because it is much more powerful. But for the beginners, I recommend to stick with "Simulator Setup" as long as possible.
+> ###### Important
+>
+> Once again, when you change your configuration with "Simulator Configuration", these changes will be unknown to "Simulator Setup" for the most part and might therefore be overwritten, whenever you run "Simulator Setup" again, especially when "Simulator Setup" is working on the same configuration item. No problem when you have a deeper knowledge of the inner workings of Simulator Controller, since you will use "Simulator Configuration" for all your configuration tasks, because it is much more powerful. But for the beginners, I recommend to stick with "Simulator Setup" as long as possible.
 
 > ###### Good to know
 >
@@ -315,7 +317,9 @@ As the name of this tab suggests, some very general configuration options are pr
 
 The second group, *Settings* allows you to choose whether the Simulator Controller will start together with Windows and whether it will run silently, i.e. without any splash animation or sound. With the button "Splash Screens..." you can jump to a special editor to customize the splash screens of various applications of Simulator Controller. See the chapter on the [splash screen editor](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#splash-screen-editor) for a complete explanation of splash screens. Last but not least you may choose a language for all user interface elements. English as the base language and a German translation are part of the Simulator Controller distribution, but you may define your own translations using the [translations editor](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#translations-editor), wich you can open by clicking on the small button next to the language drop down. For a full introduction to translation, see the separate [documentation chapter](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Development-Overview-&-Concepts#localization-and-translation).
 
-IMPORTANT: I recommend to not run Simulator Controller in silent mode, until everything has been setup and configured correctly. There are many message windows, that will inform you about configuration errors, but will be suppressed in silent mode to not interfere with the simulators operation.
+> ###### Important
+>
+> I recommend to not run Simulator Controller in silent mode, until everything has been setup and configured correctly. There are many message windows, that will inform you about configuration errors, but will be suppressed in silent mode to not interfere with the simulators operation.
 
 Beside chosing the language for the user interface, you can also choose your preferred units and data formats for all displays and entry fields by clicking on the small button to the left of the language drop down menu. Please see the [next section](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#units-and-formats) for a detailed discussion on using customized units and formats.
 
@@ -414,7 +418,9 @@ You can also use the speech to text capabilities of the Azure Cognitive Services
 
 As an alternative to the Azure cloud services, corresponding Google services are available as well. Similar to the Text to Speech service of Google, this service must be activated before it can be used. However, the free contingent for the Google speech recognition service is only one hour per month, therefore you might prefer the Azure offer.
 
-IMPORTANT: It is necessary to use one of the cloud based speech recognition services or the Whisper Runtime described below, if you want to talk to Aiden, the AI Driving Coach. This is necessary, since the interaction with Aiden does not use pattern based commands, for which the builtin speech recognition engines of Windows are optimized for (the *Desktop* engine can actually handle a bit of free speech, but not very well). The aforementioned speech recognition services of Azure, Google or the free Whisper are way better, when it comes to free speech.
+> ###### Important
+>
+> It is necessary to use one of the cloud based speech recognition services or the Whisper Runtime described below, if you want to talk to Aiden, the AI Driving Coach. This is necessary, since the interaction with Aiden does not use pattern based commands, for which the builtin speech recognition engines of Windows are optimized for (the *Desktop* engine can actually handle a bit of free speech, but not very well). The aforementioned speech recognition services of Azure, Google or the free Whisper are way better, when it comes to free speech.
 
 ###### OpenAI API
 
@@ -453,7 +459,9 @@ For speech synthesis, you must supply an API key and choose a voice (do not chan
 
 For recognition, do not change any of the default values for the *Service URL* as well and also not the *Model*, only supply the API key. A *service* account is also required here.
 
-Important: *SoX* needs to be installed for the Yandex voice recognition to work and only audio input shorter than 30 seconds may be processed reliably.
+> ###### Important
+>
+> *SoX* needs to be installed for the Yandex voice recognition to work and only audio input shorter than 30 seconds may be processed reliably.
 
 ###### Piper
 
@@ -461,7 +469,9 @@ Important: *SoX* needs to be installed for the Yandex voice recognition to work 
 
 You can find extensive documentation for Piper [here](https://thedocs.io/piper1-gpl/) and all voices for the different language are hosted on the [Hugging Face website](https://huggingface.co/rhasspy/piper-voices/tree/main).
 
-Important: Piper must be run as a web server and obviously it must be running during configuration and while Simulator Controller is running.
+> ###### Important
+>
+> Piper must be run as a web server and obviously it must be running during configuration and while Simulator Controller is running.
 
 ###### Whisper Runtime
 
@@ -491,11 +501,10 @@ In either case, when using Whisper Runtime, you can choose between models of dif
 
 If you are using English to interact with all Assistants, you can use one of the models with the ".en" ending. They are much smaller and also a bit faster than their multilingual counterparts.
 
-IMPORTANT:
-
-- If you are using an RTX 50xx GPU, it is currently necessary to tweak the execution of the neural network to use 16-bit floating point numbers. Use the [core setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#voice-settings) "Compute Type" and set it to *float16*.
-
-- When you are using a given model for the first time, it will be downloaded and installed automatically. Depending on the size of the model, this can take a very long time. A progress bar will be opened while downloading (if Whisper is running locally), so be sure to not do this while driving. When running Whisper on a a remote machine, this information will be available in the window of the server process.
+> ###### Important
+>
+> - If you are using an RTX 50xx GPU, it is currently necessary to tweak the execution of the neural network to use 16-bit floating point numbers. Use the [core setting](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#voice-settings) "Compute Type" and set it to *float16*.
+> - When you are using a given model for the first time, it will be downloaded and installed automatically. Depending on the size of the model, this can take a very long time. A progress bar will be opened while downloading (if Whisper is running locally), so be sure to not do this while driving. When running Whisper on a a remote machine, this information will be available in the window of the server process.
  
 ###### Notes
 
@@ -906,7 +915,9 @@ The configuration file for Stream Deck controller is to some extent similar to t
 
 To connect your Stream Deck(s) with Simulator Controller, you must install the special Stream Deck plugin, which is supplied in the *Utilities\Plugins* folder, which is located in the installation directory of Simulator Controller. Copy the complete folder *de.thebigo.simulatorcontroller.sdplugin* to *%appdata%\Elgato\StreamDeck\Plugins* and restart the Stream Deck software.
 
-Important: If you have used the quick setup method of "Simulator Setup", the plugin might already have been installed.
+> ###### Important
+>
+> If you have used the "Basic" setup method of "Simulator Setup", the plugin might already have been installed.
 
 After you have installed and activated the plugin, create a profile using the special action *Controller Function* supplied by this Stream Deck plugin. It is important that you leave the title of the action blank and set the *Function* to the desired controller function, for example "Buttton.1".
 
