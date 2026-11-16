@@ -67,7 +67,9 @@ Beside using all the predefined modes of the various plugins, you can define you
 
 Please consult the [documentation for controller configuration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-controller) for more information. Please note that when using "Simulator Setup", it is also possible to include custom functions and create custom modes using a configuration patch as described [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#patching-the-configuration).
 
-Hint: You can leave the trigger "Hotkey(s)" empty, if you want to use this action function only in a custom mode, since the trigger is defined for this purpose as shown below.
+> ###### Good to know
+>
+> You can leave the trigger "Hotkey(s)" empty, if you want to use this action function only in a custom mode, since the trigger is defined for this purpose as shown below.
 
 Once you have created all your custom action functions, you can define one or more custom modes using:
 
@@ -322,9 +324,10 @@ For Jona to be generally available, you must supply an argument for the *name* p
 The *teamServer* parameter replicates the configuration option of the ["Team Server" plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-team-server) for your convience (and to have it available for configuration in "Simulator Setup"). Additionally, the parameter *openRaceSettings* allows you to bind a plugin action to your hardware controller, which opens the [settings dialog](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#race-settings), which you will use before a race to give Jona the necessary information about your car setup and other stuff. As an alternative you can use the plugin action *importSetup* to import the current tyre setup data only, without opening the settings dialog. Nevertheless, you will get a notification, when the setup has been imported successfully.
 Last, but not least, with *openSessionDatabase* you can open the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database) tool. If a simulation is currently running, most of the query arguments will already be prefilled. Very similar are the parameters *openSetupWorkbench*, *openSoloCenter* and *openTeamCenter*, which let you open the "Setup Workbench", the "Solo Center" and the "Team Center" tool.
 
-Hint: You can bind the activation and deactivation of all the AI Race Assistants to one function, if you want to control them with the same switch on your hardwar controller.
-
-Note: If you disable Jona during an active race, the Race Engineer will stop working immediately. You can also enable Jona at the beginning of a race, but only until you cross the start/finish line for the first time in your first stint. If you enable Jona after the initial lap, Jona will not be available until the next session. 
+> ###### Good to know
+>
+> - You can bind the activation and deactivation of all the AI Race Assistants to one function, if you want to control them with the same switch on your hardwar controller.
+> - If you disable Jona during an active race, the Race Engineer will stop working immediately. You can also enable Jona at the beginning of a race, but only until you cross the start/finish line for the first time in your first stint. If you enable Jona after the initial lap, Jona will not be available until the next session. 
 
 With "On" (or *true*) supplied for *logo*, Jona will show a nice rotating AI brain in the lower right corner of the screen, while the AI kernel is working, but you will get a short lag in your simulation, when this window pops up.
 
@@ -398,7 +401,9 @@ The "Race Strategist" plugin handles the interaction of the currently active sim
 For Cato to be generally available, you must supply an argument for the *name* parameter, for example "Khato". You can define a function on your hardware controller with the parameter *raceAssistant*, to enable or disable the AI Race Strategist dynamically. The *onOffFunction* may be ommited, if you only want to enable or disable the Assistant for all your sessions. The also optional *initialState* must be either "On" or "Off" (default is "On") and for *onOffFunction* unary and binary functions are supported. The function will be bound to a plugin action.
 The *teamServer* parameter replicates the configuration option of the ["Team Server" plugin](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes#plugin-team-server) for your convience (and to have it available for configuration in "Simulator Setup"). Additionally, the parameter *openRaceSettings* allows you to bind a plugin action to your hardware controller, which opens the [settings dialog](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Strategist#race-settings), which you will use before a race to give Cato the necessary information about your car setup and strategy options. With *openRaceReports* you can open the ["Race Reports"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Race-Reports) tool with the current simulator, car and track already selected and with *openSessionDatabase* you can open the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database) tool. If a simulation is currently running, most of the query arguments will already be prefilled. Very similar are the parameters *openStrategyWorkbench*, *openSoloCenter* and *openTeamCenter*, which let you open the "Strategy Workbench", "Solo Center" and the "Team Center" tool.
 
-Hint: You can bind the activation and deactivation of all the AI Race Assistants to one function, if you want to control them with the same switch on your hardwar controller.
+> ###### Good to know
+>
+> You can bind the activation and deactivation of all the AI Race Assistants to one function, if you want to control them with the same switch on your hardwar controller.
 
 With "On" (or *true*) supplied for *logo*, Cato will show a nice rotating AI brain in the lower left corner of the screen, while the AI kernel is working, but you will get a short lag in your simulation, when this window pops up.
 
@@ -480,7 +485,9 @@ The "Race Spotter" plugin handles the interaction of the currently active simula
 	
 For Elisa to be generally available, you must supply an argument for the *name* parameter, for example "Elias". You can define a function on your hardware controller with the parameter *raceAssistant*, to enable or disable the AI Race Spotter dynamically. The *onOffFunction* may be ommited, if you only want to enable or disable the Assistant for all your sessions. The also optional *initialState* must be either "On" or "Off" (default is "On") and for *onOffFunction* unary and binary functions are supported. The function will be bound to a plugin action.
 
-Hint: You can bind the activation and deactivation of all the AI Race Assistants to one function, if you want to control them with the same switch on your hardwar controller.
+> ###### Good to know
+>
+> You can bind the activation and deactivation of all the AI Race Assistants to one function, if you want to control them with the same switch on your hardwar controller.
 
 With "On" (or *true*) supplied for *logo*, Elisa will show a nice rotating AI brain in the lower left corner of the screen, while the AI kernel is working, but you will get a short lag in your simulation, when this window pops up.
 
@@ -670,7 +677,9 @@ It is possible in very rare situations or when you have accidently interfered us
 	 
    Note: You may use the Windows print screen command to generate a full screen picture of the ACC window and then open this screenshot with "Paint" and grab the pictures using the Snipping Tool. But you will introduce the double amount of compression artefacts into the pictures, since JPG does not use a losslesss compression. This may lead to recognition errors. The preferred method is to switch between the Snipping Tool and ACC back and forth using Alt-Tab and take the pictures single by single.
 
-   Hint: The "Select Driver" option might only be available in special multiuser server setups or custom single user races, whereas the "Strategy" option is available in almost every session.
+   > ###### Good to know
+   >
+   > The "Select Driver" option might only be available in special multiuser server setups or custom single user races, whereas the "Strategy" option is available in almost every session.
 
    Note: The picture search will initially take some time, but the algorithm will learn the position of the Pitstop MFD during the initial run. Depending on your screen size and resolution the initial search will consume quite some CPU cycles. Therefore I advice to open the Pitstop MFD using one of the mode actions above once you are driving in a safe situation, to avoid lags later on. Simulator Controller will learn the position and will only search the much reduced screen area from now on and the CPU load will be 10 times less than before.
 
