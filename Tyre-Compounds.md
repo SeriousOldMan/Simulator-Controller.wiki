@@ -30,7 +30,9 @@ This maps the compound identifier "Hard" from *RaceRoom Racing Experience* to th
 	Dry (Green)
 	Dry (Blue)
 
-Note: *Black* is used whenever a simulator does not provide different compound mixtures. Currently, this is the case especially for *Assetto Corsa Competizione*, which provides only one dry and one wet tyre compound. These compounds can also be abbreviated by ommitting the "(Black)" suffix, naming them simply "Dry" or "Wet" or "Immediate".
+> ###### Good to know
+>
+> *Black* is used whenever a simulator does not provide different compound mixtures. Currently, this is the case especially for *Assetto Corsa Competizione*, which provides only one dry and one wet tyre compound. These compounds can also be abbreviated by ommitting the "(Black)" suffix, naming them simply "Dry" or "Wet" or "Immediate".
 
 As you probably expect, the list of internal identifiers for a given race simulator (on the left side of the "->" in the above example) is potentially endless. Most of the time, there are more than one tyre compound available for a given car. Potentially the set of available tyre compounds might even vary depending on a given track, but this is a very special case. Let's take a look at two examples with a couple of available tyre compounds:
 
@@ -118,15 +120,19 @@ You can create your own "Tyre Data.ini" files. Use the above examples as a guide
 
 Please make sure, that you use unique identifiers in the "[Compounds]" section, otherwise you will *overwrite* predefined compounds from the standard files. By the way, this is a possibility to substitute definitions from *standard*, but this is a different story.
 
-Note: Once you have created your own sets of car and tyre compound definitions, you can send them to me. I will incorporate them into the standard distribution with the next release.
+> ###### Good to know
+>
+> Once you have created your own sets of car and tyre compound definitions, you can send them to me. I will incorporate them into the standard distribution with the next release.
 
 #### Settings in the "Session Database"
 
-The other - and to be honest much more convenient - possibility to create a tyre compound mapping for a given car, is by using the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database). Insert a new setting for the car in question and enter the tyre compound mapping as follows:
+The other and to be honest much more convenient way to create a tyre compound mapping for a given car, is by using the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Database). Insert a new setting for the car in question and enter the tyre compound mapping as follows:
 
 ![](https://github.com/SeriousOldMan/Simulator-Controller/blob/main/Docs/Images/Session%20Database%2012.jpg)
 
-Note: The same is true here, you may want to share your definitions with me, so that I can incorporate them into the standard distribution with the next release.
+> ###### Good to know
+>
+> The same is true here, you may want to share your definitions with me, so that I can incorporate them into the standard distribution with the next release.
 
 ## Using Tyre Compounds
 

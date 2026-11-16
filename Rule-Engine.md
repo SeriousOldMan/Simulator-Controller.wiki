@@ -430,7 +430,7 @@ but it cannot be unfied with:
 	test(A, foo(?, ?))
 	test(?a, foo([?a, ?b])
 
-Note: In the last example, the unification fails, because *?a* has been bound to **A** in the first step and **A** cannot be unified with the first element of the list in *foo*, which is a **1**.
+In this example, the unification fails, because *?a* has been bound to **A** in the first step and **A** cannot be unified with the first element of the list in *foo*, which is a **1**.
 
 #### Cut and Fail
 

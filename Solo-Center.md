@@ -113,11 +113,10 @@ A valuable tool to improve your lap times is the integrated Telemetry Viewer, wh
 
 While you are in an active session and the Telemetry Viewer is open, car telemetry data will be collected lap by lap in the background and stored in the session. You can use the browser to load the telemetry for a given lap and you can choose a reference lap for comparison. Additionally, you can enable telemetry collection without opening the Telemetry Viewer with holding down the Control key while choosing the "Telemetry..." command from the "Session" menu, so that the command line in the menu is checked.
 
-Note: You can use the "Auto Telemetry" setting, so that telemetry collection is automatically started whenever a new session is started. The Telemetry Viewer window is not opened in this case.
-
 > ###### Good to know
 >
-> The telemetry data is stored lap by lap in the *Simulator Controller\Temp\Sessions\Solo\Telemetry* folder which is located in your user *Documents* folder. You can use these files in the "Setup Workbench" for analyzing handling issues after a session, for example.
+> - You can use the "Auto Telemetry" setting, so that telemetry collection is automatically started whenever a new session is started. The Telemetry Viewer window is not opened in this case.
+> - The telemetry data is stored lap by lap in the *Simulator Controller\Temp\Sessions\Solo\Telemetry* folder which is located in your user *Documents* folder. You can use these files in the "Setup Workbench" for analyzing handling issues after a session, for example.
 
 #### Choosing the telemetry provider
 

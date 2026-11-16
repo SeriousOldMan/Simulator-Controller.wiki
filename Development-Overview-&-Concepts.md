@@ -153,7 +153,7 @@ In the implementation of *loadFromConfiguration* all chat messages are retrieved
 
 The *ACCPlugin* is aware of "Assetto Corsa Competizione", as you can see by the implementation of the *runningSimulator* method above. Since "Assetto Corsa Competizione" might also be configured in the [configuration tool](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#configuration) as a required simulator for this plugin, the "Chat" mode will only be active, i.e. available, when "Assetto Corsa Competizione" is running. As a convenience function, the implmentation of the *simulatorStartup* method  will automatically switch to "Chat" mode, when ACC has been started, thereby making the chat messages available on the hardware controller buttons.
 
-Note: With the introduction of Release 2.0, the *ACC* plugin has become much more capable. The above example shows only a fraction of the functionality of this plugin for didactical reasons.
+Please note that with the introduction of Release 2.0, the *ACC* plugin has become much more capable. The above example shows only a fraction of the functionality of this plugin for didactical reasons.
 
 ## Rule Engine
 
@@ -181,7 +181,9 @@ The build rules are defined in the file *Simulator Tools.targets* in the *Config
 		%kBinariesDirectory%Simulator Controller.exe <- %kSourcesDirectory%Controller\Simulator Controller.ahk;
 														%kFrameworkDirectory%, %kSourcesDirectory%Controller\Plugins\
 
-Note: You cannot normally format the rules like in this example, since due to technical restrictions, the complete rule must be kept on one line without CRs or LFs.
+> ###### Good to know
+>
+> You cannot normally format the rules like in this example, since due to technical restrictions, the complete rule must be kept on one line without CRs or LFs.
 
 This rule defines the *Simulator Controller.exe* application in the *Binaries* folder as the target. The main source file will be *Sources\Controller\Simulator Controller.ahk* and there are additional files in the *Includes* and in the *Plugins* folders, that will be checked for modification. Variables enclosed in "%" will be replaced with theirs current runtime values.
 
@@ -199,7 +201,9 @@ You can decide which targets you want to include in your build run by holding do
 
 You can also choose a [splash screen](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#splash-screen-editor) here for your entertainment, while waiting for the build tool to finish.
 
-Note: You can cancel a build run anytime by pressing the Escape key.
+> ###### Good to know
+>
+> You can cancel a build run anytime by pressing the Escape key.
 
 ## Customizing the Configuration Tool
 
@@ -388,7 +392,9 @@ The supported languages for the translator can be extended by placing a file nam
 	Avestan,ae,Upastawakaēna
 	...
 	
-Note: Lines can be empty or can contain comments, if the first character is a ";".
+> ###### Good to know
+>
+> Lines can be empty or can contain comments, if the first character is a ";".
 	
 A good source for the ISO 639 language codes can be found on [Wikipedia](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes).
 
