@@ -41,6 +41,8 @@
   - Fixed an error in the "Team Center" when a session is automatically restarted.
   - Fixed a bug, that prevented the Engineer to welcome you back after a driver swap in a team session.
   - Fixed external references using the "#" operator in the Rule Engine for global variables in the host language.
+  - Fixed several Spotter phrases for the Japanese language.
+  - Fixed a bug in date/time comparison. This bug could cause numerous problems, among others a failure to load articles for the "News, tips & tricks" system, but also in the handling of automatic updates.
   
 #### Changes
 
@@ -49,6 +51,7 @@
   - The event editor for Assistant boosters now supports an additional pop-up editor for very long LLM instruction phrases. See [here](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants#managing-events) for more information.
   - The grammar postprocessor introduced with Release 7.3.4 has been extended for the Russian language.
   - Special logging has been implemented for knowledge and session state handover between different drivers in a team session. This logging can be enabled in the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#development-settings).
+  - Added a new article for the tipps and tricks system about custom coaching modes.
   
 # Release history
 
