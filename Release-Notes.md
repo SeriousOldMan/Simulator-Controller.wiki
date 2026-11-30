@@ -26,7 +26,32 @@
   
 # Upcoming release
 
-Not yet planned...
+## 7.4.0.0
+
+#### Date: 12/04/26 (planned)
+
+#### Fixes
+
+  - Fixed several command grammars for the Russian language.
+  - Fixed some errors in the Polish grammars.
+  - Also fixed a few commands for the Japanese language.
+  - Fixed a race condition in the "Session Database", when selecting car, track, and so on, that caused the reloading of the current data in the main list to be reloaded correctly.
+
+#### Changes
+
+  - The Driving Coach supports a new coaching mode, which helps you to position the car optimal on the track for a perfect entry into the next corner. This is comparable to the ideal line display offered by some simulators, though without those unsightly green markings on the track, which don’t exactly help with immersion, do they?
+    - [Documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#practicing-the-ideal-line) has been added for the Driving Coach.
+	- A [new voice command](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#list-of-all-voice-commands) has been added to activate this mode.
+	- The ideal line coaching mode can also be activated from the tray menu of the "Simulator Controller" process.
+	- And of course, it is also available as controller action for your Stream Deck, Button Box or your steering wheel.
+	- Lastly, it is available as [selectable function](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#startup-profiles) for a Startup Profile.
+	- Several new settings are available in the ["Session Database"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Session-Settings#driving-coach-settings), which can be used to fine-tune the ideal line coaching.
+      - Coach: Deviation from Ideal Line
+      - Coach: Start Ideal Line coaching before the start of the Corner
+      - Coach: Stop Ideal Line coaching after the start of the Straight
+	- A new controller action function ["startLineCoaching"](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Action-Functions) lets you start ideal line coaching from scripts, rules or any other programmatic source.
+    - A new icon has been added to the Stream Deck icon set, which can be used to represent the action to activate the new coaching mode.
+  - [Experts] A new compression and expansion method named "Internal" has been added. It is now the default method to ZIP archive files. The old methods "PowerShell" and "Tar" can still be activated using the [core settings](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Core-Settings#archive-settings).
 
 # Release history
 
@@ -223,7 +248,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 
   - Fixed a bug in the new standings and gap calculation which showed up sporadically for *iRacing*.
   - A rare bug that prevented the state and Assistant knowledge handover to the next driver in team races with *Le Mans Ultimate* has been fixed.
-  - Fixed another rare bug which prevented saving of instructions for Assistant boosters.
+  - Fixed another rare bug which prevented saving of instructions for Assistant Boosters.
   
 #### Changes
 
@@ -641,7 +666,7 @@ Please also take a look at the [Update Notes](https://github.com/SeriousOldMan/S
 	- The max. tyre wear for all available tyre compounds will also be passed to the *Reasoning* booster for the synthetical "Pitstop Planning" event for pitstop planning by the LLM, if enabled.
 	- More details can be found in the [extended documentation for the Race Engineer](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Race-Engineer#how-it-works) and for [tyre compound handling](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Tyre-Compounds#usable-life-of-a-tyre-compound) in general.
   - In preparation for the upcoming support for the Russian language, Yandex can be used now for speech recognition. See the [added documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#yandex) for more information.
-  - And support for using [GPT services from Yandex](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#yandex) has been added to the Driving Coach and the Assistant boosters.
+  - And support for using [GPT services from Yandex](https://github.com/SeriousOldMan/Simulator-Controller/wiki/AI-Driving-Coach#yandex) has been added to the Driving Coach and the Assistant Boosters.
   - New car models for "Setup Workbench":
     - Le Mans Ultimate
 	  - ADESS AD25 LMP3
