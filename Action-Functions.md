@@ -13,26 +13,26 @@ As said, you can call these action functions in various parts of Simulator Contr
 3. You can call them in a [script written in Lua](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules) in the "Strategy Workbench", "Setup Workbench" or using the [*Conversation* or *Reasoning* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants).
 4. You can also trigger them as a resulting action in [rule](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Rule-Engine) used in the "Strategy Workbench" or in a [*Conversation* or *Reasoning* booster](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants).
 
-[Expert] Please note, that all these functions are supplied by one of the installed plugins. So, if you do not have the corresponding plugin enabled, the function may not work properly.
-
-##### Important
-
-Many functions below are taking arguments. The follow rules apply:
-
-1. The characters ",", ";" and "|" are reserved and may not be used inside an argument.
-2. Arguments may be surrounded by double quotes. This is optional. The following two calls are identical:
-
-		foo("Bar")
-		foo(Bar)
-
-   But these quotes have a meaning and are preserved:
-   
-		execute("D:\My Scripts\BB Handler.script" 1 49.7)
-3. Single quotes "'" may also be used and are always preserved:
-
-		foo('"Bar" "Baz"')
-		
-   But this is more a theoratical case and of not much use.
+> ###### Important
+>
+> 1. All these functions are supplied by one of the installed plugins. So, if you do not have the corresponding plugin enabled, the function may not work properly.
+> 2. Many functions below are taking arguments. The follow rules apply:
+>
+>    - The characters ",", ";" and "|" are reserved and may not be used inside an argument.
+>    - Arguments may be surrounded by double quotes. This is optional. The following two calls are identical:
+>
+>			foo("Bar")
+>			foo(Bar)
+>
+>      But these quotes have a meaning and are preserved:
+>
+>			execute("D:\My Scripts\BB Handler.script" 1 49.7)
+>
+>		Single quotes "'" may also be used and are always preserved:
+>
+>			foo('"Bar" "Baz"')
+>
+>      But this is more a theoratical case and of not much use.
 
 ### Trigger actions
 
