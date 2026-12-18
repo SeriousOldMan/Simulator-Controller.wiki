@@ -42,11 +42,11 @@ These actions are mainly used to trigger an action in a track automation, but th
 | ------ | ------ | ------ | ------ |
 | speak | message | System | Speaks the supplied *message* using the [default voice synthesizer configuration](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#tab-voice-control). |
 | play | fileName | System | *fileName* must a supported sound file, which is then played. |
-| execute | command | System | Execute any command, which can be an executable or a script with an extension accepted by the system. The *command* string can name additional arguments for parameters accepted by the command, and you can use global variables enclosed in percent signs, like %ComSpec%. Use double or single quotes to handle spaces in a part of the command string.<br><br>Example: execute('D:\Programme\Nircmd.exe' changeappvolume ACC.exe -0.1) - reduces the sound volume of *Assetto Corsa Compeitizione* by 10 percent.<br><br>A special case are *Lua* scripts, as identified by the ".script" or ".lua" extension. In this case the *Lua* script is executed in the "Simulator Controller" process and any arguments that have been passed to the script are available in the global array *Arguments*. The script also has access to the simulator state and API data using the [*Simulator* module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-simulator). It can also communicate with the Assistants using the [corresponding module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants). Lastly, it can reference and call any global object or function using the "extern" function. |
+| execute | command | System | Execute any command, which can be an executable or a script with an extension accepted by the system. The *command* string can name additional arguments for parameters accepted by the command, and you can use global variables enclosed in percent signs, like %ComSpec%. Use double or single quotes to handle spaces in a part of the command string.<br><br>Example: execute('D:\Programme\Nircmd.exe' changeappvolume ACC.exe -0.1) - reduces the sound volume of *Assetto Corsa Compeitizione* by 10 percent.<br><br>A special case are *Lua* scripts, as identified by the ".script" or ".lua" extension. In this case the *Lua* script is executed in the "Simulator Controller" process and any arguments that have been passed to the script are available in the global array *Arguments* while the script is executing. The script also has access to the simulator state and API data using the [*Simulator* module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-simulator). It can also communicate with the Assistants using the [corresponding module](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Script-Modules#module-assistants).<br>Lastly, the script can reference and call any global object or function using the "extern" function, which is predefined in the script. This, of course, can be used to call any of the action functions described in this reference. |
 | trigger | hotkey(s), [Optional] method | System | Triggers one or more hotkeys. This can be used to send keyboard commands to your simulator, for example. Each keyboard command is a [keyboard command hotkey](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#hotkeys). Use the vertical bar to separate between the individual commands, if there are more than one command. The optional argument for method specifies the communication method to send the keyboard commands. These are named "Event", Input", "Play", "Raw" and "Default". For whatever reason, there is not the one method, which works for every Windows installation. For me, "Event" works best and is therefore the standard, if you don't supply the argument. |
 | mouse | button, x, y, [Optional] count, [Optional] window | System | Clicks the specified mouse button (one of "Left", "Right" or "Middle") at the given location. You can supply the number of clicks using *count* and you can supply a target window using the optional parameter *window*. Coordinates are relative to the upper left corner of the *window*, if supplied, otherwise relative to the uper left corner of the screen. |
 
-### Track automation handling
+### Track automation
 
 A couple functions which let you enable or disable track automation and select a specific track automation. You can write a rule, for example, using the *Reasoning* booster, which automatically chooses between different track automations depending on the current track grip or weather conditions.
 
@@ -58,7 +58,7 @@ A couple functions which let you enable or disable track automation and select a
 
 ### Assistant interface
 
-These functions allow you two simulate voice input for a given Assistant and you can interact with the AI by triggering events and activating actions. Using this, it is possible to implement almost any custom behavior or create custom events, that are triggered by a push of a button. 
+These functions allow you two simulate voice input for a given Assistant and you can interact with the AI by triggering events and activating actions. Using this, it is possible to implement almost any custom behavior or create custom events, that are triggered by a push of a button.
 
 | Function | Parameter(s) | Plugin | Description |
 | ------ | ------ | ------ | ------ |
@@ -67,7 +67,7 @@ These functions allow you two simulate voice input for a given Assistant and you
 | raiseEvent | assistant, event, [Optional] arguments... | Driving Coach, Race Engineer, Race Strategist, Race Spotter | Raises *event* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *event*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
 | triggerAction | assistant, action, [Optional] arguments... | Driving Coach, Race Engineer, Race Strategist, Race Spotter | Triggers *action* in the *Reasoning* booster of the given *assistant*. Any number of arguments can be supplied as defined for the given *action*. See the documentation on [Customizing Assistants](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Customizing-Assistants) for more information. |
 
-### Custom *Push-to-Talk* implementation
+### Custom *Push-to-Talk*
 
 These functions can be used to implement custom *Push-to-Talk* behavior or work around a problem, when steering wheel buttons are not recognized properly. Use them as functions for controller actions. It is important, that the *Push-to-Talk* method is set to "Custom", otherwise calls to these functions will be ignored.
 
@@ -78,7 +78,7 @@ These functions can be used to implement custom *Push-to-Talk* behavior or work 
 | startListen | - | Voice Control | Activates the listen mode of the currently targeted dialog partner. Simuilar to using the [Push-To-Talk](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#voice-commands) button. Only usable, if you have chosen the *Push-To-Talk* mode "Custom" in the configuration. |
 | stopListen | - | Voice Control | Stops the listen mode and tries to understand the spoken command (both activation and normal). Simuilar to using the [Push-To-Talk](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Using-Simulator-Controller#voice-commands) button. Only usable, if you have chosen the *Push-To-Talk* mode "Custom" in the configuration. |
 
-### Custom hardware controller actions
+### Controller events
 
 Using these functions, it is possible to achieve the same effect, as if a specific control on a Button Box, Stream Deck or steering wheel has been activated.
 
@@ -90,7 +90,7 @@ Using these functions, it is possible to achieve the same effect, as if a specif
 | callCustom | number | Builtin | Calls the custom controller action with the given number. |
 | setMode | plugin, mode | Builtin | Switches the currently active mode for the hardware controller. See the [plugin reference](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Plugins-&-Modes) for an in depth explanation of all available modes. Instead of supplying the name of a plugin and mode, you can omit the second argument and supply "Increase" or "Deacrease" for the first parameter. In this case the controller will activate the next mode like in a carousel. |
 
-### Pitstop MFD handling
+### Pitstop control
 
 You can change the settings in the Pitstop MFD of most simulators using these functions. This is an alternative to using the pre-defined actions of the corresponding plugin, which can be used to create a simple speech interface for the most important settings.
 
@@ -110,21 +110,21 @@ You can change the settings in the Pitstop MFD of most simulators using these fu
 | planDriverSwap | - | Race Engineer | This is a special form of *planPitstop*, which is only available in team races. Jona is asked to plan the next pitstop for the next driver according to the stint plan of the session. |
 | preparePitstop | - | Race Engineer | *preparePitstop* triggers Jona, the AI Race Engineer, to prepare a previously planned pitstop. |
 
-### Controlling coaching by the Driving Coach
+### Coaching control
 
-These functions let you start and top coaching by the Driving Coach and let you choose between the different coaching modes.
+These functions let you start and stop coaching by the Driving Coach and let you choose between the different coaching modes.
 
 | Function | Parameter(s) | Plugin | Description |
 | ------ | ------ | ------ | ------ |
-| startTelemetryCoaching | confirm, auto | Driving Coach | Initiates telemetry data collection by the Driving Coach. After a few laps the Coach will be ready to discuss your performance with you. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. If *auto* is supplied and is "Track", the Driving Coach will start to give corner by corner instructions, once telemetry is available. If "Brake" is supplied, the Coach will give braking instructions, if "Line" is supplied, you will be given instructions for the ideal line and lastly, if "Motivation" is supplied, the Coach will praise our performance while racing or will tell you where you are losing time.<br><br>For the expert: If *auto* is simply *true*, no coaching mode will be started automatically, but the confirmation by the Coach will say, that coaching will start soon. This is useful, when you have defined a custom coaching mode using scripting. |
-| finishTelemetryCoaching | confirm | Driving Coach | Stops the telemetry based coaching mode of the Driving Coach. |
-| startTrackCoaching | confirm | Driving Coach | Instructs the Driving Coach to give corner by corner instructions while you are driving. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
-| startLineCoaching | confirm | Driving Coach | Instructs the Driving Coach to help you to find the ideal line and to tell you how to position the car on the track. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
-| startBrakeCoaching | confirm | Driving Coach | Instructs the Driving Coach to give hints while you are driving where and how to brake. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
-| startRaceMotivation | confirm | Driving Coach | Instructs the Driving Coach to come up from time to time and call you to focus or push again, if your last laps have been not that good. This is most useful during a race, of course. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
+| startTelemetryCoaching | [Optional] confirm, [Optional] auto | Driving Coach | Initiates telemetry data collection by the Driving Coach. After a few laps the Coach will be ready to discuss your performance with you. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. If *auto* is supplied and is "Track", the Driving Coach will start to give corner by corner instructions, once telemetry is available. If "Brake" is supplied, the Coach will give braking instructions, if "Line" is supplied, you will be given instructions for the ideal line and lastly, if "Motivation" is supplied, the Coach will praise our performance while racing or will tell you where you are losing time.<br><br>For the expert: If *auto* is simply *true*, no coaching mode will be started automatically, but the confirmation by the Coach will say, that coaching will start soon. This is useful, when you have defined a custom coaching mode using scripting. |
+| finishTelemetryCoaching | [Optional] confirm | Driving Coach | Stops the telemetry based coaching mode of the Driving Coach. |
+| startTrackCoaching | [Optional] confirm | Driving Coach | Instructs the Driving Coach to give corner by corner instructions while you are driving. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
+| startLineCoaching | [Optional] confirm | Driving Coach | Instructs the Driving Coach to help you to find the ideal line and to tell you how to position the car on the track. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
+| startBrakeCoaching | [Optional] confirm | Driving Coach | Instructs the Driving Coach to give hints while you are driving where and how to brake. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
+| startRaceMotivation | [Optional] confirm | Driving Coach | Instructs the Driving Coach to come up from time to time and call you to focus or push again, if your last laps have been not that good. This is most useful during a race, of course. If *confirm* is supplied and *false*, no confirmation is given by the Driving Coach. |
 | finishCoaching | - | Driving Coach | Stops the Driving Coach to any instructions while you are driving. |
 
-### Feature activation and general control functions
+### Feature and Function control
 
 1. Enabling or disabling installed functions and features.
 
@@ -166,7 +166,7 @@ These functions let you start and top coaching by the Driving Coach and let you 
 | openSoloCenter | - | Race Engineer, Race Strategist | Opens the "Team Center" tool, with which you can optimize your practice sessions and collect the most relevant data. |
 | openTeamCenter | - | Race Engineer, Race Strategist, Team Server | Opens the "Team Center" tool, with which you can analyze the telemetry data of a running team session, plan and control pitstops and change race strategy on the fly. |
 
-### Runtime and host language interface
+### Runtime interface
 
 These functions are not meant to be used by the general user.
 
